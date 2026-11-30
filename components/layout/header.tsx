@@ -1,179 +1,96 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import Image from 'next/image';
+import { usePathname, useRouter } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
-import { Menu, MessageCircle } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import {
-  Sheet,
-  SheetContent,
-  SheetTrigger,
-  SheetHeader,
-  SheetTitle,
-} from '@/components/ui/sheet';
-import { LanguageSwitcher } from '@/components/layout/language-switcher';
-
-const WHATSAPP_NUMBER = '34609874869';
-const WHATSAPP_MESSAGE = 'Hola, me interesa un presupuesto';
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
+import { locales, type Locale } from '@/i18n/config';
 
 export function Header() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isOpen, setIsOpen] = useState(false);
   const t = useTranslations('nav');
-  const locale = useLocale();
+  const locale = useLocale() as Locale;
   const pathname = usePathname();
+  const router = useRouter();
+  const [solid, setSolid] = useState(false);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
+    const onScroll = () => {
+      const story = document.getElementById('experiencia');
+      const overStory = !!story && story.getBoundingClientRect().bottom > window.innerHeight * 0.4;
+      setSolid(!overStory && window.scrollY > 10);
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [pathname]);
 
-  const navigation = [
+  const nav = [
     { name: t('services'), href: `/${locale}/servicios` },
     { name: t('projects'), href: `/${locale}/proyectos` },
     { name: t('about'), href: `/${locale}/nosotros` },
     { name: t('contact'), href: `/${locale}/contacto` },
   ];
+  const isActive = (href: string) => pathname.startsWith(href);
 
-  const isActive = (href: string) => {
-    if (href === `/${locale}`) {
-      return pathname === `/${locale}` || pathname === `/${locale}/`;
-    }
-    return pathname.startsWith(href);
+  const switchLocale = (l: Locale) => {
+    const seg = pathname.split('/');
+    seg[1] = l;
+    router.push(seg.join('/'));
   };
 
-  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
+  const Lang = (
+    <div className="lang" role="group" aria-label={t('language')}>
+      {locales.map((l) => (
+        <button key={l} type="button" aria-pressed={l === locale} onClick={() => switchLocale(l)}>
+          {l.toUpperCase()}
+        </button>
+      ))}
+    </div>
+  );
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-[#0A1628]/95 backdrop-blur-md shadow-lg'
-          : 'bg-[#0A1628]/80 backdrop-blur-sm'
-      }`}
-    >
-      <nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-20 items-center justify-between">
-          {/* Logo */}
-          <Link href={`/${locale}`} className="flex items-center group">
-            <span className="font-serif text-2xl font-bold tracking-tight text-[#C9A96E] transition-colors group-hover:text-[#D4B87A]">
-              FIBRAMAR TARRACO
-            </span>
+    <header className="site-header" data-solid={solid}>
+      <Link href={`/${locale}`} className="brand" aria-label="Fibramar">
+        <Image src="/brand-emblem.png" alt="" width={36} height={27} priority />
+        <Image src="/brand-wordmark.png" alt="Fibramar" width={128} height={13} priority />
+      </Link>
+      <nav className="site-nav" aria-label={t('main')}>
+        {nav.map((n) => (
+          <Link key={n.href} href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>
+            {n.name}
           </Link>
-
-          {/* Desktop Navigation */}
-          <div className="hidden lg:flex lg:items-center lg:gap-8">
-            {navigation.map((item) => (
-              <Link
-                key={item.name}
-                href={item.href}
-                className={`text-sm font-medium uppercase tracking-wider transition-colors hover:text-[#C9A96E] ${
-                  isActive(item.href)
-                    ? 'text-[#C9A96E]'
-                    : 'text-white/80'
-                }`}
-              >
-                {item.name}
-              </Link>
-            ))}
-          </div>
-
-          {/* Desktop CTA & Language */}
-          <div className="hidden lg:flex lg:items-center lg:gap-4">
-            <LanguageSwitcher />
-            <Button
-              asChild
-              className="bg-[#C9A96E] text-[#0A1628] hover:bg-[#D4B87A] font-semibold"
-            >
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2"
-              >
-                <MessageCircle className="h-4 w-4" />
-                {t('requestQuote')}
-              </a>
-            </Button>
-          </div>
-
-          {/* Mobile Menu */}
-          <div className="flex items-center gap-3 lg:hidden">
-            <LanguageSwitcher />
-            <Sheet open={isOpen} onOpenChange={setIsOpen}>
-              <SheetTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="text-white hover:bg-white/10"
-                  aria-label="Abrir menú"
-                >
-                  <Menu className="h-6 w-6" />
-                </Button>
-              </SheetTrigger>
-              <SheetContent
-                side="right"
-                className="w-80 bg-[#0A1628] border-[#C9A96E]/20"
-              >
-                <SheetHeader>
-                  <SheetTitle className="font-serif text-xl text-[#C9A96E]">
-                    FIBRAMAR TARRACO
-                  </SheetTitle>
-                </SheetHeader>
-                <div className="mt-8 flex flex-col gap-2">
-                  <Link
-                    href={`/${locale}`}
-                    className={`px-4 py-3 text-base font-medium uppercase tracking-wider transition-colors rounded-lg ${
-                      pathname === `/${locale}` || pathname === `/${locale}/`
-                        ? 'text-[#C9A96E] bg-[#C9A96E]/10'
-                        : 'text-white/80 hover:text-white hover:bg-white/5'
-                    }`}
-                    onClick={() => setIsOpen(false)}
-                  >
-                    {t('home')}
-                  </Link>
-                  {navigation.map((item) => (
-                    <Link
-                      key={item.name}
-                      href={item.href}
-                      className={`px-4 py-3 text-base font-medium uppercase tracking-wider transition-colors rounded-lg ${
-                        isActive(item.href)
-                          ? 'text-[#C9A96E] bg-[#C9A96E]/10'
-                          : 'text-white/80 hover:text-white hover:bg-white/5'
-                      }`}
-                      onClick={() => setIsOpen(false)}
-                    >
-                      {item.name}
-                    </Link>
-                  ))}
-                  <div className="mt-6 px-4">
-                    <Button
-                      asChild
-                      className="w-full bg-[#C9A96E] text-[#0A1628] hover:bg-[#D4B87A] font-semibold"
-                    >
-                      <a
-                        href={whatsappUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center justify-center gap-2"
-                        onClick={() => setIsOpen(false)}
-                      >
-                        <MessageCircle className="h-4 w-4" />
-                        {t('requestQuote')}
-                      </a>
-                    </Button>
-                  </div>
-                </div>
-              </SheetContent>
-            </Sheet>
-          </div>
-        </div>
+        ))}
       </nav>
+      <div className="site-actions">
+        {Lang}
+        <Link className="btn btn--solid btn--sm quote" href={`/${locale}/contacto`}>
+          {t('requestQuote')}
+        </Link>
+        <Sheet open={open} onOpenChange={setOpen}>
+          <SheetTrigger asChild>
+            <button type="button" className="btn btn--sm menu-btn" aria-label={t('openMenu')}>
+              {t('menu')}
+            </button>
+          </SheetTrigger>
+          <SheetContent side="right" className="drawer">
+            <SheetTitle className="sr-only">Fibramar</SheetTitle>
+            <nav className="drawer-nav" aria-label={t('main')}>
+              <Link href={`/${locale}`} onClick={() => setOpen(false)}>{t('home')}</Link>
+              {nav.map((n) => (
+                <Link key={n.href} href={n.href} onClick={() => setOpen(false)}>
+                  {n.name}
+                </Link>
+              ))}
+            </nav>
+            <a className="btn btn--solid" href="https://wa.me/34609874869" target="_blank" rel="noopener noreferrer">
+              WhatsApp 609 874 869
+            </a>
+          </SheetContent>
+        </Sheet>
+      </div>
     </header>
   );
 }

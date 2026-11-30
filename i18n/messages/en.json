@@ -32,92 +32,108 @@
     "projects": "Projects",
     "about": "About",
     "contact": "Contact",
-    "requestQuote": "Request Quote"
+    "requestQuote": "Request Quote",
+    "language": "Language",
+    "main": "Main",
+    "menu": "Menu",
+    "openMenu": "Open menu"
   },
   "home": {
-    "hero": {
-      "eyebrow": "TARRAGONA · SINCE 1995",
-      "title": "Excellence in Composite and Marine Painting",
-      "subtitle": "Craftsmen of the Sea since 1995",
-      "description": "We transform vessels with maximum precision and luxury finishes. Specialists in carbon fiber, kevlar, fiberglass and painting for yachts at the Port of Tarragona.",
-      "cta": "Contact via WhatsApp",
-      "ctaSecondary": "View Projects"
-    },
-    "trustStrip": {
-      "years": "+30 years",
-      "yearsLabel": "of experience",
-      "yachts": "Luxury yachts",
-      "yachtsLabel": "and racing",
-      "international": "International reach",
-      "internationalLabel": "Spain and America",
-      "location": "Port of Tarragona",
-      "locationLabel": "own facilities"
-    },
     "services": {
-      "title": "Our Services",
-      "subtitle": "Comprehensive solutions for your vessel",
-      "viewAll": "View All Services",
-      "composite": {
-        "badge": "HIGH TECHNOLOGY",
-        "title": "Advanced Composite",
-        "description": "Custom fabrication with carbon fiber, kevlar and fiberglass. Lamination techniques for high-performance yachting, racing and large vessels."
+      "title": "Carbon, paint and repair",
+      "intro": "Three trades in one yard in the port of Tarragona. Quotes depend on length, hull condition, finish and technique.",
+      "carbon": {
+        "title": "Custom carbon parts",
+        "material": "Carbon fibre cloth",
+        "desc": "We design, build and fit carbon fibre parts for deck and hull, and repair cracks and breaks in existing carbon.",
+        "more": "See composite",
+        "items": [
+          "Swim and boarding ladders",
+          "Handrails, platforms and brackets",
+          "Crack and break repair",
+          "Racing parts"
+        ]
       },
-      "painting": {
-        "badge": "FLAWLESS FINISHES",
-        "title": "Painting and Treatments",
-        "description": "Structure painting, antifouling, original gel-coat and specialized treatments for vessels of all sizes. Durable and resistant finishes."
+      "paint": {
+        "title": "Boat painting",
+        "material": "Blue painted surface",
+        "desc": "From leisure boats to superyachts. Hull survey, sanding, priming and airless application, also over gelcoat. Protection against salt, UV, moisture and chemicals.",
+        "more": "See painting",
+        "items": [
+          "Hull and superstructure",
+          "Antifouling",
+          "Gelcoat and colour matching",
+          "Polishing and waxing"
+        ]
+      },
+      "repair": {
+        "title": "Repair and refit",
+        "material": "Fibreglass cloth",
+        "desc": "Fibreglass and paint repair on hull and deck: damage, rust and wear. Refit and restoration of older boats, sailing yachts, motor yachts and fishing boats.",
+        "more": "See repairs",
+        "items": [
+          "Impact damage and cracks",
+          "Osmosis treatment",
+          "Refit and restoration",
+          "Antifouling refurbishment"
+        ]
       }
     },
-    "whyUs": {
-      "title": "Why Choose Us",
-      "experience": {
-        "title": "Over 30 Years of Experience",
-        "description": "Decades perfecting artisanal techniques in the luxury nautical sector."
-      },
-      "materials": {
-        "title": "Premium Materials",
-        "description": "Carbon fiber, kevlar and state-of-the-art materials."
-      },
-      "team": {
-        "title": "Specialized Team",
-        "description": "Craftsmen trained in the most advanced techniques in the sector."
-      },
-      "facilities": {
-        "title": "Own Facilities",
-        "description": "Workshop at Port of Tarragona with capacity for large vessels."
-      },
-      "racing": {
-        "title": "Racing Experience",
-        "description": "Work for competition teams and high-performance vessels."
-      },
-      "warranty": {
-        "title": "Quality Guarantee",
-        "description": "We back every job with solid warranties and post-service follow-up."
-      }
+    "brands": {
+      "title": "Paint systems we work with"
+    },
+    "works": {
+      "title": "Recent work",
+      "intro": "Each project with before, process and handover photos.",
+      "pending": "Photo pending",
+      "prev": "Previous",
+      "next": "Next",
+      "items": [
+        {
+          "boat": "Motor yacht",
+          "job": "Full hull repaint"
+        },
+        {
+          "boat": "Racing yacht",
+          "job": "Carbon parts"
+        },
+        {
+          "boat": "Classic sailing yacht",
+          "job": "Refit and antifouling"
+        },
+        {
+          "boat": "Motorboat",
+          "job": "Bow impact repair"
+        },
+        {
+          "boat": "Yacht",
+          "job": "Custom carbon ladder"
+        },
+        {
+          "boat": "Sailing yacht",
+          "job": "Osmosis treatment"
+        }
+      ]
     },
     "testimonials": {
-      "title": "What Our Clients Say",
-      "testimonial1": {
-        "text": "Impeccable work on my yacht restoration. The paint finish is simply perfect.",
-        "author": "Carlos M.",
-        "role": "Sunseeker 68 Owner"
-      },
-      "testimonial2": {
-        "text": "The Fibramar team did exceptional work with the carbon fiber on our racing sailboat.",
-        "author": "Marc T.",
-        "role": "Racing Team Catalunya"
-      },
-      "testimonial3": {
-        "text": "True professionals. The osmosis treatment left the hull like new.",
-        "author": "Josep A.",
-        "role": "Beneteau 50 Owner"
-      }
+      "title": "What owners say"
     },
-    "cta": {
-      "title": "Ready to Transform Your Vessel?",
-      "description": "Contact us for a personalized evaluation and no-obligation quote.",
-      "whatsapp": "Direct WhatsApp",
-      "email": "Send Email"
+    "zone": {
+      "title": "In the port of Tarragona",
+      "lead": "Yard on Muelle de Lérida, Marina Port Tarraco. We travel to ports along the coast up to Vilanova i la Geltrú.",
+      "base": "Yard",
+      "travel": "On site",
+      "sea": "Mediterranean",
+      "mapAria": "Coast between Tarragona and Vilanova i la Geltrú with the yard in Tarragona"
+    },
+    "contact": {
+      "title": "Tell us what your boat needs",
+      "lead": "Free quote. With the boat type, length and a few photos we can give you a first assessment.",
+      "form": "Request a quote",
+      "whatsapp": "Message on WhatsApp",
+      "phone": "Phone and WhatsApp",
+      "email": "Email",
+      "workshop": "Yard"
     }
   },
   "services": {
@@ -129,32 +145,62 @@
       "fiberglass": {
         "title": "Fiberglass Repair",
         "description": "Structural and aesthetic repairs of hulls, decks and components. We restore the integrity of your vessel with advanced lamination techniques and perfect finishes.",
-        "features": ["Impact and crack repair", "Structural reinforcement", "Section reconstruction", "Invisible finishes"]
+        "features": [
+          "Impact and crack repair",
+          "Structural reinforcement",
+          "Section reconstruction",
+          "Invisible finishes"
+        ]
       },
       "painting": {
         "title": "Premium Marine Painting",
         "description": "High-end painting systems for luxury yachts. Professional application with climate-controlled booth and mirror finishes that last season after season.",
-        "features": ["Waterline painting", "Superstructure lacquering", "Professional antifouling", "Metallic finishes"]
+        "features": [
+          "Waterline painting",
+          "Superstructure lacquering",
+          "Professional antifouling",
+          "Metallic finishes"
+        ]
       },
       "gelcoat": {
         "title": "Gelcoat Work",
         "description": "Restoration and application of gelcoat to restore original shine to your vessel. We repair damage, match colors and apply protective layers.",
-        "features": ["Color matching", "Crazing repair", "Professional polishing", "UV protection"]
+        "features": [
+          "Color matching",
+          "Crazing repair",
+          "Professional polishing",
+          "UV protection"
+        ]
       },
       "osmosis": {
         "title": "Osmosis Treatment",
         "description": "Complete osmosis diagnosis and treatment. We remove blisters, dry the hull and apply state-of-the-art epoxy barriers.",
-        "features": ["Moisture meter diagnosis", "Peeling and drying", "Epoxy barrier", "Extended warranty"]
+        "features": [
+          "Moisture meter diagnosis",
+          "Peeling and drying",
+          "Epoxy barrier",
+          "Extended warranty"
+        ]
       },
       "polishing": {
         "title": "Polishing and Waxing",
         "description": "Professional marine detailing services. We restore shine to gelcoat and painted surfaces with high-precision polishing techniques.",
-        "features": ["Multi-layer polishing", "Oxidation removal", "Ceramic waxing", "Long-lasting protection"]
+        "features": [
+          "Multi-layer polishing",
+          "Oxidation removal",
+          "Ceramic waxing",
+          "Long-lasting protection"
+        ]
       },
       "custom": {
         "title": "Special Projects",
         "description": "Custom work for racers, sports fleets and unique projects. From structural modifications to exclusive customizations.",
-        "features": ["Custom modifications", "Racing optimization", "Carbon and kevlar", "Custom design"]
+        "features": [
+          "Custom modifications",
+          "Racing optimization",
+          "Carbon and kevlar",
+          "Custom design"
+        ]
       }
     },
     "cta": {
@@ -301,7 +347,7 @@
     }
   },
   "footer": {
-    "description": "Specialists in luxury composite and marine painting since 1995. Port of Tarragona.",
+    "description": "Composite, paint and repair for yachts in the port of Tarragona since 1995.",
     "quickLinks": "Quick Links",
     "services": "Services",
     "contact": "Contact",
@@ -310,7 +356,8 @@
       "terms": "Terms and Conditions",
       "cookies": "Cookie Policy"
     },
-    "copyright": "© 2024 Fibramar Tarraco. All rights reserved."
+    "copyright": "© 2024 Fibramar Tarraco. All rights reserved.",
+    "legalAria": "Legal"
   },
   "common": {
     "learnMore": "Learn More",
@@ -318,5 +365,102 @@
     "back": "Back",
     "loading": "Loading...",
     "whatsapp": "WhatsApp"
+  },
+  "experience": {
+    "aria": "From the water to the yard and back",
+    "loading": "Getting the yard ready",
+    "loaded": "Ready",
+    "scroll": "Scroll",
+    "railAria": "Chapters",
+    "chapters": {
+      "intro": {
+        "short": "Start",
+        "title": "Yacht composite and paint at Port Tarraco",
+        "lead": "Carbon fibre, kevlar, fibreglass and paint systems for leisure boats, racing yachts and large vessels.",
+        "cta": "Request a quote",
+        "whatsapp": "WhatsApp +34 609 874 869",
+        "fact1": "Yard in the port of Tarragona",
+        "fact2": "Since 1995"
+      },
+      "dry": {
+        "short": "Hauled out",
+        "title": "First, the hull out of the water",
+        "lead": "We haul the boat out and survey the hull before touching it: damage, laminate moisture and paint condition. That decides the sanding, the primer and the system."
+      },
+      "repair": {
+        "short": "Repair",
+        "title": "A bow impact, step by step"
+      },
+      "layers": {
+        "short": "Layers",
+        "title": "A hull is layers",
+        "lead": "Paint, gelcoat and a laminate of fibreglass, kevlar or carbon. We repair and build each layer, and we know how it bonds to the next."
+      },
+      "paint": {
+        "short": "Paint",
+        "title": "You choose the finish",
+        "pick": "Hull colour",
+        "lead": "Hull survey, sanding, priming and airless application. We work with Awlgrip, Alexseal, Hempel, International, Jotun, Epifanes, Sikkens and Stoppani."
+      },
+      "launch": {
+        "short": "Launch",
+        "title": "And back in the water",
+        "lead": "Antifouling, polishing and handover in the same port. We work in Tarragona, Torredembarra, Roda de Berà, Vilanova i la Geltrú and nearby.",
+        "cta": "Request a quote",
+        "cta2": "See services"
+      }
+    },
+    "repair": {
+      "diagnosis": {
+        "name": "Survey",
+        "desc": "We find the damage, measure moisture and see which layer it reaches."
+      },
+      "grind": {
+        "name": "Grind-out",
+        "desc": "A tapered grind back to sound laminate so the patch bonds."
+      },
+      "laminate": {
+        "name": "Laminate",
+        "desc": "Layers of cloth and resin restore the original strength."
+      },
+      "fair": {
+        "name": "Fair and sand",
+        "desc": "We bring back the exact shape of the hull."
+      },
+      "finish": {
+        "name": "Gelcoat and paint",
+        "desc": "Colour and gloss matched until the repair disappears."
+      }
+    },
+    "layers": {
+      "paint": {
+        "name": "Paint",
+        "desc": "Primer and topcoat"
+      },
+      "gelcoat": {
+        "name": "Gelcoat",
+        "desc": "Pigmented resin that seals the laminate"
+      },
+      "glass": {
+        "name": "Fibreglass",
+        "desc": "Structural hull laminate"
+      },
+      "kevlar": {
+        "name": "Kevlar",
+        "desc": "Impact reinforcement"
+      },
+      "carbon": {
+        "name": "Carbon",
+        "desc": "Stiffness at low weight"
+      }
+    },
+    "paints": {
+      "navy": "Fibramar blue",
+      "white": "White",
+      "graphite": "Graphite",
+      "flag": "Flag blue",
+      "racing": "Racing red",
+      "green": "British green"
+    }
   }
 }

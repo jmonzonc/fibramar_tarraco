@@ -32,92 +32,108 @@
     "projects": "Proyectos",
     "about": "Nosotros",
     "contact": "Contacto",
-    "requestQuote": "Solicitar Presupuesto"
+    "requestQuote": "Solicitar Presupuesto",
+    "language": "Idioma",
+    "main": "Principal",
+    "menu": "Menú",
+    "openMenu": "Abrir menú"
   },
   "home": {
-    "hero": {
-      "eyebrow": "TARRAGONA · DESDE 1995",
-      "title": "Excelencia en Composite y Pintura Náutica",
-      "subtitle": "Artesanos del Mar desde 1995",
-      "description": "Transformamos embarcaciones con la máxima precisión y acabados de lujo. Especialistas en fibra de carbono, kevlar, fibra de vidrio y pintura para yates en el Puerto de Tarragona.",
-      "cta": "Contactar por WhatsApp",
-      "ctaSecondary": "Ver Proyectos"
-    },
-    "trustStrip": {
-      "years": "+30 años",
-      "yearsLabel": "de experiencia",
-      "yachts": "Yates de lujo",
-      "yachtsLabel": "y regatas",
-      "international": "Alcance internacional",
-      "internationalLabel": "España y América",
-      "location": "Puerto de Tarragona",
-      "locationLabel": "instalaciones propias"
-    },
     "services": {
-      "title": "Nuestros Servicios",
-      "subtitle": "Soluciones integrales para su embarcación",
-      "viewAll": "Ver Todos los Servicios",
-      "composite": {
-        "badge": "ALTA TECNOLOGÍA",
-        "title": "Composite Avanzado",
-        "description": "Fabricación a medida con fibra de carbono, kevlar y fibra de vidrio. Técnicas de laminado para náutica de alto rendimiento, regatas y grandes esloras."
+      "title": "Carbono, pintura y reparación",
+      "intro": "Tres oficios en un taller del puerto de Tarragona. El presupuesto depende de la eslora, el estado del casco, el acabado y la técnica.",
+      "carbon": {
+        "title": "Piezas de carbono a medida",
+        "material": "Tejido de fibra de carbono",
+        "desc": "Diseñamos, fabricamos e instalamos piezas en fibra de carbono para cubierta y casco. Reparamos grietas y roturas en carbono existente.",
+        "more": "Ver composite",
+        "items": [
+          "Escaleras de baño y acceso",
+          "Pasamanos, plataformas y soportes",
+          "Reparación de grietas y roturas",
+          "Piezas para regata"
+        ]
       },
-      "painting": {
-        "badge": "ACABADOS IMPECABLES",
-        "title": "Pintura y Tratamientos",
-        "description": "Pintado de estructuras, antifouling, gel-coat original y tratamientos especializados para embarcaciones de todas las dimensiones. Acabados duraderos y resistentes."
+      "paint": {
+        "title": "Pintura de embarcaciones",
+        "material": "Superficie pintada en azul",
+        "desc": "De barcos de recreo a megayates. Estudio previo del casco, lijado, imprimación y aplicación con airless, también sobre gelcoat. Protección frente a sal, UV, humedad y químicos.",
+        "more": "Ver pintura",
+        "items": [
+          "Casco y superestructura",
+          "Antifouling",
+          "Gelcoat e igualación de color",
+          "Pulido y encerado"
+        ]
+      },
+      "repair": {
+        "title": "Reparación y refit",
+        "material": "Tejido de fibra de vidrio",
+        "desc": "Reparación de fibra y pintura en casco y cubierta: desperfectos, óxido y desgaste. Refit y restauración de embarcaciones antiguas, veleros, yates y barcos de pesca.",
+        "more": "Ver reparaciones",
+        "items": [
+          "Daños por impacto y fisuras",
+          "Tratamiento de ósmosis",
+          "Refit y restauración",
+          "Rehabilitación con antifouling"
+        ]
       }
     },
-    "whyUs": {
-      "title": "Por Qué Elegirnos",
-      "experience": {
-        "title": "Más de 30 Años de Experiencia",
-        "description": "Décadas perfeccionando técnicas artesanales en el sector náutico de lujo."
-      },
-      "materials": {
-        "title": "Materiales Premium",
-        "description": "Fibra de carbono, kevlar y materiales de última generación."
-      },
-      "team": {
-        "title": "Equipo Especializado",
-        "description": "Artesanos formados en las técnicas más avanzadas del sector."
-      },
-      "facilities": {
-        "title": "Instalaciones Propias",
-        "description": "Taller en el Puerto de Tarragona con capacidad para grandes esloras."
-      },
-      "racing": {
-        "title": "Experiencia en Regatas",
-        "description": "Trabajos para equipos de competición y embarcaciones de alto rendimiento."
-      },
-      "warranty": {
-        "title": "Garantía de Calidad",
-        "description": "Respaldamos cada trabajo con garantías sólidas y seguimiento post-servicio."
-      }
+    "brands": {
+      "title": "Sistemas de pintura con los que trabajamos"
+    },
+    "works": {
+      "title": "Trabajos recientes",
+      "intro": "Cada proyecto con fotos del antes, el proceso y la entrega.",
+      "pending": "Foto pendiente",
+      "prev": "Anterior",
+      "next": "Siguiente",
+      "items": [
+        {
+          "boat": "Yate a motor",
+          "job": "Pintura completa de casco"
+        },
+        {
+          "boat": "Velero de regata",
+          "job": "Piezas de carbono"
+        },
+        {
+          "boat": "Velero clásico",
+          "job": "Refit y antifouling"
+        },
+        {
+          "boat": "Motora",
+          "job": "Reparación de impacto en proa"
+        },
+        {
+          "boat": "Yate",
+          "job": "Escalera de carbono a medida"
+        },
+        {
+          "boat": "Velero",
+          "job": "Tratamiento de ósmosis"
+        }
+      ]
     },
     "testimonials": {
-      "title": "Lo Que Dicen Nuestros Clientes",
-      "testimonial1": {
-        "text": "Trabajo impecable en la restauración de mi yate. El acabado de pintura es sencillamente perfecto.",
-        "author": "Carlos M.",
-        "role": "Propietario Sunseeker 68"
-      },
-      "testimonial2": {
-        "text": "El equipo de Fibramar hizo un trabajo excepcional con la fibra de carbono de nuestro velero de regatas.",
-        "author": "Marc T.",
-        "role": "Racing Team Catalunya"
-      },
-      "testimonial3": {
-        "text": "Profesionales de verdad. El tratamiento de osmosis dejó el casco como nuevo.",
-        "author": "Josep A.",
-        "role": "Propietario Beneteau 50"
-      }
+      "title": "Lo que dicen los armadores"
     },
-    "cta": {
-      "title": "¿Listo para Transformar su Embarcación?",
-      "description": "Contáctenos para una evaluación personalizada y presupuesto sin compromiso.",
-      "whatsapp": "WhatsApp Directo",
-      "email": "Enviar Email"
+    "zone": {
+      "title": "En el puerto de Tarragona",
+      "lead": "Taller en el Muelle de Lérida, Marina Port Tarraco. Nos desplazamos a los puertos de la costa hasta Vilanova i la Geltrú.",
+      "base": "Taller",
+      "travel": "Desplazamiento",
+      "sea": "Mediterráneo",
+      "mapAria": "Costa entre Tarragona y Vilanova i la Geltrú con el taller en Tarragona"
+    },
+    "contact": {
+      "title": "Cuéntanos qué necesita tu barco",
+      "lead": "Presupuesto sin compromiso. Con el tipo de embarcación, la eslora y unas fotos te damos una primera valoración.",
+      "form": "Pedir presupuesto",
+      "whatsapp": "Escribir por WhatsApp",
+      "phone": "Teléfono y WhatsApp",
+      "email": "Email",
+      "workshop": "Taller"
     }
   },
   "services": {
@@ -129,32 +145,62 @@
       "fiberglass": {
         "title": "Reparación de Fibra de Vidrio",
         "description": "Reparaciones estructurales y estéticas de cascos, cubiertas y componentes. Restauramos la integridad de su embarcación con técnicas avanzadas de laminado y acabados perfectos.",
-        "features": ["Reparación de impactos y grietas", "Refuerzo estructural", "Reconstrucción de secciones", "Acabados invisibles"]
+        "features": [
+          "Reparación de impactos y grietas",
+          "Refuerzo estructural",
+          "Reconstrucción de secciones",
+          "Acabados invisibles"
+        ]
       },
       "painting": {
         "title": "Pintura Náutica Premium",
         "description": "Sistemas de pintura de alta gama para yates de lujo. Aplicación profesional con cabina climatizada y acabados espejo que perduran temporada tras temporada.",
-        "features": ["Pintura de línea de flotación", "Lacados de superestructura", "Antifouling profesional", "Acabados metalizados"]
+        "features": [
+          "Pintura de línea de flotación",
+          "Lacados de superestructura",
+          "Antifouling profesional",
+          "Acabados metalizados"
+        ]
       },
       "gelcoat": {
         "title": "Trabajos de Gelcoat",
         "description": "Restauración y aplicación de gelcoat para devolver el brillo original a su embarcación. Reparamos daños, igualamos colores y aplicamos capas de protección.",
-        "features": ["Igualación de color", "Reparación de crazing", "Pulido profesional", "Protección UV"]
+        "features": [
+          "Igualación de color",
+          "Reparación de crazing",
+          "Pulido profesional",
+          "Protección UV"
+        ]
       },
       "osmosis": {
         "title": "Tratamiento de Osmosis",
         "description": "Diagnóstico y tratamiento completo de osmosis. Eliminamos las ampollas, secamos el casco y aplicamos barreras epoxy de última generación.",
-        "features": ["Diagnóstico con humidímetro", "Pelado y secado", "Barrera epoxy", "Garantía extendida"]
+        "features": [
+          "Diagnóstico con humidímetro",
+          "Pelado y secado",
+          "Barrera epoxy",
+          "Garantía extendida"
+        ]
       },
       "polishing": {
         "title": "Pulido y Encerado",
         "description": "Servicios de detailing náutico profesional. Devolvemos el brillo a gelcoat y superficies pintadas con técnicas de pulido de alta precisión.",
-        "features": ["Pulido multicapa", "Eliminación de óxido", "Encerado cerámico", "Protección duradera"]
+        "features": [
+          "Pulido multicapa",
+          "Eliminación de óxido",
+          "Encerado cerámico",
+          "Protección duradera"
+        ]
       },
       "custom": {
         "title": "Proyectos Especiales",
         "description": "Trabajos a medida para regatistas, flotas deportivas y proyectos únicos. Desde modificaciones estructurales hasta personalizaciones exclusivas.",
-        "features": ["Modificaciones custom", "Optimización racing", "Carbono y kevlar", "Diseño a medida"]
+        "features": [
+          "Modificaciones custom",
+          "Optimización racing",
+          "Carbono y kevlar",
+          "Diseño a medida"
+        ]
       }
     },
     "cta": {
@@ -301,7 +347,7 @@
     }
   },
   "footer": {
-    "description": "Especialistas en composite y pintura náutica de lujo desde 1995. Puerto de Tarragona.",
+    "description": "Composite, pintura y reparación de yates en el puerto de Tarragona desde 1995.",
     "quickLinks": "Enlaces Rápidos",
     "services": "Servicios",
     "contact": "Contacto",
@@ -310,7 +356,8 @@
       "terms": "Términos y Condiciones",
       "cookies": "Política de Cookies"
     },
-    "copyright": "© 2024 Fibramar Tarraco. Todos los derechos reservados."
+    "copyright": "© 2024 Fibramar Tarraco. Todos los derechos reservados.",
+    "legalAria": "Legal"
   },
   "common": {
     "learnMore": "Saber Más",
@@ -318,5 +365,102 @@
     "back": "Volver",
     "loading": "Cargando...",
     "whatsapp": "WhatsApp"
+  },
+  "experience": {
+    "aria": "Del agua al taller y de vuelta",
+    "loading": "Preparando el taller",
+    "loaded": "Listo",
+    "scroll": "Desliza",
+    "railAria": "Capítulos",
+    "chapters": {
+      "intro": {
+        "short": "Inicio",
+        "title": "Composite y pintura para yates en Port Tarraco",
+        "lead": "Fibra de carbono, kevlar, fibra de vidrio y sistemas de pintura para embarcaciones de recreo, veleros de regata y grandes esloras.",
+        "cta": "Pedir presupuesto",
+        "whatsapp": "WhatsApp 609 874 869",
+        "fact1": "Taller en el puerto de Tarragona",
+        "fact2": "Desde 1995"
+      },
+      "dry": {
+        "short": "En seco",
+        "title": "Primero, el casco en seco",
+        "lead": "Sacamos la embarcación del agua y estudiamos el casco antes de tocarlo: daños, humedad del laminado y estado de la pintura. Con eso se decide el lijado, la imprimación y el sistema."
+      },
+      "repair": {
+        "short": "Reparación",
+        "title": "Un golpe en proa, paso a paso"
+      },
+      "layers": {
+        "short": "Capas",
+        "title": "Un casco son capas",
+        "lead": "Pintura, gelcoat y laminado de fibra de vidrio, kevlar o carbono. Reparamos y fabricamos cada capa, y sabemos cómo se une a la siguiente."
+      },
+      "paint": {
+        "short": "Pintura",
+        "title": "El acabado lo eliges tú",
+        "pick": "Color del casco",
+        "lead": "Estudio previo del casco, lijado, imprimación y aplicación con airless. Trabajamos con Awlgrip, Alexseal, Hempel, International, Jotun, Epifanes, Sikkens y Stoppani."
+      },
+      "launch": {
+        "short": "Botadura",
+        "title": "Y de vuelta al agua",
+        "lead": "Antifouling, pulido y entrega en el mismo puerto. Trabajamos en Tarragona, Torredembarra, Roda de Berà, Vilanova i la Geltrú y alrededores.",
+        "cta": "Pedir presupuesto",
+        "cta2": "Ver servicios"
+      }
+    },
+    "repair": {
+      "diagnosis": {
+        "name": "Diagnóstico",
+        "desc": "Localizamos el daño, medimos la humedad y vemos hasta qué capa llega."
+      },
+      "grind": {
+        "name": "Saneado",
+        "desc": "Lijamos en bisel hasta laminado sano para que el parche agarre."
+      },
+      "laminate": {
+        "name": "Laminado",
+        "desc": "Capas de tejido y resina que recuperan la resistencia original."
+      },
+      "fair": {
+        "name": "Masillado y lijado",
+        "desc": "Devolvemos la forma exacta del casco."
+      },
+      "finish": {
+        "name": "Gelcoat y pintura",
+        "desc": "Igualamos color y brillo hasta que la reparación no se ve."
+      }
+    },
+    "layers": {
+      "paint": {
+        "name": "Pintura",
+        "desc": "Imprimación y acabado"
+      },
+      "gelcoat": {
+        "name": "Gelcoat",
+        "desc": "Resina pigmentada que sella el laminado"
+      },
+      "glass": {
+        "name": "Fibra de vidrio",
+        "desc": "Laminado estructural del casco"
+      },
+      "kevlar": {
+        "name": "Kevlar",
+        "desc": "Refuerzo frente a impactos"
+      },
+      "carbon": {
+        "name": "Carbono",
+        "desc": "Rigidez con poco peso"
+      }
+    },
+    "paints": {
+      "navy": "Azul Fibramar",
+      "white": "Blanco",
+      "graphite": "Grafito",
+      "flag": "Azul bandera",
+      "racing": "Rojo regata",
+      "green": "Verde inglés"
+    }
   }
 }

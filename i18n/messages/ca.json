@@ -32,92 +32,108 @@
     "projects": "Projectes",
     "about": "Nosaltres",
     "contact": "Contacte",
-    "requestQuote": "Sol·licitar Pressupost"
+    "requestQuote": "Sol·licitar Pressupost",
+    "language": "Idioma",
+    "main": "Principal",
+    "menu": "Menú",
+    "openMenu": "Obrir menú"
   },
   "home": {
-    "hero": {
-      "eyebrow": "TARRAGONA · DES DE 1995",
-      "title": "Excel·lència en Composite i Pintura Nàutica",
-      "subtitle": "Artesans del Mar des de 1995",
-      "description": "Transformem embarcacions amb la màxima precisió i acabats de luxe. Especialistes en fibra de carboni, kevlar, fibra de vidre i pintura per a iots al Port de Tarragona.",
-      "cta": "Contactar per WhatsApp",
-      "ctaSecondary": "Veure Projectes"
-    },
-    "trustStrip": {
-      "years": "+30 anys",
-      "yearsLabel": "d'experiència",
-      "yachts": "Iots de luxe",
-      "yachtsLabel": "i regates",
-      "international": "Abast internacional",
-      "internationalLabel": "Espanya i Amèrica",
-      "location": "Port de Tarragona",
-      "locationLabel": "instal·lacions pròpies"
-    },
     "services": {
-      "title": "Els Nostres Serveis",
-      "subtitle": "Solucions integrals per a la seva embarcació",
-      "viewAll": "Veure Tots els Serveis",
-      "composite": {
-        "badge": "ALTA TECNOLOGIA",
-        "title": "Composite Avançat",
-        "description": "Fabricació a mida amb fibra de carboni, kevlar i fibra de vidre. Tècniques de laminat per a nàutica d'alt rendiment, regates i grans eslores."
+      "title": "Carboni, pintura i reparació",
+      "intro": "Tres oficis en un taller del port de Tarragona. El pressupost depèn de l'eslora, l'estat del buc, l'acabat i la tècnica.",
+      "carbon": {
+        "title": "Peces de carboni a mida",
+        "material": "Teixit de fibra de carboni",
+        "desc": "Dissenyem, fabriquem i instal·lem peces en fibra de carboni per a coberta i buc. Reparem esquerdes i trencaments en carboni existent.",
+        "more": "Veure composite",
+        "items": [
+          "Escales de bany i accés",
+          "Passamans, plataformes i suports",
+          "Reparació d'esquerdes i trencaments",
+          "Peces per a regata"
+        ]
       },
-      "painting": {
-        "badge": "ACABATS IMPECABLES",
-        "title": "Pintura i Tractaments",
-        "description": "Pintat d'estructures, antifouling, gel-coat original i tractaments especialitzats per a embarcacions de totes les dimensions. Acabats duradors i resistents."
+      "paint": {
+        "title": "Pintura d'embarcacions",
+        "material": "Superfície pintada de blau",
+        "desc": "De vaixells d'esbarjo a megaiots. Estudi previ del buc, polit, imprimació i aplicació amb airless, també sobre gelcoat. Protecció davant la sal, UV, humitat i químics.",
+        "more": "Veure pintura",
+        "items": [
+          "Buc i superestructura",
+          "Antifouling",
+          "Gelcoat i igualació de color",
+          "Polit i encerat"
+        ]
+      },
+      "repair": {
+        "title": "Reparació i refit",
+        "material": "Teixit de fibra de vidre",
+        "desc": "Reparació de fibra i pintura a buc i coberta: desperfectes, òxid i desgast. Refit i restauració d'embarcacions antigues, velers, iots i vaixells de pesca.",
+        "more": "Veure reparacions",
+        "items": [
+          "Danys per impacte i fissures",
+          "Tractament d'osmosi",
+          "Refit i restauració",
+          "Rehabilitació amb antifouling"
+        ]
       }
     },
-    "whyUs": {
-      "title": "Per Què Escollir-nos",
-      "experience": {
-        "title": "Més de 30 Anys d'Experiència",
-        "description": "Dècades perfeccionant tècniques artesanals en el sector nàutic de luxe."
-      },
-      "materials": {
-        "title": "Materials Premium",
-        "description": "Fibra de carboni, kevlar i materials d'última generació."
-      },
-      "team": {
-        "title": "Equip Especialitzat",
-        "description": "Artesans formats en les tècniques més avançades del sector."
-      },
-      "facilities": {
-        "title": "Instal·lacions Pròpies",
-        "description": "Taller al Port de Tarragona amb capacitat per a grans eslores."
-      },
-      "racing": {
-        "title": "Experiència en Regates",
-        "description": "Treballs per a equips de competició i embarcacions d'alt rendiment."
-      },
-      "warranty": {
-        "title": "Garantia de Qualitat",
-        "description": "Respatlem cada treball amb garanties sòlides i seguiment post-servei."
-      }
+    "brands": {
+      "title": "Sistemes de pintura amb què treballem"
+    },
+    "works": {
+      "title": "Treballs recents",
+      "intro": "Cada projecte amb fotos de l'abans, el procés i el lliurament.",
+      "pending": "Foto pendent",
+      "prev": "Anterior",
+      "next": "Següent",
+      "items": [
+        {
+          "boat": "Iot a motor",
+          "job": "Pintura completa de buc"
+        },
+        {
+          "boat": "Veler de regata",
+          "job": "Peces de carboni"
+        },
+        {
+          "boat": "Veler clàssic",
+          "job": "Refit i antifouling"
+        },
+        {
+          "boat": "Llanxa",
+          "job": "Reparació d'impacte a proa"
+        },
+        {
+          "boat": "Iot",
+          "job": "Escala de carboni a mida"
+        },
+        {
+          "boat": "Veler",
+          "job": "Tractament d'osmosi"
+        }
+      ]
     },
     "testimonials": {
-      "title": "El Que Diuen els Nostres Clients",
-      "testimonial1": {
-        "text": "Treball impecable en la restauració del meu iot. L'acabat de pintura és senzillament perfecte.",
-        "author": "Carlos M.",
-        "role": "Propietari Sunseeker 68"
-      },
-      "testimonial2": {
-        "text": "L'equip de Fibramar va fer un treball excepcional amb la fibra de carboni del nostre veler de regates.",
-        "author": "Marc T.",
-        "role": "Racing Team Catalunya"
-      },
-      "testimonial3": {
-        "text": "Professionals de veritat. El tractament d'osmosi va deixar el casc com nou.",
-        "author": "Josep A.",
-        "role": "Propietari Beneteau 50"
-      }
+      "title": "El que diuen els armadors"
     },
-    "cta": {
-      "title": "Preparat per Transformar la seva Embarcació?",
-      "description": "Contacti'ns per a una avaluació personalitzada i pressupost sense compromís.",
-      "whatsapp": "WhatsApp Directe",
-      "email": "Enviar Email"
+    "zone": {
+      "title": "Al port de Tarragona",
+      "lead": "Taller al Moll de Lleida, Marina Port Tarraco. Ens desplacem als ports de la costa fins a Vilanova i la Geltrú.",
+      "base": "Taller",
+      "travel": "Desplaçament",
+      "sea": "Mediterrani",
+      "mapAria": "Costa entre Tarragona i Vilanova i la Geltrú amb el taller a Tarragona"
+    },
+    "contact": {
+      "title": "Explica'ns què necessita el teu vaixell",
+      "lead": "Pressupost sense compromís. Amb el tipus d'embarcació, l'eslora i unes fotos et donem una primera valoració.",
+      "form": "Demanar pressupost",
+      "whatsapp": "Escriure per WhatsApp",
+      "phone": "Telèfon i WhatsApp",
+      "email": "Email",
+      "workshop": "Taller"
     }
   },
   "services": {
@@ -129,32 +145,62 @@
       "fiberglass": {
         "title": "Reparació de Fibra de Vidre",
         "description": "Reparacions estructurals i estètiques de cascs, cobertes i components. Restaurem la integritat de la seva embarcació amb tècniques avançades de laminat i acabats perfectes.",
-        "features": ["Reparació d'impactes i esquerdes", "Reforç estructural", "Reconstrucció de seccions", "Acabats invisibles"]
+        "features": [
+          "Reparació d'impactes i esquerdes",
+          "Reforç estructural",
+          "Reconstrucció de seccions",
+          "Acabats invisibles"
+        ]
       },
       "painting": {
         "title": "Pintura Nàutica Premium",
         "description": "Sistemes de pintura d'alta gamma per a iots de luxe. Aplicació professional amb cabina climatitzada i acabats mirall que perduren temporada rere temporada.",
-        "features": ["Pintura de línia de flotació", "Lacats de superestructura", "Antifouling professional", "Acabats metal·litzats"]
+        "features": [
+          "Pintura de línia de flotació",
+          "Lacats de superestructura",
+          "Antifouling professional",
+          "Acabats metal·litzats"
+        ]
       },
       "gelcoat": {
         "title": "Treballs de Gelcoat",
         "description": "Restauració i aplicació de gelcoat per tornar la brillantor original a la seva embarcació. Reparem danys, igualem colors i apliquem capes de protecció.",
-        "features": ["Igualació de color", "Reparació de crazing", "Polit professional", "Protecció UV"]
+        "features": [
+          "Igualació de color",
+          "Reparació de crazing",
+          "Polit professional",
+          "Protecció UV"
+        ]
       },
       "osmosis": {
         "title": "Tractament d'Osmosi",
         "description": "Diagnòstic i tractament complet d'osmosi. Eliminem les butllofes, assequem el casc i apliquem barreres epoxi d'última generació.",
-        "features": ["Diagnòstic amb humidímetre", "Pelat i assecat", "Barrera epoxi", "Garantia estesa"]
+        "features": [
+          "Diagnòstic amb humidímetre",
+          "Pelat i assecat",
+          "Barrera epoxi",
+          "Garantia estesa"
+        ]
       },
       "polishing": {
         "title": "Polit i Encerat",
         "description": "Serveis de detailing nàutic professional. Tornem la brillantor a gelcoat i superfícies pintades amb tècniques de polit d'alta precisió.",
-        "features": ["Polit multicapa", "Eliminació d'òxid", "Encerat ceràmic", "Protecció duradora"]
+        "features": [
+          "Polit multicapa",
+          "Eliminació d'òxid",
+          "Encerat ceràmic",
+          "Protecció duradora"
+        ]
       },
       "custom": {
         "title": "Projectes Especials",
         "description": "Treballs a mida per a regatistes, flotes esportives i projectes únics. Des de modificacions estructurals fins a personalitzacions exclusives.",
-        "features": ["Modificacions custom", "Optimització racing", "Carboni i kevlar", "Disseny a mida"]
+        "features": [
+          "Modificacions custom",
+          "Optimització racing",
+          "Carboni i kevlar",
+          "Disseny a mida"
+        ]
       }
     },
     "cta": {
@@ -301,7 +347,7 @@
     }
   },
   "footer": {
-    "description": "Especialistes en composite i pintura nàutica de luxe des de 1995. Port de Tarragona.",
+    "description": "Composite, pintura i reparació d'iots al port de Tarragona des de 1995.",
     "quickLinks": "Enllaços Ràpids",
     "services": "Serveis",
     "contact": "Contacte",
@@ -310,7 +356,8 @@
       "terms": "Termes i Condicions",
       "cookies": "Política de Cookies"
     },
-    "copyright": "© 2024 Fibramar Tarraco. Tots els drets reservats."
+    "copyright": "© 2024 Fibramar Tarraco. Tots els drets reservats.",
+    "legalAria": "Legal"
   },
   "common": {
     "learnMore": "Saber Més",
@@ -318,5 +365,102 @@
     "back": "Tornar",
     "loading": "Carregant...",
     "whatsapp": "WhatsApp"
+  },
+  "experience": {
+    "aria": "De l'aigua al taller i de tornada",
+    "loading": "Preparant el taller",
+    "loaded": "A punt",
+    "scroll": "Llisca",
+    "railAria": "Capítols",
+    "chapters": {
+      "intro": {
+        "short": "Inici",
+        "title": "Composite i pintura per a iots a Port Tarraco",
+        "lead": "Fibra de carboni, kevlar, fibra de vidre i sistemes de pintura per a embarcacions d'esbarjo, velers de regata i grans eslores.",
+        "cta": "Demanar pressupost",
+        "whatsapp": "WhatsApp 609 874 869",
+        "fact1": "Taller al port de Tarragona",
+        "fact2": "Des de 1995"
+      },
+      "dry": {
+        "short": "En sec",
+        "title": "Primer, el buc en sec",
+        "lead": "Traiem l'embarcació de l'aigua i estudiem el buc abans de tocar-lo: danys, humitat del laminat i estat de la pintura. Amb això es decideix el polit, la imprimació i el sistema."
+      },
+      "repair": {
+        "short": "Reparació",
+        "title": "Un cop a proa, pas a pas"
+      },
+      "layers": {
+        "short": "Capes",
+        "title": "Un buc són capes",
+        "lead": "Pintura, gelcoat i laminat de fibra de vidre, kevlar o carboni. Reparem i fabriquem cada capa, i sabem com s'uneix a la següent."
+      },
+      "paint": {
+        "short": "Pintura",
+        "title": "L'acabat el tries tu",
+        "pick": "Color del buc",
+        "lead": "Estudi previ del buc, polit, imprimació i aplicació amb airless. Treballem amb Awlgrip, Alexseal, Hempel, International, Jotun, Epifanes, Sikkens i Stoppani."
+      },
+      "launch": {
+        "short": "Avarada",
+        "title": "I de tornada a l'aigua",
+        "lead": "Antifouling, polit i lliurament al mateix port. Treballem a Tarragona, Torredembarra, Roda de Berà, Vilanova i la Geltrú i rodalies.",
+        "cta": "Demanar pressupost",
+        "cta2": "Veure serveis"
+      }
+    },
+    "repair": {
+      "diagnosis": {
+        "name": "Diagnosi",
+        "desc": "Localitzem el dany, mesurem la humitat i veiem fins a quina capa arriba."
+      },
+      "grind": {
+        "name": "Sanejament",
+        "desc": "Polim en bisell fins a laminat sa perquè el pedaç s'hi agafi."
+      },
+      "laminate": {
+        "name": "Laminat",
+        "desc": "Capes de teixit i resina que recuperen la resistència original."
+      },
+      "fair": {
+        "name": "Massillat i polit",
+        "desc": "Tornem la forma exacta del buc."
+      },
+      "finish": {
+        "name": "Gelcoat i pintura",
+        "desc": "Igualem color i brillantor fins que la reparació no es veu."
+      }
+    },
+    "layers": {
+      "paint": {
+        "name": "Pintura",
+        "desc": "Imprimació i acabat"
+      },
+      "gelcoat": {
+        "name": "Gelcoat",
+        "desc": "Resina pigmentada que segella el laminat"
+      },
+      "glass": {
+        "name": "Fibra de vidre",
+        "desc": "Laminat estructural del buc"
+      },
+      "kevlar": {
+        "name": "Kevlar",
+        "desc": "Reforç davant d'impactes"
+      },
+      "carbon": {
+        "name": "Carboni",
+        "desc": "Rigidesa amb poc pes"
+      }
+    },
+    "paints": {
+      "navy": "Blau Fibramar",
+      "white": "Blanc",
+      "graphite": "Grafit",
+      "flag": "Blau bandera",
+      "racing": "Vermell regata",
+      "green": "Verd anglès"
+    }
   }
 }
