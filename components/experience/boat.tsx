@@ -294,7 +294,7 @@ export function Boat({ pose, mobile }: { pose: React.MutableRefObject<BoatPose>;
               <mesh geometry={shell[2]} material={mats.paintOld} />
               <mesh geometry={shell[2]} material={mats.paintNew}>
                 <Decal position={decal.pos} rotation={decal.rot} scale={[0.62, 0.62, 0.5]}>
-                  <meshStandardMaterial map={mats.repairTex} emissiveMap={mats.repairTex} emissive="#ffffff" emissiveIntensity={0.35} transparent polygonOffset polygonOffsetFactor={-4} roughness={0.45} depthWrite={false} />
+                  <meshStandardMaterial map={mats.repairTex} emissiveMap={mats.repairTex} emissive="#ffffff" emissiveIntensity={0.12} transparent polygonOffset polygonOffsetFactor={-4} roughness={0.45} depthWrite={false} />
                 </Decal>
               </mesh>
               <mesh geometry={geo.transom} material={mats.paintNew} />

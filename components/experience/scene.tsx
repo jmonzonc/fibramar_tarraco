@@ -1,9 +1,9 @@
 'use client';
 
-import { Suspense, useEffect, useMemo, useRef } from 'react';
+import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber';
-import { Environment } from '@react-three/drei';
+import { Environment, PerformanceMonitor } from '@react-three/drei';
 import { EffectComposer, Bloom, Vignette, ToneMapping, SMAA } from '@react-three/postprocessing';
 import { ToneMappingMode } from 'postprocessing';
 import { Water } from 'three/examples/jsm/objects/Water.js';
@@ -84,8 +84,8 @@ function Ocean({ mobile }: { mobile: boolean }) {
   const water = useMemo(() => {
     normals.wrapS = normals.wrapT = THREE.RepeatWrapping;
     const w = new Water(new THREE.PlaneGeometry(400, 400), {
-      textureWidth: mobile ? 256 : 1024,
-      textureHeight: mobile ? 256 : 1024,
+      textureWidth: mobile ? 256 : 512,
+      textureHeight: mobile ? 256 : 512,
       waterNormals: normals,
       sunDirection: new THREE.Vector3(-0.55, 0.12, -0.83).normalize(),
       sunColor: 0xffc08c,
@@ -148,11 +148,12 @@ export default function Scene({ reduced, active }: { reduced: boolean; active: b
   const pose = useRef<BoatPose>({ y: 0, rotY: 0, explode: 0, bob: 1 });
   const mobile = typeof window !== 'undefined' && window.innerWidth < 760;
   const dprMax = mobile ? 1.5 : 2;
+  const [dpr, setDpr] = useState(dprMax);
 
   return (
     <Canvas
       frameloop={active ? 'always' : 'never'}
-      dpr={[1, dprMax]}
+      dpr={dpr}
       gl={{ antialias: false, powerPreference: 'high-performance', localClippingEnabled: true } as THREE.WebGLRendererParameters & { localClippingEnabled: boolean }}
       camera={{ position: [9, 2, 11], fov: 32, near: 0.1, far: 500 }}
       onCreated={({ gl }) => {
@@ -161,6 +162,12 @@ export default function Scene({ reduced, active }: { reduced: boolean; active: b
       }}
       aria-hidden="true"
     >
+ <PerformanceMonitor
+        onDecline={() => setDpr((d) => Math.max(0.75, d - 0.25))}
+        onIncline={() => setDpr((d) => Math.min(dprMax, d + 0.25))}
+        flipflops={3}
+        onFallback={() => setDpr(0.75)}
+      />
       <fog attach="fog" args={['#525a63', 45, 170]} />
       <Suspense fallback={null}>
         <Sky />

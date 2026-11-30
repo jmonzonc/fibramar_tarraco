@@ -42,15 +42,12 @@ export function Footer() {
           </ul>
         </div>
       </div>
-      <p className="footer-mark" aria-hidden="true">FIBRAMAR</p>
+      <svg className="footer-mark" viewBox="0 0 1000 120" aria-hidden="true" focusable="false">
+        <text x="500" y="104" textAnchor="middle" textLength="990" lengthAdjust="spacingAndGlyphs">FIBRAMAR</text>
+      </svg>
       <div className="footer-legal">
         <span>© 2026 Fibramar Tarraco</span>
         <span>Yacht services since 1995</span>
-        <nav aria-label={t('footer.legalAria')}>
-          <Link href={`/${locale}/privacidad`}>{t('footer.legal.privacy')}</Link>
-          <Link href={`/${locale}/aviso-legal`}>{t('footer.legal.terms')}</Link>
-          <Link href={`/${locale}/cookies`}>{t('footer.legal.cookies')}</Link>
-        </nav>
       </div>
     </footer>
   );

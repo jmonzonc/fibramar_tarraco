@@ -2,7 +2,6 @@
 
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
-import Image from 'next/image';
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useProgress } from '@react-three/drei';
@@ -41,27 +40,40 @@ function useWebGL() {
   return ok;
 }
 
-function Preloader({ hasGL }: { hasGL: boolean | null }) {
+function StageLoader({ hasGL }: { hasGL: boolean | null }) {
   const t = useTranslations('experience');
   const { progress } = useProgress();
   const ready = useExperience((s) => s.ready);
-  const done = hasGL === false || ready;
-  const [gone, setGone] = useState(false);
-  useEffect(() => {
-    if (!done) return;
-    const id = setTimeout(() => setGone(true), 1100);
-    return () => clearTimeout(id);
-  }, [done]);
-  if (gone) return null;
+  if (hasGL === false) return null;
   return (
-    <div className="preloader" data-done={done} role="status" aria-live="polite">
-      <Image src="/brand-emblem.png" alt="" width={84} height={62} priority />
-      <div className="preloader-bar">
-        <span style={{ transform: `scaleX(${done ? 1 : Math.max(0.04, progress / 100)})` }} />
-      </div>
-      <p>{done ? t('loaded') : t('loading')}</p>
+    <div className="stage-loader" data-done={ready} role="status" aria-live="polite">
+      <span className="stage-loader-bar">
+        <span style={{ transform: `scaleX(${ready ? 1 : Math.max(0.04, progress / 100)})` }} />
+      </span>
+      <span className="stage-loader-text">{ready ? t('loaded') : t('loading')}</span>
     </div>
   );
+}
+
+/** Mount the WebGL scene after first paint and an idle slot, so text paints first. */
+function useDeferredMount(enabled: boolean) {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    if (!enabled) return;
+    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
+    let id = 0;
+    const raf = requestAnimationFrame(() => {
+      id = w.requestIdleCallback ? w.requestIdleCallback(() => setMounted(true), { timeout: 1200 }) : window.setTimeout(() => setMounted(true), 300);
+    });
+    // never leave the stage waiting on a slow or failed asset
+    const guard = window.setTimeout(() => setState({ ready: true }), 12000);
+    return () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(id);
+      clearTimeout(guard);
+    };
+  }, [enabled]);
+  return mounted;
 }
 
 export function Story() {
@@ -75,6 +87,7 @@ export function Story() {
   const paint = useExperience((s) => s.paint);
   const [inView, setInView] = useState(true);
   const [reduced, setReduced] = useState(false);
+  const mountGL = useDeferredMount(!!hasGL);
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -125,13 +138,13 @@ export function Story() {
     setState({ paint: i, paintNonce: s.paintNonce + 1, paintFromWhite: false });
   };
 
-  const on = (i: number) => (ready || hasGL === false) && chapter === i;
+  const on = (i: number) => chapter === i;
 
   return (
     <section ref={section} id="experiencia" className="story" aria-label={t('aria')}>
-      <Preloader hasGL={hasGL} />
       <div className="stage">
-        <div className="stage-gl">{hasGL && <Scene reduced={reduced} active={inView} />}</div>
+        <div className="stage-gl" data-ready={ready}>{hasGL && mountGL && <Scene reduced={reduced} active={inView} />}</div>
+        <StageLoader hasGL={hasGL} />
         <div className="stage-shade" aria-hidden="true" />
 
         <div className={`ch${on(0) ? ' on' : ''}`}>
@@ -191,8 +204,8 @@ export function Story() {
 
         <nav className="rail" aria-label={t('railAria')}>
           {CHAPTERS.map((c, i) => (
-            <button key={c.id} type="button" onClick={() => goTo(i)} aria-current={chapter === i ? 'step' : undefined}>
-              <span>{t(`chapters.${c.id}.short`)}</span>
+            <button key={c.id} type="button" onClick={() => goTo(i)} aria-current={chapter === i ? 'step' : undefined} aria-label={t(`chapters.${c.id}.short`)}>
+              <span aria-hidden="true">{t(`chapters.${c.id}.short`)}</span>
               <i />
             </button>
           ))}
