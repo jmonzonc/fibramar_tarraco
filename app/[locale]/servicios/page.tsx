@@ -74,7 +74,7 @@ export default async function ServiciosPage({
     },
   ];
 
-  const whatsappNumber = '34977123456';
+  const whatsappNumber = '34609874869';
   const whatsappMessage = encodeURIComponent('Hola, me gustaría solicitar información sobre sus servicios.');
   const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
 

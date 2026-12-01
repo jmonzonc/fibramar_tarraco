@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 export function ContactInfo() {
   const t = useTranslations('contact');
 
-  const whatsappNumber = '34977123456';
+  const whatsappNumber = '34609874869';
   const whatsappMessage = encodeURIComponent('Hola, me gustaría solicitar información sobre sus servicios de pintura náutica.');
   const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
 
@@ -20,7 +20,7 @@ export function ContactInfo() {
       icon: Phone,
       label: t('info.phone.label'),
       value: t('info.phone.value'),
-      href: 'tel:+34977123456',
+      href: 'tel:+34609874869',
     },
     {
       icon: Mail,

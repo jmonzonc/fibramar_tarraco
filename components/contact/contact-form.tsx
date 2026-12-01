@@ -20,19 +20,46 @@ export function ContactForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const [mailHref, setMailHref] = useState<string | null>(null);
+
+  /** Builds the request as text and hands it to WhatsApp (primary) or email, so no lead depends on a backend. */
+  const buildBody = (form: HTMLFormElement) => {
+    const f = new FormData(form);
+    const v = (k: string) => String(f.get(k) ?? '').trim();
+    const line = (label: string, value: string) => (value ? `${label}: ${value}` : '');
+    return [
+      t('waIntro'),
+      '',
+      line(t('name'), v('name')),
+      line(t('phone'), v('phone')),
+      line(t('email'), v('email')),
+      line(t('service'), v('service') ? t(`serviceOptions.${v('service')}`) : ''),
+      line(t('boatType'), v('boatType')),
+      line(t('boatLength'), v('boatLength') ? `${v('boatLength')} m` : ''),
+      line(t('location'), v('location')),
+      line(t('timing'), v('timing') ? t(`timingOptions.${v('timing')}`) : ''),
+      '',
+      v('message'),
+    ]
+      .filter((l, i, arr) => l !== '' || (arr[i - 1] ?? '') !== '')
+      .join('\n');
+  };
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
     setStatus('idle');
-
-    // Simulate form submission
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-    
+    const body = buildBody(e.currentTarget);
+    const mail = `mailto:info@fibramartarraco.com?subject=${encodeURIComponent(t('subject'))}&body=${encodeURIComponent(body)}`;
+    setMailHref(mail);
+    const win = window.open(`https://wa.me/34609874869?text=${encodeURIComponent(body)}`, '_blank', 'noopener');
     setIsSubmitting(false);
-    setStatus('success');
+    setStatus(win === null ? 'error' : 'success');
   };
 
   const serviceOptions = [
+    { value: 'composite', label: t('serviceOptions.composite') },
+    { value: 'refit', label: t('serviceOptions.refit') },
     { value: 'painting', label: t('serviceOptions.painting') },
     { value: 'fiberglass', label: t('serviceOptions.fiberglass') },
     { value: 'gelcoat', label: t('serviceOptions.gelcoat') },
@@ -56,7 +83,7 @@ export function ContactForm() {
               id="name"
               name="name"
               required
-              placeholder="Juan García"
+              autoComplete="name"
               className="h-12"
             />
           </div>
@@ -67,7 +94,7 @@ export function ContactForm() {
               name="email"
               type="email"
               required
-              placeholder="juan@ejemplo.com"
+              autoComplete="email"
               className="h-12"
             />
           </div>
@@ -80,7 +107,7 @@ export function ContactForm() {
               id="phone"
               name="phone"
               type="tel"
-              placeholder="+34 600 000 000"
+              autoComplete="tel" required
               className="h-12"
             />
           </div>
@@ -107,7 +134,7 @@ export function ContactForm() {
             <Input
               id="boatType"
               name="boatType"
-              placeholder="Ej: Sunseeker Manhattan 60"
+              placeholder="Velero 24 m, motor yacht 30 m…"
               className="h-12"
             />
           </div>
@@ -123,6 +150,28 @@ export function ContactForm() {
           </div>
         </div>
 
+        <div className="grid gap-6 sm:grid-cols-2">
+          <div className="space-y-2">
+            <Label htmlFor="location">{t('location')}</Label>
+            <Input id="location" name="location" placeholder="Port Tarraco, Cambrils, Barcelona…" className="h-12" />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="timing">{t('timing')}</Label>
+            <Select name="timing">
+              <SelectTrigger id="timing" className="h-12">
+                <SelectValue placeholder="—" />
+              </SelectTrigger>
+              <SelectContent>
+                {(['urgent', 'months', 'season', 'flexible'] as const).map((k) => (
+                  <SelectItem key={k} value={k}>
+                    {t(`timingOptions.${k}`)}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+        </div>
+
         <div className="space-y-2">
           <Label htmlFor="message">{t('message')}</Label>
           <Textarea
@@ -135,15 +184,16 @@ export function ContactForm() {
           />
         </div>
 
-        {status === 'success' && (
-          <div className="p-4 rounded-lg bg-green-50 border border-green-200 text-green-800">
-            {t('success')}
-          </div>
-        )}
+        <p className="text-sm text-muted-foreground">{t('photosHint')}</p>
 
-        {status === 'error' && (
-          <div className="p-4 rounded-lg bg-red-50 border border-red-200 text-red-800">
-            {t('error')}
+        {status !== 'idle' && (
+          <div role="status" className="p-4 rounded-lg bg-green-50 border border-green-200 text-green-800">
+            {t('success')}{' '}
+            {mailHref && (
+              <a className="underline" href={mailHref}>
+                {t('submitAlt')}
+              </a>
+            )}
           </div>
         )}
 

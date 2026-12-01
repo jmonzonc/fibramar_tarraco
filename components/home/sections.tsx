@@ -3,6 +3,40 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import { WorksGallery } from './works-gallery';
 import { MAP } from './map-data';
 
+/** Names as listed on Fibramar's own clients page (fibramartarraco.com/clientes). */
+const CLIENTS = ['Lady Tatiana', 'Katara II', 'Fortuny', 'Sundara', 'Hetairos', 'Callisto', 'Forever One', 'Fancy One', 'Menura', 'Psyrax', 'Tiziana', 'Emotion', 'Sinera', 'Syl', 'Zig Zag', 'Tres Llops', 'Hellix', 'Marseille'];
+
+export async function Trust() {
+  const t = await getTranslations('home.trust');
+  const facts = t.raw('facts') as { k: string; v: string }[];
+  return (
+    <section className="band band--deep" aria-labelledby="trust-title">
+      <div className="wrap">
+        <div className="sechead">
+          <h2 id="trust-title" className="h-section">{t('title')}</h2>
+          <p className="muted">{t('lead')}</p>
+        </div>
+        <dl className="trust-facts">
+          {facts.map((f) => (
+            <div key={f.k}>
+              <dt>{f.k}</dt>
+              <dd>{f.v}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="trust-clients">
+          <p className="muted">{t('clients')}</p>
+          <ul>
+            {CLIENTS.map((c) => (
+              <li key={c}>{c}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 const BRANDS = ['Awlgrip', 'Alexseal', 'Hempel', 'International', 'Jotun', 'Epifanes', 'Sikkens', 'Stoppani'];
 
 /** Real testimonials only. Add entries verbatim with the client's permission; the section stays hidden while empty. */

@@ -43,7 +43,7 @@ type State = {
   repairStep: number;
 };
 
-let state: State = { paint: 0, paintNonce: 0, paintFromWhite: false, ready: false, chapter: 0, repairStep: 0 };
+let state: State = { paint: 1, paintNonce: 0, paintFromWhite: false, ready: false, chapter: 0, repairStep: 0 };
 const listeners = new Set<() => void>();
 
 /** Mutable, per-frame values. Read in useFrame; never trigger renders. */

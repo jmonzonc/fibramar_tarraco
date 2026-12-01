@@ -138,6 +138,32 @@
       "phone": "Telèfon i WhatsApp",
       "email": "Email",
       "workshop": "Taller"
+    },
+    "trust": {
+      "title": "Trenta anys treballant per a grans eslores",
+      "lead": "Fibra i pintura nàutica per a flotes esportives i iots de gran eslora, amb taller al port de Tarragona.",
+      "facts": [
+        {
+          "k": "Des de 1995",
+          "v": "Taller propi al Moll de Lleida, Port Tarraco."
+        },
+        {
+          "k": "Drassana BD",
+          "v": "Col·laborem en la construcció i el refit de grans velers."
+        },
+        {
+          "k": "Espanya i Amèrica",
+          "v": "Treballs a escala nacional i internacional."
+        },
+        {
+          "k": "Luxe i regata",
+          "v": "També indústria, automoció i construcció en composite."
+        }
+      ],
+      "clients": "Alguns clients",
+      "call": "Trucar",
+      "whatsapp": "WhatsApp",
+      "quote": "Pressupost"
     }
   },
   "services": {
@@ -322,7 +348,7 @@
       }
     },
     "form": {
-      "title": "Sol·licitar Pressupost",
+      "title": "Demanar pressupost",
       "name": "Nom complet",
       "email": "Email",
       "phone": "Telèfon",
@@ -330,19 +356,33 @@
       "boatLength": "Eslora (metres)",
       "service": "Servei requerit",
       "serviceOptions": {
+        "composite": "Peces o reparació en composite",
         "painting": "Pintura",
         "fiberglass": "Fibra de vidre",
         "gelcoat": "Gelcoat",
         "osmosis": "Osmosi",
         "polishing": "Polit i encerat",
         "custom": "Projecte especial",
-        "other": "Altre"
+        "other": "Altre",
+        "refit": "Refit"
       },
       "message": "Descripció del projecte",
-      "submit": "Enviar Sol·licitud",
-      "submitting": "Enviant...",
-      "success": "Gràcies! Ens posarem en contacte aviat.",
-      "error": "Ha ocorregut un error. Si us plau, torneu-ho a intentar."
+      "submit": "Enviar per WhatsApp",
+      "submitting": "Obrint WhatsApp…",
+      "success": "Hem obert WhatsApp amb la teva sol·licitud. Si no s'obre, envia-la per email o truca al 609 874 869.",
+      "error": "Ha ocorregut un error. Si us plau, torneu-ho a intentar.",
+      "submitAlt": "Enviar per email",
+      "location": "Port on és el vaixell",
+      "timing": "Quan ho necessites",
+      "timingOptions": {
+        "urgent": "Urgent",
+        "months": "D'aquí a 1–3 mesos",
+        "season": "Abans de la propera temporada",
+        "flexible": "Sense data tancada"
+      },
+      "photosHint": "Si tens fotos del dany o del buc, adjunta-les al xat de WhatsApp: amb elles donem una primera valoració més precisa.",
+      "waIntro": "Hola, vull demanar pressupost a Fibramar.",
+      "subject": "Sol·licitud de pressupost"
     },
     "whatsapp": {
       "title": "Prefereix WhatsApp?",

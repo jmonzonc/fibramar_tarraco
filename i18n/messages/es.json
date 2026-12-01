@@ -138,6 +138,32 @@
       "phone": "Teléfono y WhatsApp",
       "email": "Email",
       "workshop": "Taller"
+    },
+    "trust": {
+      "title": "Treinta años trabajando para grandes esloras",
+      "lead": "Fibra y pintura náutica para flotas deportivas y yates de gran eslora, con taller en el puerto de Tarragona.",
+      "facts": [
+        {
+          "k": "Desde 1995",
+          "v": "Taller propio en el Muelle de Lérida, Port Tarraco."
+        },
+        {
+          "k": "Astillero BD",
+          "v": "Colaboramos en la construcción y el refit de grandes veleros."
+        },
+        {
+          "k": "España y América",
+          "v": "Trabajos a nivel nacional e internacional."
+        },
+        {
+          "k": "Lujo y regata",
+          "v": "También industria, automoción y construcción en composite."
+        }
+      ],
+      "clients": "Algunos clientes",
+      "call": "Llamar",
+      "whatsapp": "WhatsApp",
+      "quote": "Presupuesto"
     }
   },
   "services": {
@@ -322,7 +348,7 @@
       }
     },
     "form": {
-      "title": "Solicitar Presupuesto",
+      "title": "Pedir presupuesto",
       "name": "Nombre completo",
       "email": "Email",
       "phone": "Teléfono",
@@ -330,19 +356,33 @@
       "boatLength": "Eslora (metros)",
       "service": "Servicio requerido",
       "serviceOptions": {
+        "composite": "Piezas o reparación en composite",
         "painting": "Pintura",
         "fiberglass": "Fibra de vidrio",
         "gelcoat": "Gelcoat",
         "osmosis": "Osmosis",
         "polishing": "Pulido y encerado",
         "custom": "Proyecto especial",
-        "other": "Otro"
+        "other": "Otro",
+        "refit": "Refit"
       },
       "message": "Descripción del proyecto",
-      "submit": "Enviar Solicitud",
-      "submitting": "Enviando...",
-      "success": "¡Gracias! Nos pondremos en contacto pronto.",
-      "error": "Ha ocurrido un error. Por favor, inténtelo de nuevo."
+      "submit": "Enviar por WhatsApp",
+      "submitting": "Abriendo WhatsApp…",
+      "success": "Hemos abierto WhatsApp con tu solicitud. Si no se abre, envíala por email o llama al 609 874 869.",
+      "error": "Ha ocurrido un error. Por favor, inténtelo de nuevo.",
+      "submitAlt": "Enviar por email",
+      "location": "Puerto donde está el barco",
+      "timing": "Cuándo lo necesitas",
+      "timingOptions": {
+        "urgent": "Urgente",
+        "months": "En 1–3 meses",
+        "season": "Antes de la próxima temporada",
+        "flexible": "Sin fecha cerrada"
+      },
+      "photosHint": "Si tienes fotos del daño o del casco, adjúntalas en el chat de WhatsApp: con ellas damos una primera valoración más precisa.",
+      "waIntro": "Hola, quiero pedir presupuesto a Fibramar.",
+      "subject": "Solicitud de presupuesto"
     },
     "whatsapp": {
       "title": "¿Prefiere WhatsApp?",

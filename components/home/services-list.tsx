@@ -6,10 +6,11 @@ import { motion, useMotionValue, useSpring, useReducedMotion } from 'motion/reac
 import { useLocale, useTranslations } from 'next-intl';
 import { weaveCanvas } from '@/components/experience/hull';
 
+/** Real material photos for composite services; paint keeps a lacquer swatch until workshop photos arrive. */
 const SERVICES = [
-  { id: 'carbon', tex: 'carbon' as const },
-  { id: 'paint', tex: null },
-  { id: 'repair', tex: 'glass' as const },
+  { id: 'carbon', tex: 'carbon' as const, img: '/img/services/fibra-carbono.webp' },
+  { id: 'paint', tex: null, img: null },
+  { id: 'repair', tex: 'glass' as const, img: '/img/services/fibra-vidrio.webp' },
 ];
 
 export function ServicesList() {
@@ -31,8 +32,12 @@ export function ServicesList() {
     });
   }, []);
 
-  const bg = (tex: string | null) =>
-    tex ? { backgroundImage: `url(${textures[tex] ?? ''})`, backgroundSize: '140px' } : { backgroundImage: 'linear-gradient(150deg,#0b4a6b,#043046 45%,#021a27)' };
+  const bg = (tex: string | null, img?: string | null) =>
+    img
+      ? { backgroundImage: `url(${img})`, backgroundSize: 'cover', backgroundPosition: 'center' }
+      : tex
+        ? { backgroundImage: `url(${textures[tex] ?? ''})`, backgroundSize: '140px' }
+        : { backgroundImage: 'linear-gradient(150deg,#0b4a6b,#043046 45%,#021a27)' };
 
   return (
     <section className="band" id="servicios" aria-labelledby="services-title">
@@ -55,14 +60,14 @@ export function ServicesList() {
             <motion.div
               className="svc-preview"
               aria-hidden="true"
-              style={{ x: sx, y: sy, ...bg(hover === null ? null : SERVICES[hover].tex) }}
+              style={{ x: sx, y: sy, ...bg(hover === null ? null : SERVICES[hover].tex, hover === null ? null : SERVICES[hover].img) }}
               animate={{ opacity: hover === null ? 0 : 1, scale: hover === null ? 0.92 : 1 }}
               transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
             />
           )}
           {SERVICES.map((s, i) => (
             <article key={s.id} className="svc-row" onPointerEnter={(e) => e.pointerType === 'mouse' && setHover(i)}>
-              <div className="svc-swatch" style={bg(s.tex)} role="img" aria-label={t(`${s.id}.material`)} />
+              <div className="svc-swatch" style={bg(s.tex, s.img)} role="img" aria-label={t(`${s.id}.material`)} />
               <div className="svc-body">
                 <h3 className="h-item">{t(`${s.id}.title`)}</h3>
                 <p>{t(`${s.id}.desc`)}</p>

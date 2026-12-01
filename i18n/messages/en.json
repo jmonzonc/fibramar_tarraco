@@ -138,6 +138,32 @@
       "phone": "Phone and WhatsApp",
       "email": "Email",
       "workshop": "Yard"
+    },
+    "trust": {
+      "title": "Thirty years working on large yachts",
+      "lead": "Composite and marine paint for racing fleets and large yachts, from our yard in the port of Tarragona.",
+      "facts": [
+        {
+          "k": "Since 1995",
+          "v": "Our own yard on Muelle de Lérida, Port Tarraco."
+        },
+        {
+          "k": "BD Shipyard",
+          "v": "We work on the build and refit of large sailing yachts."
+        },
+        {
+          "k": "Spain and the Americas",
+          "v": "Projects nationally and abroad."
+        },
+        {
+          "k": "Luxury and racing",
+          "v": "Also industrial, automotive and architectural composite."
+        }
+      ],
+      "clients": "Some of our clients",
+      "call": "Call",
+      "whatsapp": "WhatsApp",
+      "quote": "Quote"
     }
   },
   "services": {
@@ -322,7 +348,7 @@
       }
     },
     "form": {
-      "title": "Request Quote",
+      "title": "Request a quote",
       "name": "Full name",
       "email": "Email",
       "phone": "Phone",
@@ -330,19 +356,33 @@
       "boatLength": "Length (meters)",
       "service": "Required service",
       "serviceOptions": {
+        "composite": "Composite parts or repair",
         "painting": "Painting",
         "fiberglass": "Fiberglass",
         "gelcoat": "Gelcoat",
         "osmosis": "Osmosis",
         "polishing": "Polishing and waxing",
         "custom": "Special project",
-        "other": "Other"
+        "other": "Other",
+        "refit": "Refit"
       },
       "message": "Project description",
-      "submit": "Submit Request",
-      "submitting": "Submitting...",
-      "success": "Thank you! We will contact you soon.",
-      "error": "An error occurred. Please try again."
+      "submit": "Send via WhatsApp",
+      "submitting": "Opening WhatsApp…",
+      "success": "We opened WhatsApp with your request. If it didn't open, send it by email or call +34 609 874 869.",
+      "error": "An error occurred. Please try again.",
+      "submitAlt": "Send by email",
+      "location": "Port where the boat is",
+      "timing": "When do you need it",
+      "timingOptions": {
+        "urgent": "Urgent",
+        "months": "In 1–3 months",
+        "season": "Before next season",
+        "flexible": "No fixed date"
+      },
+      "photosHint": "If you have photos of the damage or the hull, attach them in the WhatsApp chat: they let us give a more accurate first assessment.",
+      "waIntro": "Hello, I'd like a quote from Fibramar.",
+      "subject": "Quote request"
     },
     "whatsapp": {
       "title": "Prefer WhatsApp?",
