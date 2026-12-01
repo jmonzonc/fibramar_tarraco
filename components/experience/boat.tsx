@@ -7,17 +7,25 @@ import { Decal, Html } from '@react-three/drei';
 import { useTranslations } from 'next-intl';
 import {
   L,
+  X0,
+  xOf,
+  uOfX,
   sheerY,
   sheerZ,
   hullPoint,
   stripGeometry,
   transomGeometry,
   deckGeometry,
+  bulbGeometry,
   sheerCurve,
-  weaveCanvas,
+  steelCanvas,
+  fairingCanvas,
+  helipadCanvas,
   teakCanvas,
   repairFrame,
   windowMask,
+  scoopMask,
+  portholeMask,
   bumpFrom,
 } from './hull';
 import { Topworks } from './topworks';
@@ -33,9 +41,13 @@ const canvasTex = (c: HTMLCanvasElement, repeat: [number, number] = [1, 1], srgb
   return t;
 };
 
-/** Damage spot on the starboard bow topside. */
-const DAMAGE_U = 0.76;
-const DAMAGE_S = 0.42;
+/** Damage spot: a quay scrape on the starboard bow topside. */
+export const DAMAGE_U = 0.62;
+export const DAMAGE_S = 0.26;
+/** Hull colour as delivered (white), before the paint chapter. */
+export const HULL_WHITE = '#f1f2f0';
+/** Foredeck touch-and-go helipad. */
+export const HELIPAD = { x: 2.78, r: 0.4 };
 
 export type BoatPose = { y: number; rotY: number; explode: number; bob: number; inWater: number };
 
@@ -48,25 +60,29 @@ export function Boat({ pose, mobile }: { pose: React.MutableRefObject<BoatPose>;
   const layerRefs = useRef<(THREE.Group | null)[]>([]);
   const labelRefs = useRef<(HTMLDivElement | null)[]>([]);
   const repairMarker = useRef<HTMLDivElement>(null);
-  const NU = mobile ? 80 : 180;
+  const NU = mobile ? 90 : 200;
 
   /* ---------- geometry ---------- */
   const geo = useMemo(() => {
     const shell = (off: number) => [
-      stripGeometry('bottom', NU, mobile ? 12 : 24, off),
-      stripGeometry('rail', NU, 3, off),
-      stripGeometry('topside', NU, mobile ? 14 : 28, off),
+      stripGeometry('bottom', NU, mobile ? 14 : 28, off),
+      stripGeometry('rail', NU, 2, off),
+      stripGeometry('topside', NU, mobile ? 16 : 32, off),
+      bulbGeometry(off),
     ];
     return {
-      layers: LAYERS.map((_, i) => shell(-i * 0.05)),
+      layers: LAYERS.map((_, i) => shell(-i * 0.022)),
       transom: transomGeometry(),
       deck: deckGeometry(),
+      // lower-deck guest windows, three per side
       windows: [
-        stripGeometry('topside', 40, 6, 0.005, [0.27, 0.44], [0.52, 0.7]),
-        stripGeometry('topside', 40, 6, 0.005, [0.46, 0.6], [0.54, 0.72]),
-      ],
-      // two spray strakes along the bottom
-      strakes: [0.45, 0.72].map((s) => stripGeometry('bottom', NU, 1, 0.012, [0.32, 0.93], [s, s + 0.025])),
+        [0.3, 0.38],
+        [0.4, 0.48],
+        [0.5, 0.58],
+      ].map((r) => stripGeometry('topside', 30, 6, 0.004, r as [number, number], [0.42, 0.53])),
+      // the Nuvolari Lenard sweep forward
+      scoop: stripGeometry('topside', 80, 16, 0.004, [0.6, 0.875], [0.5, 0.93]),
+      portholes: stripGeometry('topside', 50, 3, 0.004, [0.7, 0.84], [0.27, 0.34]),
     };
   }, [NU, mobile]);
 
@@ -76,7 +92,7 @@ export function Boat({ pose, mobile }: { pose: React.MutableRefObject<BoatPose>;
     const planeNew = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 99);
     const paint = () =>
       new THREE.MeshPhysicalMaterial({
-        color: PAINTS[0].hex,
+        color: HULL_WHITE,
         roughness: 0.2,
         metalness: 0,
         clearcoat: 1,
@@ -90,10 +106,12 @@ export function Boat({ pose, mobile }: { pose: React.MutableRefObject<BoatPose>;
     paintOld.clippingPlanes = [planeOld];
     paintNew.clippingPlanes = [planeNew];
 
-    const carbonC = weaveCanvas('carbon', 1024);
-    const kevlarC = weaveCanvas('kevlar', 1024);
-    const glassC = weaveCanvas('glass', 1024);
+    const steelC = steelCanvas(1024);
+    const fairC = fairingCanvas(512);
     const teakC = teakCanvas(1024);
+    const padTex = new THREE.CanvasTexture(helipadCanvas(1024));
+    padTex.colorSpace = THREE.SRGBColorSpace;
+    padTex.anisotropy = 8;
 
     const repairCanvas = document.createElement('canvas');
     repairCanvas.width = repairCanvas.height = 512;
@@ -101,6 +119,10 @@ export function Boat({ pose, mobile }: { pose: React.MutableRefObject<BoatPose>;
     repairTex.colorSpace = THREE.SRGBColorSpace;
 
     const winMask = new THREE.CanvasTexture(windowMask());
+    const scoopTex = new THREE.CanvasTexture(scoopMask());
+    const portTex = new THREE.CanvasTexture(portholeMask(10));
+    const hullGlass = (alphaMap: THREE.Texture) =>
+      new THREE.MeshPhysicalMaterial({ color: '#03080b', roughness: 0.02, metalness: 0.5, clearcoat: 1, alphaMap, alphaTest: 0.5, envMapIntensity: 2.4, side: THREE.DoubleSide });
 
     return {
       planeOld,
@@ -108,46 +130,33 @@ export function Boat({ pose, mobile }: { pose: React.MutableRefObject<BoatPose>;
       paintOld,
       paintNew,
       antifouling: new THREE.MeshPhysicalMaterial({ color: '#0b141b', roughness: 0.62, clearcoat: 0.25, clearcoatRoughness: 0.4, side: THREE.DoubleSide }),
-      bootStripe: new THREE.MeshPhysicalMaterial({ color: '#f4f5f3', roughness: 0.15, clearcoat: 1, clearcoatRoughness: 0.02, side: THREE.DoubleSide }),
-      gelcoat: new THREE.MeshPhysicalMaterial({ color: '#f1f3f1', roughness: 0.22, clearcoat: 0.8, clearcoatRoughness: 0.05, side: THREE.DoubleSide }),
-      glassFiber: new THREE.MeshPhysicalMaterial({
-        map: canvasTex(glassC, [3, 2]),
-        bumpMap: canvasTex(bumpFrom(glassC), [3, 2], false),
-        bumpScale: 1.2,
-        color: '#dcefe7',
-        roughness: 0.32,
-        clearcoat: 0.6,
-        transparent: true,
-        opacity: 0.82,
+      bootStripe: new THREE.MeshPhysicalMaterial({ color: '#1b2430', roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.05, side: THREE.DoubleSide }),
+      primer: new THREE.MeshPhysicalMaterial({ color: '#cdd1d3', roughness: 0.62, clearcoat: 0.1, side: THREE.DoubleSide }),
+      fairing: new THREE.MeshStandardMaterial({
+        map: canvasTex(fairC, [6, 2]),
+        bumpMap: canvasTex(bumpFrom(fairC), [6, 2], false),
+        bumpScale: 0.6,
+        roughness: 0.88,
         side: THREE.DoubleSide,
       }),
-      kevlar: new THREE.MeshPhysicalMaterial({
-        map: canvasTex(kevlarC, [3, 2]),
-        bumpMap: canvasTex(bumpFrom(kevlarC), [3, 2], false),
-        bumpScale: 1.5,
-        roughness: 0.36,
-        sheen: 0.8,
-        sheenRoughness: 0.4,
-        sheenColor: new THREE.Color('#ffe08a'),
-        anisotropy: 0.6,
-        side: THREE.DoubleSide,
-      }),
-      carbon: new THREE.MeshPhysicalMaterial({
-        map: canvasTex(carbonC, [3, 2]),
-        bumpMap: canvasTex(bumpFrom(carbonC), [3, 2], false),
-        bumpScale: 1.2,
-        roughness: 0.18,
-        metalness: 0.35,
-        clearcoat: 1,
-        clearcoatRoughness: 0.03,
-        anisotropy: 0.85,
+      epoxy: new THREE.MeshPhysicalMaterial({ color: '#7e8b84', roughness: 0.5, clearcoat: 0.35, clearcoatRoughness: 0.3, side: THREE.DoubleSide }),
+      steel: new THREE.MeshStandardMaterial({
+        map: canvasTex(steelC, [5, 2]),
+        bumpMap: canvasTex(bumpFrom(steelC), [5, 2], false),
+        bumpScale: 1.4,
+        metalness: 0.85,
+        roughness: 0.42,
+        envMapIntensity: 1.2,
         side: THREE.DoubleSide,
       }),
       white: new THREE.MeshPhysicalMaterial({ color: '#f3f4f3', roughness: 0.16, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 1.1 }),
       glass: new THREE.MeshPhysicalMaterial({ color: '#0a141a', roughness: 0.03, metalness: 0.25, clearcoat: 1, clearcoatRoughness: 0, envMapIntensity: 2.4, side: THREE.DoubleSide }),
-      hullWindow: new THREE.MeshPhysicalMaterial({ color: '#03080b', roughness: 0.02, metalness: 0.5, clearcoat: 1, alphaMap: winMask, alphaTest: 0.5, envMapIntensity: 2.4, side: THREE.DoubleSide }),
-      sling: new THREE.MeshStandardMaterial({ color: '#2a6f9e', roughness: 0.7, transparent: true, opacity: 0 }),
-      steel: new THREE.MeshStandardMaterial({ color: '#e6eaed', metalness: 1, roughness: 0.08, envMapIntensity: 1.6 }),
+      hullWindow: hullGlass(winMask),
+      scoopWindow: hullGlass(scoopTex),
+      porthole: hullGlass(portTex),
+      chrome: new THREE.MeshStandardMaterial({ color: '#e6eaed', metalness: 1, roughness: 0.08, envMapIntensity: 1.6 }),
+      helipad: new THREE.MeshStandardMaterial({ map: padTex, transparent: true, roughness: 0.6, polygonOffset: true, polygonOffsetFactor: -2 }),
+      padBase: new THREE.MeshStandardMaterial({ color: '#59626a', roughness: 0.82 }),
       teak: new THREE.MeshStandardMaterial({ map: canvasTex(teakC, [1, 1]), bumpMap: canvasTex(bumpFrom(teakC), [1, 1], false), bumpScale: 2, roughness: 0.78 }),
       cushion: new THREE.MeshPhysicalMaterial({ color: '#d9d4cb', roughness: 0.85, sheen: 0.6, sheenColor: new THREE.Color('#ffffff') }),
       dark: new THREE.MeshStandardMaterial({ color: '#1a2128', roughness: 0.5, metalness: 0.3 }),
@@ -159,42 +168,19 @@ export function Boat({ pose, mobile }: { pose: React.MutableRefObject<BoatPose>;
 
   const railGeo = useMemo(() => {
     const out: THREE.BufferGeometry[] = [];
+    // bulwark capping, then the handrail on top of it
     for (const side of [1, -1]) {
-      out.push(new THREE.TubeGeometry(sheerCurve(0.44, side, 0.42, 0.975, 0.07), 120, 0.016, 12));
-      out.push(new THREE.TubeGeometry(sheerCurve(0.22, side, 0.45, 0.97, 0.07), 120, 0.008, 8));
-      out.push(new THREE.TubeGeometry(sheerCurve(0.015, side, 0.0, 1, -0.012), 160, 0.028, 10));
+      out.push(new THREE.TubeGeometry(sheerCurve(0.004, side, 0.11, 0.975, 0.012), 200, 0.012, 8));
+      out.push(new THREE.TubeGeometry(sheerCurve(0.03, side, 0.11, 0.975, 0.02), 200, 0.005, 6));
     }
     return out;
   }, []);
-  const stanchions = useMemo(() => {
-    const pts: [number, number, number][] = [];
-    for (const side of [1, -1])
-      for (let u = 0.45; u < 0.97; u += 0.058) pts.push([(u - 0.5) * L, sheerY(u) + 0.22, (sheerZ(u) - 0.07) * side]);
-    return pts;
-  }, []);
 
-  const slingGeo = useMemo(
-    () =>
-      [0.3, 0.66].map((u) => {
-        const pts = [new THREE.Vector3((u - 0.5) * L, 10, -sheerZ(u) * 1.1)];
-        const p = new THREE.Vector3();
-        for (const [strip, side, rev] of [
-          ['topside', -1, true],
-          ['rail', -1, true],
-          ['bottom', -1, true],
-          ['bottom', 1, false],
-          ['rail', 1, false],
-          ['topside', 1, false],
-        ] as const)
-          for (let k = 0; k <= 6; k++) {
-            hullPoint(strip, u, rev ? 1 - k / 6 : k / 6, p);
-            pts.push(new THREE.Vector3(p.x, p.y - 0.035 * Math.sign(-p.y || 1), (p.z + 0.035) * side));
-          }
-        pts.push(new THREE.Vector3((u - 0.5) * L, 10, sheerZ(u) * 1.1));
-        return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 200, 0.05, 8);
-      }),
-    [],
-  );
+  /** Anchors stowed in hawse pockets, both bows. */
+  const anchors = useMemo(() => {
+    const p = hullPoint('topside', 0.905, 0.72, new THREE.Vector3());
+    return [1, -1].map((side) => ({ pos: [p.x, p.y, p.z * side + 0.004 * side] as [number, number, number], rotY: side > 0 ? -0.35 : Math.PI + 0.35 }));
+  }, []);
 
   /* ---------- repair decal placement ---------- */
   const decal = useMemo(() => {
@@ -217,13 +203,14 @@ export function Boat({ pose, mobile }: { pose: React.MutableRefObject<BoatPose>;
     if (!g) return;
     const p = pose.current;
     const now = state.clock.elapsedTime;
-    g.position.y = p.y + Math.sin(now * 1.1) * 0.04 * p.bob;
-    g.rotation.set(Math.sin(now * 0.8) * 0.014 * p.bob, p.rotY, Math.sin(now * 0.9 + 1) * 0.02 * p.bob);
+    // a 2,900 GT hull barely moves: slow, small heave and roll
+    g.position.y = p.y + Math.sin(now * 0.55) * 0.012 * p.bob;
+    g.rotation.set(Math.sin(now * 0.42) * 0.004 * p.bob, p.rotY, Math.sin(now * 0.37 + 1) * 0.003 * p.bob);
 
     layerRefs.current.forEach((lg, i) => {
       if (!lg) return;
-      lg.position.y = -i * 1.05 * p.explode;
-      lg.position.x = i * 0.42 * p.explode;
+      lg.position.y = -i * 0.56 * p.explode;
+      lg.position.x = i * 0.2 * p.explode;
       lg.visible = i === 0 || p.explode > 0.002;
     });
 
@@ -232,10 +219,6 @@ export function Boat({ pose, mobile }: { pose: React.MutableRefObject<BoatPose>;
       if (el) el.style.opacity = String(lo);
     });
 
-    const so = clamp(1 - Math.abs(live.smooth - 0.16) / 0.1);
-    mats.sling.opacity = so;
-    mats.sling.visible = so > 0.01;
-
     // paint sweep on chapter entry or swatch change
     const s = getState();
     const sw = sweep.current;
@@ -243,7 +226,7 @@ export function Boat({ pose, mobile }: { pose: React.MutableRefObject<BoatPose>;
       sw.nonce = s.paintNonce;
       const target = new THREE.Color(PAINTS[s.paint].hex);
       if (s.paintFromWhite || !target.equals(mats.paintNew.color)) {
-        mats.paintOld.color.copy(s.paintFromWhite ? new THREE.Color('#eef0ee') : mats.paintNew.color);
+        mats.paintOld.color.copy(s.paintFromWhite ? new THREE.Color(HULL_WHITE) : mats.paintNew.color);
         mats.paintNew.color.copy(target);
         sw.t0 = now;
         sw.dur = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 2.4;
@@ -291,7 +274,7 @@ export function Boat({ pose, mobile }: { pose: React.MutableRefObject<BoatPose>;
     if (repairMarker.current) repairMarker.current.style.opacity = String(clamp(1 - Math.abs(live.smooth - 0.31) / 0.04));
   });
 
-  const layerMat = [null, mats.gelcoat, mats.glassFiber, mats.kevlar, mats.carbon];
+  const layerMat = [null, mats.primer, mats.fairing, mats.epoxy, mats.steel];
   const repairT = () => clamp((live.smooth - REPAIR_RANGE[0]) / (REPAIR_RANGE[1] - REPAIR_RANGE[0]));
 
   return (
@@ -304,7 +287,7 @@ export function Boat({ pose, mobile }: { pose: React.MutableRefObject<BoatPose>;
               <mesh geometry={shell[1]} material={mats.bootStripe} />
               <mesh geometry={shell[2]} material={mats.paintOld} />
               <mesh geometry={shell[2]} material={mats.paintNew}>
-                <Decal position={decal.pos} rotation={decal.rot} scale={[0.62, 0.62, 0.5]}>
+                <Decal position={decal.pos} rotation={decal.rot} scale={[0.9, 0.42, 0.5]}>
                   <meshPhysicalMaterial
                     map={mats.repairTex}
                     transparent
@@ -316,47 +299,59 @@ export function Boat({ pose, mobile }: { pose: React.MutableRefObject<BoatPose>;
                   />
                 </Decal>
               </mesh>
-              {geo.strakes.map((sg, k) => (
-                <mesh key={k} geometry={sg} material={mats.antifouling} />
-              ))}
+              <mesh geometry={shell[3]} material={mats.antifouling} />
               <mesh geometry={geo.transom} material={mats.paintNew} />
               {geo.windows.map((wg, k) => (
                 <mesh key={k} geometry={wg} material={mats.hullWindow} />
               ))}
+              <mesh geometry={geo.scoop} material={mats.scoopWindow} />
+              <mesh geometry={geo.portholes} material={mats.porthole} />
               <mesh geometry={geo.deck} material={mats.teak} />
               {railGeo.map((rg, k) => (
-                <mesh key={k} geometry={rg} material={mats.steel} />
+                <mesh key={k} geometry={rg} material={k % 2 ? mats.chrome : mats.white} />
               ))}
-              {stanchions.map((s, k) => (
-                <mesh key={k} position={s} material={mats.steel}>
-                  <cylinderGeometry args={[0.011, 0.013, 0.44, 10]} />
-                </mesh>
+              <Topworks mobile={mobile} mats={{ ...mats, steel: mats.chrome }} />
+              {anchors.map((a, k) => (
+                <group key={k} position={a.pos} rotation={[0, a.rotY, 0]}>
+                  <mesh material={mats.dark} scale={[1, 0.62, 1]}>
+                    <circleGeometry args={[0.055, 28]} />
+                  </mesh>
+                  <mesh material={mats.chrome} position={[0, -0.01, 0.012]}>
+                    <boxGeometry args={[0.05, 0.065, 0.014]} />
+                  </mesh>
+                </group>
               ))}
-              <Topworks mobile={mobile} mats={mats} />
-              {/* anchor at the stem */}
-              <mesh position={[L / 2 + 0.72, sheerY(1) - 0.12, 0]} rotation={[0, 0, -0.5]} material={mats.steel}>
-                <boxGeometry args={[0.22, 0.06, 0.05]} />
+              {/* foredeck helipad */}
+              <mesh position={[HELIPAD.x, 0.607, 0]} rotation={[-Math.PI / 2, 0, 0]} material={mats.padBase}>
+                <circleGeometry args={[HELIPAD.r, 64]} />
               </mesh>
-              {/* swim platform */}
-              <mesh position={[-L / 2 - 0.36, 0.23, 0]} material={mats.teak}>
-                <boxGeometry args={[0.72, 0.05, sheerZ(0) * 1.9]} />
+              <mesh position={[HELIPAD.x, 0.609, 0]} rotation={[-Math.PI / 2, 0, -Math.PI / 2]} material={mats.helipad}>
+                <planeGeometry args={[HELIPAD.r * 2, HELIPAD.r * 2]} />
               </mesh>
-              <mesh position={[-L / 2 - 0.36, 0.17, 0]} material={mats.white}>
-                <boxGeometry args={[0.74, 0.08, sheerZ(0) * 1.92]} />
+              {/* hydraulic swim platform */}
+              <mesh position={[(X0 - L / 2) / 2, 0.075, 0]} material={mats.teak}>
+                <boxGeometry args={[X0 + L / 2, 0.02, sheerZ(0) * 1.8]} />
+              </mesh>
+              <mesh position={[(X0 - L / 2) / 2, 0.05, 0]} material={mats.white}>
+                <boxGeometry args={[X0 + L / 2 + 0.004, 0.035, sheerZ(0) * 1.82]} />
+              </mesh>
+              {/* beach club glazing in the transom */}
+              <mesh position={[X0 - 0.003, 0.16, 0]} rotation={[0, -Math.PI / 2, 0]} material={mats.glass}>
+                <planeGeometry args={[sheerZ(0) * 1.3, 0.15]} />
               </mesh>
               {/* navigation lights */}
-              <mesh position={[(0.9 - 0.5) * L, sheerY(0.9) + 0.1, sheerZ(0.9) - 0.03]}>
-                <sphereGeometry args={[0.03, 16, 16]} />
+              <mesh position={[1.2, 1.36, 0.62]}>
+                <sphereGeometry args={[0.014, 16, 16]} />
                 <meshBasicMaterial color={[0.3, 5, 1.2]} toneMapped={false} />
               </mesh>
-              <mesh position={[(0.9 - 0.5) * L, sheerY(0.9) + 0.1, -sheerZ(0.9) + 0.03]}>
-                <sphereGeometry args={[0.03, 16, 16]} />
+              <mesh position={[1.2, 1.36, -0.62]}>
+                <sphereGeometry args={[0.014, 16, 16]} />
                 <meshBasicMaterial color={[5, 0.25, 0.25]} toneMapped={false} />
               </mesh>
               {/* underwater lights */}
-              {[-0.55, 0.55].map((z) => (
-                <mesh key={z} position={[-L / 2 + 0.01, -0.2, z]} rotation={[0, -Math.PI / 2, 0]}>
-                  <circleGeometry args={[0.055, 24]} />
+              {[-0.42, -0.14, 0.14, 0.42].map((z) => (
+                <mesh key={z} position={[X0 - 0.004, -0.03, z]} rotation={[0, -Math.PI / 2, 0]}>
+                  <circleGeometry args={[0.022, 24]} />
                   <meshBasicMaterial color={[0.5, 2.4, 5]} toneMapped={false} />
                 </mesh>
               ))}
@@ -393,7 +388,7 @@ export function Boat({ pose, mobile }: { pose: React.MutableRefObject<BoatPose>;
                 rate={() => (sweepState.active ? 900 : 0)}
                 spawn={(pp, v) => {
                   const side = Math.random() > 0.5 ? 1 : -1;
-                  const u = clamp(sweepState.x / L + 0.5, 0, 1);
+                  const u = uOfX(sweepState.x);
                   const sp = hullPoint('topside', u, Math.random(), pp);
                   sp.z *= side;
                   sp.z += side * 0.08;
@@ -408,9 +403,9 @@ export function Boat({ pose, mobile }: { pose: React.MutableRefObject<BoatPose>;
               </Html>
             </>
           ) : (
-            shell.map((sg, k) => <mesh key={k} geometry={sg} material={layerMat[i]!} />)
+            shell.slice(0, 3).map((sg, k) => <mesh key={k} geometry={sg} material={layerMat[i]!} />)
           )}
-          <Html position={[-L * 0.28, sheerY(0.2) - 0.2 - i * 0.02, sheerZ(0.2)]} zIndexRange={[10, 0]} style={{ pointerEvents: 'none' }}>
+          <Html position={[xOf(0.4), sheerY(0.4) - 0.24 - i * 0.022, sheerZ(0.4)]} zIndexRange={[10, 0]} style={{ pointerEvents: 'none' }}>
             <div ref={(el) => void (labelRefs.current[i] = el)} className="layer-label" style={{ opacity: 0 }} aria-hidden="true">
               <i style={{ background: LAYERS[i].swatch }} />
               <span>
@@ -420,9 +415,6 @@ export function Boat({ pose, mobile }: { pose: React.MutableRefObject<BoatPose>;
             </div>
           </Html>
         </group>
-      ))}
-      {slingGeo.map((sg, k) => (
-        <mesh key={k} geometry={sg} material={mats.sling} />
       ))}
     </group>
   );

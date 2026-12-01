@@ -380,7 +380,7 @@
       "intro": {
         "short": "Start",
         "title": "Yacht composite and paint at Port Tarraco",
-        "lead": "Carbon fibre, kevlar, fibreglass and paint systems for leisure boats, racing yachts and large vessels.",
+        "lead": "Carbon fibre, Kevlar, glass fibre and paint systems for leisure boats, racing yachts and superyachts.",
         "cta": "Request a quote",
         "whatsapp": "WhatsApp +34 609 874 869",
         "fact1": "Yard in the port of Tarragona",
@@ -389,16 +389,16 @@
       "dry": {
         "short": "Hauled out",
         "title": "First, the hull out of the water",
-        "lead": "We haul the boat out and survey the hull before touching it: damage, laminate moisture and paint condition. That decides the sanding, the primer and the system."
+        "lead": "We haul the boat with whatever her size calls for: travel-lift, dry dock or ship lift. Then we survey the hull before touching it: impacts, paint thickness and the state of the system. That decides the sanding, the primer and the finish."
       },
       "repair": {
         "short": "Repair",
-        "title": "A bow impact, step by step"
+        "title": "A scrape on the bow, step by step"
       },
       "layers": {
         "short": "Layers",
         "title": "A hull is layers",
-        "lead": "Paint, gelcoat and a laminate of fibreglass, kevlar or carbon. We repair and build each layer, and we know how it bonds to the next."
+        "lead": "On a steel hull, the gloss you see is the last of many coats: epoxy primer, fairing compound, high-build primer and polyurethane. On composite it is gelcoat over glass, Kevlar or carbon laminates. We work on all of them, and know how each one bonds to the next."
       },
       "paint": {
         "short": "Paint",
@@ -417,54 +417,54 @@
     "repair": {
       "diagnosis": {
         "name": "Survey",
-        "desc": "We find the damage, measure moisture and see which layer it reaches."
+        "desc": "We locate the damage, measure film thickness and check whether it reaches the metal."
       },
       "grind": {
         "name": "Grind-out",
-        "desc": "A tapered grind back to sound laminate so the patch bonds."
+        "desc": "We sand back to clean metal, feathered into sound paint."
       },
       "laminate": {
-        "name": "Laminate",
-        "desc": "Layers of cloth and resin restore the original strength."
+        "name": "Primer and filler",
+        "desc": "Anti-corrosive epoxy on the steel, then filler to rebuild the volume."
       },
       "fair": {
-        "name": "Fair and sand",
-        "desc": "We bring back the exact shape of the hull."
+        "name": "Longboard fairing",
+        "desc": "We fair the filler to the hull's exact curvature."
       },
       "finish": {
-        "name": "Gelcoat and paint",
-        "desc": "Colour and gloss matched until the repair disappears."
+        "name": "Primer and topcoat",
+        "desc": "We match colour and gloss until the repair disappears."
       }
     },
     "layers": {
       "paint": {
-        "name": "Paint",
-        "desc": "Primer and topcoat"
+        "name": "Topcoat",
+        "desc": "Two-pack polyurethane: colour and gloss"
       },
-      "gelcoat": {
-        "name": "Gelcoat",
-        "desc": "Pigmented resin that seals the laminate"
+      "primer": {
+        "name": "High-build primer",
+        "desc": "Thick coat sanded to a mirror"
       },
-      "glass": {
-        "name": "Fibreglass",
-        "desc": "Structural hull laminate"
+      "fairing": {
+        "name": "Fairing",
+        "desc": "Gives the hull back its exact shape"
       },
-      "kevlar": {
-        "name": "Kevlar",
-        "desc": "Impact reinforcement"
+      "epoxy": {
+        "name": "Epoxy primer",
+        "desc": "Anti-corrosion barrier on the metal"
       },
-      "carbon": {
-        "name": "Carbon",
-        "desc": "Stiffness at low weight"
+      "steel": {
+        "name": "Steel",
+        "desc": "Blasted, welded steel hull"
       }
     },
     "paints": {
       "navy": "Fibramar blue",
       "white": "White",
+      "silver": "Silver",
       "graphite": "Graphite",
-      "flag": "Flag blue",
-      "racing": "Racing red",
-      "green": "British green"
+      "midnight": "Midnight blue",
+      "champagne": "Champagne"
     }
   }
 }

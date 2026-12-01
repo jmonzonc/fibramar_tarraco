@@ -380,7 +380,7 @@
       "intro": {
         "short": "Inici",
         "title": "Composite i pintura per a iots a Port Tarraco",
-        "lead": "Fibra de carboni, kevlar, fibra de vidre i sistemes de pintura per a embarcacions d'esbarjo, velers de regata i grans eslores.",
+        "lead": "Fibra de carboni, kevlar, fibra de vidre i sistemes de pintura per a embarcacions d'esbarjo, velers de regata i megaiots.",
         "cta": "Demanar pressupost",
         "whatsapp": "WhatsApp 609 874 869",
         "fact1": "Taller al port de Tarragona",
@@ -389,16 +389,16 @@
       "dry": {
         "short": "En sec",
         "title": "Primer, el buc en sec",
-        "lead": "Traiem l'embarcació de l'aigua i estudiem el buc abans de tocar-lo: danys, humitat del laminat i estat de la pintura. Amb això es decideix el polit, la imprimació i el sistema."
+        "lead": "Varem el vaixell amb el mitjà que demana la seva eslora: travel-lift, dic o elevador de vaixells. Després estudiem el buc abans de tocar-lo: cops, gruixos de pintura i estat del sistema. Amb això es decideix el polit, la imprimació i l'acabat."
       },
       "repair": {
         "short": "Reparació",
-        "title": "Un cop a proa, pas a pas"
+        "title": "Un frec a l'amura, pas a pas"
       },
       "layers": {
         "short": "Capes",
         "title": "Un buc són capes",
-        "lead": "Pintura, gelcoat i laminat de fibra de vidre, kevlar o carboni. Reparem i fabriquem cada capa, i sabem com s'uneix a la següent."
+        "lead": "En un buc d'acer, la brillantor que veus és l'última de moltes capes: imprimació epoxi, massilla, aparell i poliuretà. En composite són gelcoat i laminats de vidre, kevlar o carboni. Les treballem totes i sabem com s'uneix cadascuna a la següent."
       },
       "paint": {
         "short": "Pintura",
@@ -416,55 +416,55 @@
     },
     "repair": {
       "diagnosis": {
-        "name": "Diagnosi",
-        "desc": "Localitzem el dany, mesurem la humitat i veiem fins a quina capa arriba."
+        "name": "Diagnòstic",
+        "desc": "Localitzem el dany, mesurem gruixos i veiem si arriba al metall."
       },
       "grind": {
-        "name": "Sanejament",
-        "desc": "Polim en bisell fins a laminat sa perquè el pedaç s'hi agafi."
+        "name": "Sanejat",
+        "desc": "Polim fins a metall net i en bisell sobre la pintura sana."
       },
       "laminate": {
-        "name": "Laminat",
-        "desc": "Capes de teixit i resina que recuperen la resistència original."
+        "name": "Imprimació i massilla",
+        "desc": "Epoxi anticorrosió sobre l'acer i massilla per recuperar volum."
       },
       "fair": {
-        "name": "Massillat i polit",
-        "desc": "Tornem la forma exacta del buc."
+        "name": "Polit amb taula llarga",
+        "desc": "Igualem la massilla a la curvatura exacta del buc."
       },
       "finish": {
-        "name": "Gelcoat i pintura",
+        "name": "Aparell i acabat",
         "desc": "Igualem color i brillantor fins que la reparació no es veu."
       }
     },
     "layers": {
       "paint": {
-        "name": "Pintura",
-        "desc": "Imprimació i acabat"
+        "name": "Acabat",
+        "desc": "Poliuretà de dos components: color i brillantor"
       },
-      "gelcoat": {
-        "name": "Gelcoat",
-        "desc": "Resina pigmentada que segella el laminat"
+      "primer": {
+        "name": "Aparell",
+        "desc": "Capa d'alt gruix que es poleix a mirall"
       },
-      "glass": {
-        "name": "Fibra de vidre",
-        "desc": "Laminat estructural del buc"
+      "fairing": {
+        "name": "Massilla",
+        "desc": "Torna al buc la seva forma exacta"
       },
-      "kevlar": {
-        "name": "Kevlar",
-        "desc": "Reforç davant d'impactes"
+      "epoxy": {
+        "name": "Imprimació epoxi",
+        "desc": "Barrera anticorrosió sobre el metall"
       },
-      "carbon": {
-        "name": "Carboni",
-        "desc": "Rigidesa amb poc pes"
+      "steel": {
+        "name": "Acer",
+        "desc": "Buc d'acer rajat i soldat"
       }
     },
     "paints": {
       "navy": "Blau Fibramar",
       "white": "Blanc",
+      "silver": "Plata",
       "graphite": "Grafit",
-      "flag": "Blau bandera",
-      "racing": "Vermell regata",
-      "green": "Verd anglès"
+      "midnight": "Blau nit",
+      "champagne": "Xampany"
     }
   }
 }

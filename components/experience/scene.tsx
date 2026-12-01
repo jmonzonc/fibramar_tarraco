@@ -10,6 +10,7 @@ import { ToneMappingMode } from 'postprocessing';
 import { Water } from 'three/examples/jsm/objects/Water.js';
 import { Boat, type BoatPose } from './boat';
 import { live, setState, clamp, REPAIR_RANGE } from './store';
+import { keelY, uOfX } from './hull';
 
 /** Focus target shared between the rig and the depth-of-field pass. */
 const focus = { target: new THREE.Vector3(), bokeh: 1 };
@@ -17,15 +18,21 @@ const focus = { target: new THREE.Vector3(), bokeh: 1 };
 
 type Key = { p: number; cam: [number, number, number]; tgt: [number, number, number]; y: number; rotY: number; explode: number };
 
+/** Boat height while it sits on the lift. */
+const DRY_Y = 0.68;
+/** Platform top sits this far under the boat origin (keel + blocks). */
+const KEEL_CLEAR = 0.46;
+
 /** Camera path. Two keys share a pose during the repair chapter so the scroll scrubs the repair, not the camera. */
 const KEYS: Key[] = [
-  { p: 0.0, cam: [9.6, 2.1, 11.6], tgt: [0.6, 0.7, 0], y: 0, rotY: 0, explode: 0 },
-  { p: 0.16, cam: [0.4, 2.9, 16.5], tgt: [0, 1.9, 0], y: 2.15, rotY: 0, explode: 0 },
-  { p: 0.3, cam: [4.9, 2.95, 5.2], tgt: [2.55, 2.4, 0.9], y: 2.0, rotY: 0, explode: 0 },
-  { p: 0.46, cam: [4.6, 2.85, 4.9], tgt: [2.55, 2.4, 0.9], y: 2.0, rotY: 0, explode: 0 },
-  { p: 0.62, cam: [10.5, 6.4, 17], tgt: [0, 2.8, 0], y: 4.9, rotY: -0.45, explode: 1 },
-  { p: 0.8, cam: [-9.2, 2.6, 9.8], tgt: [0.4, 1.9, 0], y: 2.0, rotY: 0, explode: 0 },
-  { p: 1.0, cam: [10.8, 1.05, 8.4], tgt: [0, 0.55, 0], y: 0, rotY: 0.25, explode: 0 },
+  { p: 0.0, cam: [10.6, 2.5, 12.8], tgt: [0.5, 1.05, 0], y: 0, rotY: 0, explode: 0 },
+  { p: 0.08, cam: [7.4, 2.7, 15.2], tgt: [0.3, 1.1, 0], y: 0, rotY: 0, explode: 0 },
+  { p: 0.16, cam: [0.6, 2.35, 17.6], tgt: [0, 1.45, 0], y: DRY_Y, rotY: 0, explode: 0 },
+  { p: 0.3, cam: [2.3, 1.72, 3.95], tgt: [0.64, 0.93, 0.66], y: DRY_Y, rotY: 0, explode: 0 },
+  { p: 0.46, cam: [2.1, 1.66, 3.7], tgt: [0.64, 0.93, 0.66], y: DRY_Y, rotY: 0, explode: 0 },
+  { p: 0.62, cam: [10.6, 4.3, 16.6], tgt: [0.4, 1.7, 0], y: 2.9, rotY: -0.45, explode: 1 },
+  { p: 0.8, cam: [-9.8, 2.5, 10.6], tgt: [0.2, 1.4, 0], y: DRY_Y, rotY: 0, explode: 0 },
+  { p: 1.0, cam: [11.6, 1.35, 9.6], tgt: [0, 0.95, 0], y: 0, rotY: 0.25, explode: 0 },
 ];
 
 const smooth = (x: number) => x * x * (3 - 2 * x);
@@ -108,6 +115,114 @@ function Ocean({ mobile }: { mobile: boolean }) {
   return <primitive object={water} />;
 }
 
+/** How far the lift is raised for a given scroll position: up for the dry chapters, down for the exploded view and the launch. */
+function liftAmount(p: number) {
+  const up = (a: number, b: number) => clamp((p - a) / (b - a));
+  const ss = (x: number) => x * x * (3 - 2 * x);
+  return Math.max(ss(up(0.035, 0.1)) * (1 - ss(up(0.5, 0.56))), ss(up(0.7, 0.76)) * (1 - ss(up(0.9, 0.975))));
+}
+
+const PIER_Z = 1.22;
+/** Spaced to keep the repair close-up (x ≈ 0–2.5) clear. */
+const HOISTS = [-4.1, -2.6, -1.1, 2.9, 4.3];
+
+/**
+ * Ship lift (syncrolift type): a platform with keel blocks hoisted between two fixed piers.
+ * Large yachts are slipped this way or in a floating dock; a travel-lift tops out far below 2,500 t.
+ */
+function Lift({ pose }: { pose: React.MutableRefObject<BoatPose> }) {
+  const group = useRef<THREE.Group>(null);
+  const platform = useRef<THREE.Group>(null);
+  const cables = useRef<(THREE.Mesh | null)[]>([]);
+  const mats = useMemo(
+    () => ({
+      concrete: new THREE.MeshStandardMaterial({ color: '#8a8780', roughness: 0.92 }),
+      deck: new THREE.MeshStandardMaterial({ color: '#3a4249', roughness: 0.7, metalness: 0.35 }),
+      yellow: new THREE.MeshStandardMaterial({ color: '#e0b324', roughness: 0.5 }),
+      wood: new THREE.MeshStandardMaterial({ color: '#7a5a3a', roughness: 0.9 }),
+      hoist: new THREE.MeshStandardMaterial({ color: '#2e5a7a', roughness: 0.45, metalness: 0.4 }),
+      cable: new THREE.MeshStandardMaterial({ color: '#1b1e21', roughness: 0.4, metalness: 0.8 }),
+    }),
+    [],
+  );
+  /** Keel blocks sized to the keel line, so the hull lands on all of them at once. */
+  const blocks = useMemo(() => {
+    const out: { x: number; h: number }[] = [];
+    for (let x = -2.4; x <= 2.5; x += 0.42) out.push({ x, h: Math.max(0.03, keelY(uOfX(x)) + KEEL_CLEAR) });
+    return out;
+  }, []);
+
+  useFrame(() => {
+    const v = liftAmount(live.smooth);
+    const g = group.current;
+    const pl = platform.current;
+    if (!g || !pl) return;
+    g.visible = v > 0.002;
+    // piers break the surface first, then the platform follows the boat
+    g.position.y = (1 - v) * -1.25;
+    const top = Math.min(pose.current.y, DRY_Y) - KEEL_CLEAR - (1 - v) * 1.3;
+    pl.position.y = top - g.position.y;
+    cables.current.forEach((c) => {
+      if (!c) return;
+      const len = Math.max(0.01, 0.44 - pl.position.y);
+      c.scale.y = len;
+      c.position.y = 0.44 - len / 2;
+    });
+  });
+
+  return (
+    <group ref={group} visible={false}>
+      {[1, -1].map((side) => (
+        <group key={side}>
+          <mesh position={[0, -0.5, side * (PIER_Z + 0.55)]} material={mats.concrete}>
+            <boxGeometry args={[11.5, 1.5, 1.1]} />
+          </mesh>
+          <mesh position={[0, 0.252, side * (PIER_Z + 0.04)]} material={mats.yellow}>
+            <boxGeometry args={[11.5, 0.006, 0.05]} />
+          </mesh>
+          {HOISTS.map((x, k) => (
+            <group key={k}>
+              <mesh position={[x, 0.36, side * (PIER_Z + 0.16)]} material={mats.hoist}>
+                <boxGeometry args={[0.28, 0.22, 0.3]} />
+              </mesh>
+              <mesh position={[x, 0.42, side * (PIER_Z - 0.02)]} material={mats.hoist}>
+                <boxGeometry args={[0.1, 0.05, 0.16]} />
+              </mesh>
+            </group>
+          ))}
+        </group>
+      ))}
+      <group ref={platform}>
+        <mesh position={[0, -0.09, 0]} material={mats.deck}>
+          <boxGeometry args={[10.4, 0.18, PIER_Z * 2 - 0.06]} />
+        </mesh>
+        {[1, -1].map((side) => (
+          <mesh key={side} position={[0, 0.002, side * (PIER_Z - 0.09)]} material={mats.yellow}>
+            <boxGeometry args={[10.4, 0.006, 0.03]} />
+          </mesh>
+        ))}
+        {blocks.map((b, k) => (
+          <group key={k} position={[b.x, 0, 0]}>
+            <mesh position={[0, (b.h - 0.012) / 2, 0]} material={mats.deck}>
+              <boxGeometry args={[0.1, b.h - 0.012, 0.16]} />
+            </mesh>
+            <mesh position={[0, b.h - 0.006, 0]} material={mats.wood}>
+              <boxGeometry args={[0.11, 0.012, 0.17]} />
+            </mesh>
+          </group>
+        ))}
+      </group>
+      {[1, -1].flatMap((side) =>
+        HOISTS.map((x, k) => (
+          <mesh key={`${side}${k}`} ref={(el) => void (cables.current[(side > 0 ? 0 : HOISTS.length) + k] = el)} position={[x, 0.2, side * (PIER_Z - 0.04)]} material={mats.cable}>
+            <cylinderGeometry args={[0.006, 0.006, 1, 6]} />
+          </mesh>
+        )),
+      )}
+    </group>
+  );
+}
+
 function Rig({ pose, reduced }: { pose: React.MutableRefObject<BoatPose>; reduced: boolean }) {
   const { camera, size } = useThree();
   const look = useRef(new THREE.Vector3());
@@ -131,7 +246,7 @@ function Rig({ pose, reduced }: { pose: React.MutableRefObject<BoatPose>; reduce
     const py = reduced ? 0 : state.pointer.y * 0.12;
     camera.position.set(s.cam[0] + px, s.cam[1] + py, s.cam[2]).sub(look.current).multiplyScalar(dist).add(look.current);
     camera.lookAt(look.current);
-    const inWater = clamp(1 - s.y / 0.6);
+    const inWater = clamp(1 - s.y / 0.3);
     pose.current.inWater = inWater;
     focus.target.copy(look.current);
     const rep = clamp(1 - Math.abs(live.smooth - (REPAIR_RANGE[0] + REPAIR_RANGE[1]) / 2) / 0.12);
@@ -202,6 +317,7 @@ export default function Scene({ reduced, active }: { reduced: boolean; active: b
         <directionalLight position={[-6, 4, -9]} intensity={2.2} color="#ffd3ad" />
         <directionalLight position={[8, 9, 10]} intensity={0.9} color="#cfe3f2" />
         <Boat pose={pose} mobile={mobile} />
+        <Lift pose={pose} />
         <Ocean mobile={mobile} />
         <Rig pose={pose} reduced={reduced} />
         <FocusDriver dof={dofRef} />

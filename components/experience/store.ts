@@ -2,21 +2,23 @@
 
 import { useSyncExternalStore } from 'react';
 
+/** Megayacht topcoat palette (two-pack polyurethane). */
 export const PAINTS = [
   { id: 'navy', hex: '#043046' },
-  { id: 'white', hex: '#eceeec' },
+  { id: 'white', hex: '#f1f2f0' },
+  { id: 'silver', hex: '#a7adb1' },
   { id: 'graphite', hex: '#2b3136' },
-  { id: 'flag', hex: '#1d4b9c' },
-  { id: 'racing', hex: '#a8231b' },
-  { id: 'green', hex: '#15372b' },
+  { id: 'midnight', hex: '#0d1a2e' },
+  { id: 'champagne', hex: '#bcae93' },
 ] as const;
 
+/** Paint system on a steel hull, outside in. */
 export const LAYERS = [
   { id: 'paint', swatch: '#043046' },
-  { id: 'gelcoat', swatch: '#eef0ee' },
-  { id: 'glass', swatch: '#bfd8cf' },
-  { id: 'kevlar', swatch: '#d4a62a' },
-  { id: 'carbon', swatch: '#16181a' },
+  { id: 'primer', swatch: '#cdd1d3' },
+  { id: 'fairing', swatch: '#d9ccb2' },
+  { id: 'epoxy', swatch: '#7e8b84' },
+  { id: 'steel', swatch: '#8b9197' },
 ] as const;
 
 /** Scroll keyframes. p = normalised progress through the story section. */

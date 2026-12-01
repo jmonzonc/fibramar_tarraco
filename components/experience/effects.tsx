@@ -91,7 +91,7 @@ export function Foam({ visible }: { visible: () => number }) {
   const { geo, mat } = useMemo(() => {
     const wl = waterline(0.0, 120);
     const inner = 0.0;
-    const outer = 0.55;
+    const outer = 0.32;
     const pos: number[] = [];
     const uv: number[] = [];
     const idx: number[] = [];
