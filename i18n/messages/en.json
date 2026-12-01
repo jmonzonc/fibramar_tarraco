@@ -120,11 +120,15 @@
     },
     "zone": {
       "title": "In the port of Tarragona",
-      "lead": "Yard on Muelle de Lérida, Marina Port Tarraco. We travel to ports along the coast up to Vilanova i la Geltrú.",
+      "lead": "Yard on Muelle de Lérida, Marina Port Tarraco. We work in ports along the coast from Cambrils to Vilanova i la Geltrú, and travel to any port in Spain.",
       "base": "Yard",
       "travel": "On site",
       "sea": "Mediterranean",
-      "mapAria": "Coast between Tarragona and Vilanova i la Geltrú with the yard in Tarragona"
+      "mapAria": "Coast between Cambrils and Vilanova i la Geltrú with the yard in Tarragona",
+      "national": "Rest of Spain",
+      "onRequest": "On request",
+      "spainAria": "Map of Spain with Tarragona as base and travel nationwide",
+      "spainCaption": "We travel to any port on the mainland and the Balearic Islands"
     },
     "contact": {
       "title": "Tell us what your boat needs",

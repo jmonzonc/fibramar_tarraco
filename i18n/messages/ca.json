@@ -120,11 +120,15 @@
     },
     "zone": {
       "title": "Al port de Tarragona",
-      "lead": "Taller al Moll de Lleida, Marina Port Tarraco. Ens desplacem als ports de la costa fins a Vilanova i la Geltrú.",
+      "lead": "Taller al Moll de Lleida, Marina Port Tarraco. Treballem als ports de la costa, de Cambrils a Vilanova i la Geltrú, i ens desplacem a qualsevol port d'Espanya.",
       "base": "Taller",
       "travel": "Desplaçament",
       "sea": "Mediterrani",
-      "mapAria": "Costa entre Tarragona i Vilanova i la Geltrú amb el taller a Tarragona"
+      "mapAria": "Costa entre Cambrils i Vilanova i la Geltrú amb el taller a Tarragona",
+      "national": "Resta d'Espanya",
+      "onRequest": "Sota consulta",
+      "spainAria": "Mapa d'Espanya amb Tarragona com a base i desplaçaments a tot el país",
+      "spainCaption": "Desplaçament a qualsevol port de la península i les Balears"
     },
     "contact": {
       "title": "Explica'ns què necessita el teu vaixell",

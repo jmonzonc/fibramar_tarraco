@@ -157,37 +157,54 @@ export function weaveCanvas(kind: 'carbon' | 'kevlar' | 'glass', size = 512) {
   cv.width = cv.height = size;
   const g = cv.getContext('2d')!;
   const P = {
-    carbon: { base: '#0b0c0d', hi: '#61676c', lo: '#040405', n: 16, tw: true },
-    kevlar: { base: '#a97c12', hi: '#f6d872', lo: '#6a4b05', n: 16, tw: true },
-    glass: { base: '#a6c6bc', hi: '#f1f8f5', lo: '#7d9d94', n: 22, tw: false },
+    carbon: { gap: '#050506', lo: '#0d0f11', mid: '#23272b', hi: '#5b6269', n: 24, tw: true },
+    kevlar: { gap: '#5c4004', lo: '#9a720f', mid: '#d0a431', hi: '#f7dc85', n: 24, tw: true },
+    glass: { gap: '#8fb0a6', lo: '#b7d2c9', mid: '#d3e6df', hi: '#f4faf7', n: 28, tw: false },
   }[kind];
   const s = size / P.n;
-  g.fillStyle = P.base;
+  g.fillStyle = P.gap;
   g.fillRect(0, 0, size, size);
+  let seed = 3;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
   for (let i = 0; i < P.n; i++)
     for (let j = 0; j < P.n; j++) {
-      const warp = P.tw ? (i + j) % 4 < 2 : (i + j) % 2 === 0;
+      // 2x2 twill: the over/under pattern steps one tow per row
+      const warp = P.tw ? ((i - j) % 4 + 4) % 4 < 2 : (i + j) % 2 === 0;
       const x = i * s;
       const y = j * s;
+      const inset = s * 0.06;
       const gr = warp ? g.createLinearGradient(x, 0, x + s, 0) : g.createLinearGradient(0, y, 0, y + s);
       gr.addColorStop(0, P.lo);
+      gr.addColorStop(0.3, P.mid);
       gr.addColorStop(0.5, P.hi);
+      gr.addColorStop(0.7, P.mid);
       gr.addColorStop(1, P.lo);
       g.fillStyle = gr;
-      g.fillRect(x + 0.6, y + 0.6, s - 1.2, s - 1.2);
-      g.globalAlpha = 0.16;
-      g.strokeStyle = P.lo;
-      for (let k = 1; k < 6; k++) {
+      g.fillRect(x + (warp ? inset : 0), y + (warp ? 0 : inset), s - (warp ? inset * 2 : 0), s - (warp ? 0 : inset * 2));
+      // filaments along the tow
+      g.globalAlpha = 0.22;
+      g.lineWidth = 0.6;
+      for (let k = 1; k < 9; k++) {
+        g.strokeStyle = rnd() > 0.5 ? P.hi : P.lo;
         g.beginPath();
         if (warp) {
-          g.moveTo(x + (k * s) / 6, y);
-          g.lineTo(x + (k * s) / 6, y + s);
+          g.moveTo(x + (k * s) / 9, y);
+          g.lineTo(x + (k * s) / 9, y + s);
         } else {
-          g.moveTo(x, y + (k * s) / 6);
-          g.lineTo(x + s, y + (k * s) / 6);
+          g.moveTo(x, y + (k * s) / 9);
+          g.lineTo(x + s, y + (k * s) / 9);
         }
         g.stroke();
       }
+      // tow ends dip under the crossing tow
+      g.globalAlpha = 0.35;
+      const sh = warp ? g.createLinearGradient(0, y, 0, y + s) : g.createLinearGradient(x, 0, x + s, 0);
+      sh.addColorStop(0, P.gap);
+      sh.addColorStop(0.12, 'rgba(0,0,0,0)');
+      sh.addColorStop(0.88, 'rgba(0,0,0,0)');
+      sh.addColorStop(1, P.gap);
+      g.fillStyle = sh;
+      g.fillRect(x, y, s, s);
       g.globalAlpha = 1;
     }
   return cv;
@@ -353,4 +370,158 @@ export function windowMask(size = 256) {
   g.roundRect(4, 4, cv.width - 8, cv.height - 8, r);
   g.fill();
   return cv;
+}
+
+/* ---------- lofted superstructure ---------- */
+
+export type Section = { y: number; h: number; hw: number; top: number; n: number };
+
+/**
+ * Loft a rounded, tumblehomed section (superellipse top half) along x.
+ * theta runs from PI (port foot) over the roof to 0 (starboard foot).
+ */
+export function loftGeometry(
+  section: (x: number) => Section,
+  x0: number,
+  x1: number,
+  nx: number,
+  nt: number,
+  opts: { tRange?: [number, number]; xRange?: [number, number]; offset?: number } = {},
+) {
+  const [ta, tb] = opts.tRange ?? [0, 1];
+  const [xa, xb] = opts.xRange ?? [x0, x1];
+  const pos: number[] = [];
+  const uv: number[] = [];
+  const idx: number[] = [];
+  for (let i = 0; i <= nx; i++) {
+    const x = xa + ((xb - xa) * i) / nx;
+    const s = section(x);
+    for (let j = 0; j <= nt; j++) {
+      const t = ta + ((tb - ta) * j) / nt;
+      const th = Math.PI * (1 - t);
+      const c = Math.cos(th);
+      const sn = Math.sin(th);
+      const e = 2 / s.n;
+      const k = Math.pow(Math.abs(sn), e);
+      const yy = s.y + s.h * k;
+      const w = s.hw + (s.top - s.hw) * k;
+      const zz = Math.sign(c) * Math.pow(Math.abs(c), e) * w;
+      pos.push(x, yy, zz);
+      uv.push((x - x0) / (x1 - x0), t);
+    }
+  }
+  for (let i = 0; i < nx; i++)
+    for (let j = 0; j < nt; j++) {
+      const a = i * (nt + 1) + j;
+      const b = a + nt + 1;
+      idx.push(a, a + 1, b, b, a + 1, b + 1);
+    }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  if (opts.offset) {
+    const pa = g.attributes.position as THREE.BufferAttribute;
+    const na = g.attributes.normal as THREE.BufferAttribute;
+    for (let i = 0; i < pa.count; i++)
+      pa.setXYZ(i, pa.getX(i) + na.getX(i) * opts.offset, pa.getY(i) + na.getY(i) * opts.offset, pa.getZ(i) + na.getZ(i) * opts.offset);
+  }
+  return g;
+}
+
+/** Cap a loft at x with its section outline (faces -x by default). */
+export function loftCap(section: (x: number) => Section, x: number, facing: 1 | -1 = -1, scale = 1, lift = 0) {
+  const s = section(x);
+  const pts: THREE.Vector2[] = [];
+  const e = 2 / s.n;
+  for (let j = 0; j <= 40; j++) {
+    const th = Math.PI * (1 - j / 40);
+    const c = Math.cos(th);
+    const k = Math.pow(Math.abs(Math.sin(th)), e);
+    const w = s.hw + (s.top - s.hw) * k;
+    pts.push(new THREE.Vector2(Math.sign(c) * Math.pow(Math.abs(c), e) * w * scale, s.y + lift + s.h * k * scale));
+  }
+  const g = new THREE.ShapeGeometry(new THREE.Shape(pts), 24);
+  g.rotateY(facing < 0 ? -Math.PI / 2 : Math.PI / 2);
+  g.translate(x + facing * 0.002, 0, 0);
+  return g;
+}
+
+/** Waterline outline (starboard), sampled where the hull crosses y = wl. */
+export function waterline(wl = 0, n = 90) {
+  const out: THREE.Vector2[] = [];
+  const p = new THREE.Vector3();
+  for (let i = 0; i <= n; i++) {
+    const u = (i / n) * 0.985;
+    let best = 0;
+    let found = false;
+    let prevY = -Infinity;
+    let prevZ = 0;
+    for (const strip of ['bottom', 'rail', 'topside'] as Strip[]) {
+      for (let k = 0; k <= 24; k++) {
+        hullPoint(strip, u, k / 24, p);
+        if (!found && prevY > -Infinity && prevY <= wl && p.y >= wl) {
+          const f = (wl - prevY) / Math.max(1e-5, p.y - prevY);
+          best = prevZ + (p.z - prevZ) * f;
+          found = true;
+        }
+        prevY = p.y;
+        prevZ = p.z;
+      }
+    }
+    if (found) out.push(new THREE.Vector2((u - 0.5) * L, best));
+  }
+  return out;
+}
+
+export function nameCanvas(text: string, sub: string) {
+  const cv = document.createElement('canvas');
+  cv.width = 1024;
+  cv.height = 256;
+  const g = cv.getContext('2d')!;
+  g.clearRect(0, 0, 1024, 256);
+  g.fillStyle = '#e9ecea';
+  g.textAlign = 'center';
+  g.font = '600 112px Archivo, Arial, sans-serif';
+  // wide letterspacing like the logo
+  const letters = text.split('');
+  const spacing = 26;
+  let w = 0;
+  for (const l of letters) w += g.measureText(l).width + spacing;
+  let x = 512 - w / 2;
+  g.textAlign = 'left';
+  for (const l of letters) {
+    g.fillText(l, x, 140);
+    x += g.measureText(l).width + spacing;
+  }
+  g.font = '500 40px Archivo, Arial, sans-serif';
+  g.textAlign = 'center';
+  g.fillText(sub, 512, 214);
+  return cv;
+}
+
+/** Soft round sprite for particles. */
+export function dotCanvas(size = 64) {
+  const cv = document.createElement('canvas');
+  cv.width = cv.height = size;
+  const g = cv.getContext('2d')!;
+  const gr = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+  gr.addColorStop(0, 'rgba(255,255,255,1)');
+  gr.addColorStop(0.4, 'rgba(255,255,255,0.5)');
+  gr.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = gr;
+  g.fillRect(0, 0, size, size);
+  return cv;
+}
+
+/** Grayscale height map from a weave canvas, used as bump for fabrics. */
+export function bumpFrom(cv: HTMLCanvasElement) {
+  const out = document.createElement('canvas');
+  out.width = cv.width;
+  out.height = cv.height;
+  const g = out.getContext('2d')!;
+  g.filter = 'grayscale(1) contrast(1.4)';
+  g.drawImage(cv, 0, 0);
+  return out;
 }

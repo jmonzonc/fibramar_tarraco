@@ -3,12 +3,16 @@
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber';
-import { Environment, PerformanceMonitor } from '@react-three/drei';
-import { EffectComposer, Bloom, Vignette, ToneMapping, SMAA } from '@react-three/postprocessing';
+import { Environment, Lightformer, PerformanceMonitor } from '@react-three/drei';
+import { EffectComposer, Bloom, Vignette, ToneMapping, SMAA, DepthOfField, BrightnessContrast, HueSaturation } from '@react-three/postprocessing';
+import type { DepthOfFieldEffect } from 'postprocessing';
 import { ToneMappingMode } from 'postprocessing';
 import { Water } from 'three/examples/jsm/objects/Water.js';
 import { Boat, type BoatPose } from './boat';
-import { live, setState, clamp } from './store';
+import { live, setState, clamp, REPAIR_RANGE } from './store';
+
+/** Focus target shared between the rig and the depth-of-field pass. */
+const focus = { target: new THREE.Vector3(), bokeh: 1 };
 
 
 type Key = { p: number; cam: [number, number, number]; tgt: [number, number, number]; y: number; rotY: number; explode: number };
@@ -123,15 +127,30 @@ function Rig({ pose, reduced }: { pose: React.MutableRefObject<BoatPose>; reduce
     const dist = wide ? 1 : 1.5;
     look.current.set(...s.tgt);
     // subtle parallax from pointer, decorative only
-    const px = reduced ? 0 : state.pointer.x * 0.25;
+    const px = reduced ? 0 : state.pointer.x * 0.25 + Math.sin(state.clock.elapsedTime * 0.11) * 0.5 * clamp(1 - live.smooth / 0.08);
     const py = reduced ? 0 : state.pointer.y * 0.12;
     camera.position.set(s.cam[0] + px, s.cam[1] + py, s.cam[2]).sub(look.current).multiplyScalar(dist).add(look.current);
     camera.lookAt(look.current);
     const inWater = clamp(1 - s.y / 0.6);
+    pose.current.inWater = inWater;
+    focus.target.copy(look.current);
+    const rep = clamp(1 - Math.abs(live.smooth - (REPAIR_RANGE[0] + REPAIR_RANGE[1]) / 2) / 0.12);
+    focus.bokeh = 0.5 + 4.5 * rep;
     pose.current.y = s.y;
     pose.current.rotY = s.rotY;
     pose.current.explode = s.explode;
     pose.current.bob = reduced ? 0 : inWater;
+  });
+  return null;
+}
+
+function FocusDriver({ dof }: { dof: React.RefObject<DepthOfFieldEffect | null> }) {
+  useFrame(() => {
+    const d = dof.current;
+    if (!d) return;
+    if (d.target) d.target.copy(focus.target);
+    else d.target = focus.target.clone();
+    d.bokehScale = focus.bokeh;
   });
   return null;
 }
@@ -145,10 +164,11 @@ function Ready() {
 }
 
 export default function Scene({ reduced, active }: { reduced: boolean; active: boolean }) {
-  const pose = useRef<BoatPose>({ y: 0, rotY: 0, explode: 0, bob: 1 });
+  const pose = useRef<BoatPose>({ y: 0, rotY: 0, explode: 0, bob: 1, inWater: 1 });
   const mobile = typeof window !== 'undefined' && window.innerWidth < 760;
   const dprMax = mobile ? 1.5 : 2;
   const [dpr, setDpr] = useState(dprMax);
+  const dofRef = useRef<DepthOfFieldEffect>(null);
 
   return (
     <Canvas
@@ -171,17 +191,27 @@ export default function Scene({ reduced, active }: { reduced: boolean; active: b
       <fog attach="fog" args={['#525a63', 45, 170]} />
       <Suspense fallback={null}>
         <Sky />
-        <Environment files="/hdri/kiara_1_dawn_1k.hdr" environmentIntensity={0.7} environmentRotation={[0, 2.2, 0]} />
+        <Environment files="/hdri/kiara_1_dawn_1k.hdr" frames={1} resolution={512} environmentIntensity={0.75} environmentRotation={[0, 2.2, 0]}>
+          {/* studio strips: crisp, long highlights along the gloss paint */}
+          <Lightformer form="rect" intensity={2.4} color="#ffffff" position={[0, 9, -2]} rotation-x={Math.PI / 2} scale={[40, 1.6, 1]} />
+          <Lightformer form="rect" intensity={1.2} color="#dfeaf2" position={[0, 4, 14]} scale={[40, 0.6, 1]} />
+          <Lightformer form="rect" intensity={1.0} color="#dfeaf2" position={[0, 2, -14]} rotation-y={Math.PI} scale={[40, 0.5, 1]} />
+          <Lightformer form="circle" intensity={3} color="#ffcf9e" position={[-10, 1.4, -15]} scale={4} />
+        </Environment>
         <hemisphereLight args={['#9fc4dc', '#05101a', 0.35]} />
         <directionalLight position={[-6, 4, -9]} intensity={2.2} color="#ffd3ad" />
         <directionalLight position={[8, 9, 10]} intensity={0.9} color="#cfe3f2" />
         <Boat pose={pose} mobile={mobile} />
         <Ocean mobile={mobile} />
         <Rig pose={pose} reduced={reduced} />
+        <FocusDriver dof={dofRef} />
         <EffectComposer multisampling={0} enableNormalPass={false}>
           <SMAA />
-          <Bloom mipmapBlur luminanceThreshold={1.05} luminanceSmoothing={0.25} intensity={0.4} radius={0.65} />
+          {mobile ? null : <DepthOfField ref={dofRef} target={[0, 1, 0]} focalLength={0.03} bokehScale={1.2} height={540} />}
+          <Bloom mipmapBlur luminanceThreshold={1.15} luminanceSmoothing={0.25} intensity={0.4} radius={0.65} />
           <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
+          <HueSaturation saturation={0.06} />
+          <BrightnessContrast contrast={0.07} />
           <Vignette eskil={false} offset={0.22} darkness={0.62} />
         </EffectComposer>
         <Ready />

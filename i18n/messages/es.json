@@ -120,11 +120,15 @@
     },
     "zone": {
       "title": "En el puerto de Tarragona",
-      "lead": "Taller en el Muelle de Lérida, Marina Port Tarraco. Nos desplazamos a los puertos de la costa hasta Vilanova i la Geltrú.",
+      "lead": "Taller en el Muelle de Lérida, Marina Port Tarraco. Trabajamos en los puertos de la costa, de Cambrils a Vilanova i la Geltrú, y nos desplazamos a cualquier puerto de España.",
       "base": "Taller",
       "travel": "Desplazamiento",
       "sea": "Mediterráneo",
-      "mapAria": "Costa entre Tarragona y Vilanova i la Geltrú con el taller en Tarragona"
+      "mapAria": "Costa entre Cambrils y Vilanova i la Geltrú con el taller en Tarragona",
+      "national": "Resto de España",
+      "onRequest": "Bajo consulta",
+      "spainAria": "Mapa de España con Tarragona como base y desplazamientos a todo el país",
+      "spainCaption": "Desplazamiento a cualquier puerto de la península y Baleares"
     },
     "contact": {
       "title": "Cuéntanos qué necesita tu barco",

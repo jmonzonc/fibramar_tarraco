@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { WorksGallery } from './works-gallery';
+import { MAP } from './map-data';
 
 const BRANDS = ['Awlgrip', 'Alexseal', 'Hempel', 'International', 'Jotun', 'Epifanes', 'Sikkens', 'Stoppani'];
 
@@ -66,64 +67,85 @@ export async function Testimonials() {
   );
 }
 
-const PLACES = [
-  { name: 'Vilanova i la Geltrú', lon: 1.725, lat: 41.224 },
-  { name: 'Roda de Berà', lon: 1.462, lat: 41.186 },
-  { name: 'Torredembarra', lon: 1.398, lat: 41.145 },
-  { name: 'Tarragona', lon: 1.235, lat: 41.105, base: true },
-];
-
 export async function Zone() {
   const t = await getTranslations('home.zone');
-  const X = (l: number) => 60 + ((l - 1.18) / (1.8 - 1.18)) * 680;
-  const Y = (l: number) => 440 - ((l - 41.06) / (41.26 - 41.06)) * 360;
-  const P = PLACES.map((p) => [X(p.lon), Y(p.lat) + 14] as const).reverse();
-  let coast = `M0,${P[0][1] + 40} C40,${P[0][1] + 30} ${P[0][0] - 40},${P[0][1] + 6} ${P[0][0]},${P[0][1]}`;
-  for (let i = 1; i < P.length; i++) {
-    const a = P[i - 1];
-    const b = P[i];
-    const dx = (b[0] - a[0]) / 2;
-    coast += ` C${a[0] + dx},${a[1] - (b[1] - a[1]) * 0.05} ${b[0] - dx},${b[1] + (a[1] - b[1]) * 0.1} ${b[0]},${b[1]}`;
-  }
-  coast += ` C${P[3][0] + 60},${P[3][1] - 30} 760,90 800,70`;
+  const { local, spain } = MAP;
+  const base = local.places.find((p) => p.name === 'Tarragona')!;
   return (
     <section className="band" id="zona" aria-labelledby="zone-title">
       <div className="wrap zone">
-        <div>
+        <div className="zone-copy">
           <h2 id="zone-title" className="h-section">{t('title')}</h2>
           <p className="muted" style={{ marginTop: 18, maxWidth: '46ch' }}>{t('lead')}</p>
           <ul className="zone-list">
-            {PLACES.slice().reverse().map((p) => (
+            {local.places.map((p) => (
               <li key={p.name}>
                 {p.name}
-                <small>{p.base ? t('base') : t('travel')}</small>
+                <small>{p.name === 'Tarragona' ? t('base') : t('travel')}</small>
               </li>
             ))}
+            <li className="zone-national">
+              {t('national')}
+              <small>{t('onRequest')}</small>
+            </li>
           </ul>
         </div>
-        <div className="map">
-          <svg viewBox="0 0 800 500" role="img" aria-label={t('mapAria')}>
-            <path d={`${coast} L800,500 L0,500Z`} fill="#0b2534" />
-            {[0, 1, 2, 3, 4].map((k) => (
-              <path key={k} d={coast} fill="none" stroke="#5f7d8f" strokeWidth={k ? 1 : 1.5} strokeOpacity={k ? 0.22 - k * 0.04 : 1} transform={`translate(${k * 5},${k * 14})`} />
-            ))}
-            {PLACES.map((p) => {
-              const x = X(p.lon);
-              const y = Y(p.lat);
-              return (
-                <g key={p.name}>
-                  {p.base && <circle cx={x} cy={y} r={20} fill="none" stroke="#fff" strokeOpacity={0.35} className="map-pulse" />}
-                  <circle cx={x} cy={y} r={p.base ? 8 : 5} fill={p.base ? '#fff' : '#a2b4c0'} />
-                  <text x={x - 12} y={y - 18} fill="#eef2f4" fontSize={p.base ? 20 : 16} textAnchor="end">
-                    {p.name}
-                  </text>
-                </g>
-              );
-            })}
-            <text x={560} y={420} fill="#5f7d8f" fontSize={15}>
-              {t('sea')}
-            </text>
-          </svg>
+        <div className="zone-maps">
+          <figure className="map map--local">
+            <svg viewBox={`0 0 ${local.w} ${local.h}`} role="img" aria-label={t('mapAria')}>
+              <defs>
+                <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stopColor="#0c2737" />
+                  <stop offset="1" stopColor="#07131c" />
+                </linearGradient>
+                <pattern id="contour" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
+                  <path d="M0 7h14" stroke="#ffffff" strokeOpacity="0.035" />
+                </pattern>
+              </defs>
+              <rect width={local.w} height={local.h} fill="url(#sea)" />
+              {[1, 2, 3, 4, 5].map((k) => (
+                <path key={k} d={local.land} fill="none" stroke="#7fa2b6" strokeOpacity={0.16 - k * 0.025} transform={`translate(${k * 4},${k * 13})`} />
+              ))}
+              <path d={local.land} fill="#15374b" />
+              <path d={local.land} fill="url(#contour)" />
+              <path d={local.land} fill="none" stroke="#8fb0c2" strokeWidth={1.4} />
+              <path
+                className="map-route"
+                d={`M${local.places[0].xy[0]},${local.places[0].xy[1] + 22} ${local.places.map((p) => `L${p.xy[0]},${p.xy[1] + 22}`).join(' ')}`}
+                fill="none"
+                stroke="#eef2f4"
+                strokeOpacity={0.4}
+                strokeDasharray="2 7"
+                strokeLinecap="round"
+              />
+              <circle cx={base.xy[0]} cy={base.xy[1]} r={26} fill="none" stroke="#fff" strokeOpacity={0.35} className="map-pulse" />
+              {local.places.map((p) => {
+                const isBase = p.name === 'Tarragona';
+                const below = p.name === 'Salou' || p.name === 'Torredembarra';
+                return (
+                  <g key={p.name}>
+                    <circle cx={p.xy[0]} cy={p.xy[1]} r={isBase ? 8 : 5} fill={isBase ? '#fff' : '#a2b4c0'} />
+                    <text x={p.xy[0]} y={below ? p.xy[1] + 34 : p.xy[1] - 18} fill="#eef2f4" fontSize={isBase ? 24 : 19} fontWeight={isBase ? 600 : 400} textAnchor="middle">
+                      {p.name}
+                    </text>
+                  </g>
+                );
+              })}
+              <text x={local.w * 0.62} y={local.h - 40} fill="#5f7d8f" fontSize={18} letterSpacing="2">
+                {t('sea')}
+              </text>
+            </svg>
+          </figure>
+          <figure className="map map--spain">
+            <svg viewBox={`0 0 ${spain.w} ${spain.h}`} role="img" aria-label={t('spainAria')}>
+              <path d={spain.land} fill="#102a39" stroke="#8fb0c2" strokeWidth={1} />
+              {[40, 90, 150, 220].map((r) => (
+                <circle key={r} cx={spain.base[0]} cy={spain.base[1]} r={r} fill="none" stroke="#eef2f4" strokeOpacity={0.18} strokeDasharray="2 6" />
+              ))}
+              <circle cx={spain.base[0]} cy={spain.base[1]} r={7} fill="#fff" />
+            </svg>
+            <figcaption>{t('spainCaption')}</figcaption>
+          </figure>
         </div>
       </div>
     </section>
