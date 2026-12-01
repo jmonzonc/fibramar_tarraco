@@ -3,7 +3,7 @@
 import { useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { useFrame } from '@react-three/fiber';
-import { Decal, Html } from '@react-three/drei';
+import { Decal, Html, useGLTF } from '@react-three/drei';
 import { useTranslations } from 'next-intl';
 import {
   L,
@@ -48,6 +48,92 @@ export const DAMAGE_S = 0.26;
 export const HULL_WHITE = '#f1f2f0';
 /** Foredeck touch-and-go helipad. */
 export const HELIPAD = { x: 2.78, r: 0.4 };
+
+/** Detailed superyacht model, converted from SketchUp to glTF (meshopt), one mesh per material group. */
+export const MODEL_URL = '/models/yacht.glb';
+useGLTF.preload(MODEL_URL);
+
+type ModelMats = {
+  paintOld: THREE.Material;
+  paintNew: THREE.Material;
+  antifouling: THREE.Material;
+  bootStripe: THREE.Material;
+  glass: THREE.Material;
+  teak: THREE.Material;
+  chrome: THREE.Material;
+  white: THREE.Material;
+  dark: THREE.Material;
+  cushion: THREE.Material;
+  pool: THREE.Material;
+  accent: THREE.Material;
+  repairTex: THREE.Texture;
+};
+
+/** Bake node transforms (quantisation offsets) into float geometry so meshes, raycasts and decals share one space. */
+function useYachtGeometries() {
+  const gltf = useGLTF(MODEL_URL);
+  return useMemo(() => {
+    gltf.scene.updateMatrixWorld(true);
+    const out: Record<string, THREE.BufferGeometry> = {};
+    gltf.scene.traverse((o) => {
+      const m = o as THREE.Mesh;
+      if (!m.isMesh) return;
+      const src = m.geometry;
+      const g = new THREE.BufferGeometry();
+      const toFloat = (a: THREE.BufferAttribute | THREE.InterleavedBufferAttribute) => {
+        const arr = new Float32Array(a.count * 3);
+        for (let i = 0; i < a.count; i++) {
+          arr[i * 3] = a.getX(i);
+          arr[i * 3 + 1] = a.getY(i);
+          arr[i * 3 + 2] = a.getZ(i);
+        }
+        return new THREE.BufferAttribute(arr, 3);
+      };
+      g.setAttribute('position', toFloat(src.attributes.position));
+      if (src.attributes.normal) g.setAttribute('normal', toFloat(src.attributes.normal));
+      if (src.index) g.setIndex(src.index.clone());
+      g.applyMatrix4(m.matrixWorld);
+      if (!g.attributes.normal) g.computeVertexNormals();
+      g.computeBoundingSphere();
+      out[m.name] = g;
+    });
+    return out;
+  }, [gltf]);
+}
+
+function YachtModel({ mats, decal }: { mats: ModelMats; decal: { pos: THREE.Vector3; rot: THREE.Euler } }) {
+  const geos = useYachtGeometries();
+  const nodes = Object.fromEntries(Object.entries(geos).map(([k, g]) => [k, { geometry: g }])) as Record<string, { geometry: THREE.BufferGeometry }>;
+  const pick: Record<string, THREE.Material> = {
+    underwater: mats.antifouling,
+    boot: mats.bootStripe,
+    glass: mats.glass,
+    teak: mats.teak,
+    steel: mats.chrome,
+    white: mats.white,
+    dark: mats.dark,
+    soft: mats.cushion,
+    pool: mats.pool,
+    accent: mats.accent,
+  };
+  return (
+    <group>
+      {Object.entries(pick).map(([name, m]) =>
+        nodes[name] ? <mesh key={name} geometry={nodes[name].geometry} material={m} /> : null,
+      )}
+      {nodes.paint && (
+        <>
+          <mesh geometry={nodes.paint.geometry} material={mats.paintOld} />
+          <mesh geometry={nodes.paint.geometry} material={mats.paintNew}>
+            <Decal position={decal.pos} rotation={decal.rot} scale={[0.72, 0.36, 0.4]}>
+              <meshPhysicalMaterial map={mats.repairTex} transparent polygonOffset polygonOffsetFactor={-4} roughness={0.5} clearcoat={0.3} depthWrite={false} />
+            </Decal>
+          </mesh>
+        </>
+      )}
+    </group>
+  );
+}
 
 export type BoatPose = { y: number; rotY: number; explode: number; bob: number; inWater: number };
 
@@ -158,6 +244,8 @@ export function Boat({ pose, mobile }: { pose: React.MutableRefObject<BoatPose>;
       helipad: new THREE.MeshStandardMaterial({ map: padTex, transparent: true, roughness: 0.6, polygonOffset: true, polygonOffsetFactor: -2 }),
       padBase: new THREE.MeshStandardMaterial({ color: '#59626a', roughness: 0.82 }),
       teak: new THREE.MeshStandardMaterial({ map: canvasTex(teakC, [1, 1]), bumpMap: canvasTex(bumpFrom(teakC), [1, 1], false), bumpScale: 2, roughness: 0.78 }),
+      pool: new THREE.MeshPhysicalMaterial({ color: '#5cc3d4', roughness: 0.05, clearcoat: 1 }),
+      accent: new THREE.MeshStandardMaterial({ color: '#8f2a22', roughness: 0.5 }),
       cushion: new THREE.MeshPhysicalMaterial({ color: '#d9d4cb', roughness: 0.85, sheen: 0.6, sheenColor: new THREE.Color('#ffffff') }),
       dark: new THREE.MeshStandardMaterial({ color: '#1a2128', roughness: 0.5, metalness: 0.3 }),
       repairTex,
@@ -182,9 +270,24 @@ export function Boat({ pose, mobile }: { pose: React.MutableRefObject<BoatPose>;
     return [1, -1].map((side) => ({ pos: [p.x, p.y, p.z * side + 0.004 * side] as [number, number, number], rotY: side > 0 ? -0.35 : Math.PI + 0.35 }));
   }, []);
 
-  /* ---------- repair decal placement ---------- */
+  /* ---------- repair decal placement: a point on the real hull, starboard bow ---------- */
+  const yachtGeos = useYachtGeometries();
   const decal = useMemo(() => {
-    const p = hullPoint('topside', DAMAGE_U, DAMAGE_S, new THREE.Vector3());
+    const hull = yachtGeos.paint ? new THREE.Mesh(yachtGeos.paint, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide })) : undefined;
+    const target = hullPoint('topside', DAMAGE_U, DAMAGE_S, new THREE.Vector3());
+    if (hull) {
+      const ray = new THREE.Raycaster(new THREE.Vector3(target.x, target.y, 3), new THREE.Vector3(0, 0, -1));
+      const hit = ray.intersectObject(hull, false)[0];
+      if (hit && hit.face) {
+        const n = hit.face.normal.clone();
+        if (n.z < 0) n.negate();
+        const o = new THREE.Object3D();
+        o.position.copy(hit.point);
+        o.lookAt(hit.point.clone().add(n));
+        return { pos: hit.point.clone(), rot: o.rotation.clone(), normal: n };
+      }
+    }
+    const p = target;
     const p2 = hullPoint('topside', DAMAGE_U + 0.01, DAMAGE_S, new THREE.Vector3());
     const p3 = hullPoint('topside', DAMAGE_U, DAMAGE_S + 0.02, new THREE.Vector3());
     const n = new THREE.Vector3().subVectors(p2, p).cross(new THREE.Vector3().subVectors(p3, p)).normalize();
@@ -193,7 +296,7 @@ export function Boat({ pose, mobile }: { pose: React.MutableRefObject<BoatPose>;
     o.position.copy(p);
     o.lookAt(p.clone().add(n));
     return { pos: p, rot: o.rotation.clone(), normal: n };
-  }, []);
+  }, [yachtGeos]);
 
   const sweep = useRef({ t0: 0, dur: 0, active: false, nonce: 0 });
   const repairDraw = useRef({ frame: -1, blend: -1 });
@@ -211,7 +314,7 @@ export function Boat({ pose, mobile }: { pose: React.MutableRefObject<BoatPose>;
       if (!lg) return;
       lg.position.y = -i * 0.56 * p.explode;
       lg.position.x = i * 0.2 * p.explode;
-      lg.visible = i === 0 || p.explode > 0.002;
+      lg.visible = i === 0 || p.explode > 0.06;
     });
 
     const lo = clamp((p.explode - 0.55) / 0.4);
@@ -283,78 +386,7 @@ export function Boat({ pose, mobile }: { pose: React.MutableRefObject<BoatPose>;
         <group key={i} ref={(el) => void (layerRefs.current[i] = el)}>
           {i === 0 ? (
             <>
-              <mesh geometry={shell[0]} material={mats.antifouling} />
-              <mesh geometry={shell[1]} material={mats.bootStripe} />
-              <mesh geometry={shell[2]} material={mats.paintOld} />
-              <mesh geometry={shell[2]} material={mats.paintNew}>
-                <Decal position={decal.pos} rotation={decal.rot} scale={[0.9, 0.42, 0.5]}>
-                  <meshPhysicalMaterial
-                    map={mats.repairTex}
-                    transparent
-                    polygonOffset
-                    polygonOffsetFactor={-4}
-                    roughness={0.5}
-                    clearcoat={0.3}
-                    depthWrite={false}
-                  />
-                </Decal>
-              </mesh>
-              <mesh geometry={shell[3]} material={mats.antifouling} />
-              <mesh geometry={geo.transom} material={mats.paintNew} />
-              {geo.windows.map((wg, k) => (
-                <mesh key={k} geometry={wg} material={mats.hullWindow} />
-              ))}
-              <mesh geometry={geo.scoop} material={mats.scoopWindow} />
-              <mesh geometry={geo.portholes} material={mats.porthole} />
-              <mesh geometry={geo.deck} material={mats.teak} />
-              {railGeo.map((rg, k) => (
-                <mesh key={k} geometry={rg} material={k % 2 ? mats.chrome : mats.white} />
-              ))}
-              <Topworks mobile={mobile} mats={{ ...mats, steel: mats.chrome }} />
-              {anchors.map((a, k) => (
-                <group key={k} position={a.pos} rotation={[0, a.rotY, 0]}>
-                  <mesh material={mats.dark} scale={[1, 0.62, 1]}>
-                    <circleGeometry args={[0.055, 28]} />
-                  </mesh>
-                  <mesh material={mats.chrome} position={[0, -0.01, 0.012]}>
-                    <boxGeometry args={[0.05, 0.065, 0.014]} />
-                  </mesh>
-                </group>
-              ))}
-              {/* foredeck helipad */}
-              <mesh position={[HELIPAD.x, 0.607, 0]} rotation={[-Math.PI / 2, 0, 0]} material={mats.padBase}>
-                <circleGeometry args={[HELIPAD.r, 64]} />
-              </mesh>
-              <mesh position={[HELIPAD.x, 0.609, 0]} rotation={[-Math.PI / 2, 0, -Math.PI / 2]} material={mats.helipad}>
-                <planeGeometry args={[HELIPAD.r * 2, HELIPAD.r * 2]} />
-              </mesh>
-              {/* hydraulic swim platform */}
-              <mesh position={[(X0 - L / 2) / 2, 0.075, 0]} material={mats.teak}>
-                <boxGeometry args={[X0 + L / 2, 0.02, sheerZ(0) * 1.8]} />
-              </mesh>
-              <mesh position={[(X0 - L / 2) / 2, 0.05, 0]} material={mats.white}>
-                <boxGeometry args={[X0 + L / 2 + 0.004, 0.035, sheerZ(0) * 1.82]} />
-              </mesh>
-              {/* beach club glazing in the transom */}
-              <mesh position={[X0 - 0.003, 0.16, 0]} rotation={[0, -Math.PI / 2, 0]} material={mats.glass}>
-                <planeGeometry args={[sheerZ(0) * 1.3, 0.15]} />
-              </mesh>
-              {/* navigation lights */}
-              <mesh position={[1.2, 1.36, 0.62]}>
-                <sphereGeometry args={[0.014, 16, 16]} />
-                <meshBasicMaterial color={[0.3, 5, 1.2]} toneMapped={false} />
-              </mesh>
-              <mesh position={[1.2, 1.36, -0.62]}>
-                <sphereGeometry args={[0.014, 16, 16]} />
-                <meshBasicMaterial color={[5, 0.25, 0.25]} toneMapped={false} />
-              </mesh>
-              {/* underwater lights */}
-              {[-0.42, -0.14, 0.14, 0.42].map((z) => (
-                <mesh key={z} position={[X0 - 0.004, -0.03, z]} rotation={[0, -Math.PI / 2, 0]}>
-                  <circleGeometry args={[0.022, 24]} />
-                  <meshBasicMaterial color={[0.5, 2.4, 5]} toneMapped={false} />
-                </mesh>
-              ))}
+              <YachtModel mats={mats} decal={decal} />
               <Foam visible={() => pose.current.inWater} />
               {/* sanding dust during the grind-out */}
               <Emitter
