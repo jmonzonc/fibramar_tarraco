@@ -1,19 +1,14 @@
 'use client';
 
-import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber';
-import { Environment, Lightformer, PerformanceMonitor } from '@react-three/drei';
-import { EffectComposer, Bloom, Vignette, ToneMapping, SMAA, DepthOfField, BrightnessContrast, HueSaturation } from '@react-three/postprocessing';
-import type { DepthOfFieldEffect } from 'postprocessing';
-import { ToneMappingMode } from 'postprocessing';
+import { Environment, Lightformer } from '@react-three/drei';
 import { Water } from 'three/examples/jsm/objects/Water.js';
 import { Boat, type BoatPose } from './boat';
-import { live, setState, clamp, REPAIR_RANGE } from './store';
+import { live, setState, clamp } from './store';
 import { keelY, uOfX } from './hull';
 
-/** Focus target shared between the rig and the depth-of-field pass. */
-const focus = { target: new THREE.Vector3(), bokeh: 1 };
 
 
 type Key = { p: number; cam: [number, number, number]; tgt: [number, number, number]; y: number; rotY: number; explode: number };
@@ -28,8 +23,8 @@ const KEYS: Key[] = [
   { p: 0.0, cam: [10.6, 2.5, 12.8], tgt: [0.5, 1.05, 0], y: 0, rotY: 0, explode: 0 },
   { p: 0.08, cam: [7.4, 2.7, 15.2], tgt: [0.3, 1.1, 0], y: 0, rotY: 0, explode: 0 },
   { p: 0.16, cam: [0.6, 2.35, 17.6], tgt: [0, 1.45, 0], y: DRY_Y, rotY: 0, explode: 0 },
-  { p: 0.3, cam: [2.3, 1.72, 3.95], tgt: [0.64, 0.93, 0.66], y: DRY_Y, rotY: 0, explode: 0 },
-  { p: 0.46, cam: [2.1, 1.66, 3.7], tgt: [0.64, 0.93, 0.66], y: DRY_Y, rotY: 0, explode: 0 },
+  { p: 0.3, cam: [4.1, 2.35, 7.6], tgt: [0.2, 0.95, 0.66], y: DRY_Y, rotY: 0, explode: 0 },
+  { p: 0.46, cam: [3.7, 2.2, 7.0], tgt: [0.2, 0.95, 0.66], y: DRY_Y, rotY: 0, explode: 0 },
   { p: 0.62, cam: [10.6, 4.3, 16.6], tgt: [0.4, 1.7, 0], y: 2.9, rotY: -0.45, explode: 1 },
   { p: 0.8, cam: [-9.8, 2.5, 10.6], tgt: [0.2, 1.4, 0], y: DRY_Y, rotY: 0, explode: 0 },
   { p: 1.0, cam: [11.6, 1.35, 9.6], tgt: [0, 0.95, 0], y: 0, rotY: 0.25, explode: 0 },
@@ -95,8 +90,8 @@ function Ocean({ mobile }: { mobile: boolean }) {
   const water = useMemo(() => {
     normals.wrapS = normals.wrapT = THREE.RepeatWrapping;
     const w = new Water(new THREE.PlaneGeometry(400, 400), {
-      textureWidth: mobile ? 256 : 512,
-      textureHeight: mobile ? 256 : 512,
+      textureWidth: mobile ? 512 : 1024,
+      textureHeight: mobile ? 512 : 1024,
       waterNormals: normals,
       sunDirection: new THREE.Vector3(-0.55, 0.12, -0.83).normalize(),
       sunColor: 0xffc08c,
@@ -248,24 +243,10 @@ function Rig({ pose, reduced }: { pose: React.MutableRefObject<BoatPose>; reduce
     camera.lookAt(look.current);
     const inWater = clamp(1 - s.y / 0.3);
     pose.current.inWater = inWater;
-    focus.target.copy(look.current);
-    const rep = clamp(1 - Math.abs(live.smooth - (REPAIR_RANGE[0] + REPAIR_RANGE[1]) / 2) / 0.12);
-    focus.bokeh = 0.5 + 4.5 * rep;
     pose.current.y = s.y;
     pose.current.rotY = s.rotY;
     pose.current.explode = s.explode;
     pose.current.bob = reduced ? 0 : inWater;
-  });
-  return null;
-}
-
-function FocusDriver({ dof }: { dof: React.RefObject<DepthOfFieldEffect | null> }) {
-  useFrame(() => {
-    const d = dof.current;
-    if (!d) return;
-    if (d.target) d.target.copy(focus.target);
-    else d.target = focus.target.clone();
-    d.bokehScale = focus.bokeh;
   });
   return null;
 }
@@ -281,28 +262,22 @@ function Ready() {
 export default function Scene({ reduced, active }: { reduced: boolean; active: boolean }) {
   const pose = useRef<BoatPose>({ y: 0, rotY: 0, explode: 0, bob: 1, inWater: 1 });
   const mobile = typeof window !== 'undefined' && window.innerWidth < 760;
-  const dprMax = mobile ? 1.5 : 2;
-  const [dpr, setDpr] = useState(dprMax);
-  const dofRef = useRef<DepthOfFieldEffect>(null);
+  // full device resolution, capped at 2x; never drop below 1x
+  const dpr = typeof window !== 'undefined' ? Math.min(2, Math.max(1, window.devicePixelRatio || 1)) : 1;
 
   return (
     <Canvas
       frameloop={active ? 'always' : 'never'}
       dpr={dpr}
-      gl={{ antialias: false, powerPreference: 'high-performance', localClippingEnabled: true } as THREE.WebGLRendererParameters & { localClippingEnabled: boolean }}
+      gl={{ antialias: true, powerPreference: 'high-performance', alpha: false, stencil: false }}
       camera={{ position: [9, 2, 11], fov: 32, near: 0.1, far: 500 }}
       onCreated={({ gl }) => {
         gl.localClippingEnabled = true;
-        gl.toneMapping = THREE.NoToneMapping;
+        gl.toneMapping = THREE.ACESFilmicToneMapping;
+        gl.toneMappingExposure = 1.0;
       }}
       aria-hidden="true"
     >
- <PerformanceMonitor
-        onDecline={() => setDpr((d) => Math.max(0.75, d - 0.25))}
-        onIncline={() => setDpr((d) => Math.min(dprMax, d + 0.25))}
-        flipflops={3}
-        onFallback={() => setDpr(0.75)}
-      />
       <fog attach="fog" args={['#525a63', 45, 170]} />
       <Suspense fallback={null}>
         <Sky />
@@ -320,16 +295,6 @@ export default function Scene({ reduced, active }: { reduced: boolean; active: b
         <Lift pose={pose} />
         <Ocean mobile={mobile} />
         <Rig pose={pose} reduced={reduced} />
-        <FocusDriver dof={dofRef} />
-        <EffectComposer multisampling={0} enableNormalPass={false}>
-          <SMAA />
-          {mobile ? null : <DepthOfField ref={dofRef} target={[0, 1, 0]} focalLength={0.03} bokehScale={1.2} height={540} />}
-          <Bloom mipmapBlur luminanceThreshold={1.15} luminanceSmoothing={0.25} intensity={0.4} radius={0.65} />
-          <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
-          <HueSaturation saturation={0.06} />
-          <BrightnessContrast contrast={0.07} />
-          <Vignette eskil={false} offset={0.22} darkness={0.62} />
-        </EffectComposer>
         <Ready />
       </Suspense>
     </Canvas>

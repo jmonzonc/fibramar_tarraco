@@ -103,7 +103,7 @@ body:has(.xp) { background: var(--f-night); }
 .story { position: relative; height: 900vh; }
 .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .stage-gl { position: absolute; inset: 0; background: radial-gradient(80% 60% at 70% 45%, #123a52, var(--f-night)); }
-.stage-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(7, 19, 28, 0.55) 0, transparent 120px), linear-gradient(90deg, rgba(7, 19, 28, 0.8) 0%, rgba(7, 19, 28, 0.32) 36%, transparent 58%); }
+.stage-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(7, 19, 28, 0.6) 0, transparent 130px), linear-gradient(90deg, rgba(7, 19, 28, 0.86) 0%, rgba(7, 19, 28, 0.55) 30%, rgba(7, 19, 28, 0.12) 52%, transparent 62%), radial-gradient(120% 90% at 70% 50%, transparent 55%, rgba(7, 19, 28, 0.45) 100%); }
 
 .ch {
   position: absolute; left: max(5vw, 20px); bottom: clamp(40px, 11vh, 120px); width: min(540px, 44vw);
@@ -144,8 +144,8 @@ body:has(.xp) { background: var(--f-night); }
 .swatch[aria-pressed='true'] { border-color: #fff; }
 .swatch[aria-pressed='true']::after { content: ''; position: absolute; inset: -7px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.5); }
 
-.rail { position: absolute; right: max(3vw, 14px); top: 50%; transform: translateY(-50%); display: grid; gap: 2px; z-index: 3; }
-.rail button { all: unset; cursor: pointer; display: flex; align-items: center; justify-content: flex-end; gap: 12px; min-height: 40px; font-size: 13px; color: var(--f-mute); transition: color 200ms ease; }
+.rail { position: absolute; right: max(3vw, 14px); top: 50%; transform: translateY(-50%); display: grid; gap: 0; z-index: 3; padding: 8px 14px; border-radius: 16px; background: rgba(7, 19, 28, 0.42); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(238, 242, 244, 0.1); }
+.rail button { all: unset; cursor: pointer; display: flex; align-items: center; justify-content: flex-end; gap: 12px; min-height: 36px; font-size: 13px; color: #b9c8d1; transition: color 200ms ease; }
 .rail button i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; opacity: 0.5; transition: transform 200ms var(--ease-out), opacity 200ms ease; }
 .rail button[aria-current='step'] { color: var(--f-ink); }
 .rail button[aria-current='step'] i { opacity: 1; transform: scale(1.5); }
@@ -168,7 +168,7 @@ body:has(.xp) { background: var(--f-night); }
   .stage-shade { background: linear-gradient(180deg, rgba(7, 19, 28, 0.55) 0, transparent 120px), linear-gradient(0deg, rgba(7, 19, 28, 0.96) 0%, rgba(7, 19, 28, 0.62) 44%, transparent 64%); }
   .ch { width: auto; right: 20px; bottom: 28px; gap: 14px; }
   .ch-lead { font-size: 16px; }
-  .rail { top: 78px; right: 12px; transform: none; grid-auto-flow: column; }
+  .rail { top: 74px; right: 12px; transform: none; grid-auto-flow: column; padding: 2px 8px; border-radius: 999px; }
   .rail button { min-width: 26px; justify-content: center; }
   .rail button span { display: none; }
   .layer-label { flex-direction: row; text-align: left; transform: translate(0, -50%); }
@@ -271,3 +271,4 @@ body:has(.xp) { background: var(--f-night); }
   .marquee-track, .scroll-hint i, .map-pulse { animation: none; }
 }
 @media (max-width: 760px) { .stage-loader { top: 84px; bottom: auto; left: 20px; right: auto; } }
+.layer-label > span { padding: 6px 10px; border-radius: 10px; background: rgba(7, 19, 28, 0.55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
