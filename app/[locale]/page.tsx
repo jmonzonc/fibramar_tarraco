@@ -1,5 +1,5 @@
 import { setRequestLocale } from 'next-intl/server';
-import { Story } from '@/components/experience/story';
+import { StudioStory } from '@/components/studio/story';
 import { ServicesList } from '@/components/home/services-list';
 import { BrandsMarquee, Works, Testimonials, Zone, ContactCta } from '@/components/home/sections';
 
@@ -9,7 +9,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   return (
     <div className="xp">
-      <Story />
+      <StudioStory />
       <div className="after">
         <ServicesList />
         <BrandsMarquee />

@@ -466,5 +466,91 @@
       "racing": "Vermell regata",
       "green": "Verd anglès"
     }
+  },
+  "studio": {
+    "aria": "El procés: de l'aigua al taller i de tornada",
+    "loading": "Preparant el taller",
+    "loaded": "A punt",
+    "cta": "Demanar pressupost",
+    "prev": "Pas anterior",
+    "next": "Pas següent",
+    "timelineAria": "Passos del procés",
+    "repairCount": "Reparació · pas {n} de {total}",
+    "groups": {
+      "boat": "El vaixell",
+      "repair": "Reparació",
+      "layers": "Capes",
+      "paint": "Pintura",
+      "launch": "Avarada"
+    },
+    "steps": {
+      "intro": {
+        "short": "Inici",
+        "title": "Composite i pintura per a iots a Port Tarraco",
+        "lead": "Fibra de carboni, kevlar, fibra de vidre i sistemes de pintura per a embarcacions d'esbarjo, velers de regata i grans eslores. Taller propi des de 1995."
+      },
+      "dry": {
+        "short": "En sec",
+        "title": "Primer, el buc en sec",
+        "lead": "Traiem l'embarcació de l'aigua i la recolzem al bressol. Així es pot revisar el buc sencer: danys, humitat del laminat i estat de la pintura."
+      },
+      "diagnosis": {
+        "short": "Diagnosi",
+        "title": "Localitzem el dany",
+        "lead": "Un cop a proa ha trencat pintura i gelcoat i ha fissurat el laminat. Mesurem la humitat i veiem fins a quina capa arriba."
+      },
+      "grind": {
+        "short": "Sanejament",
+        "title": "Sanejament en bisell",
+        "lead": "Retirem el material danyat capa a capa, en bisell, fins arribar a laminat sa. Com més ample el bisell, millor s'agafa el pedaç."
+      },
+      "laminate": {
+        "short": "Laminat",
+        "title": "Laminat del pedaç",
+        "lead": "Col·loquem teles de fibra amb resina, de la més petita a la més gran, seguint el bisell. Així es recupera la resistència original."
+      },
+      "fair": {
+        "short": "Massillat",
+        "title": "Massillat i polit",
+        "lead": "Omplim amb massilla, la deixem curar i polim fins a tornar al buc la seva forma exacta."
+      },
+      "finish": {
+        "short": "Acabat",
+        "title": "Gelcoat i pintura",
+        "lead": "Imprimació, gelcoat o pintura amb el mateix color i brillantor que la resta del buc. La reparació deixa de veure's."
+      },
+      "layers": {
+        "short": "Capes",
+        "title": "Un buc són capes",
+        "lead": "Pintura, gelcoat i laminat de fibra de vidre, kevlar o carboni. Reparem i fabriquem cadascuna, i sabem com s'uneix a la següent."
+      },
+      "paint": {
+        "short": "Pintura",
+        "title": "L'acabat el tries tu",
+        "pick": "Color del buc",
+        "lead": "Estudi del buc, polit, imprimació i aplicació amb airless. Treballem amb Awlgrip, Alexseal, Hempel, International, Jotun, Epifanes, Sikkens i Stoppani."
+      },
+      "launch": {
+        "short": "Avarada",
+        "title": "I de tornada a l'aigua",
+        "lead": "Antifouling, polit i lliurament al mateix port, de Cambrils a Vilanova i la Geltrú i a qualsevol port d'Espanya sota consulta.",
+        "cta2": "Veure serveis"
+      }
+    },
+    "paints": {
+      "navy": "Blau Fibramar",
+      "white": "Blanc",
+      "graphite": "Grafit",
+      "flag": "Blau bandera",
+      "racing": "Vermell regata",
+      "green": "Verd anglès"
+    },
+    "sample": {
+      "paint": "Pintura",
+      "gelcoat": "Gelcoat",
+      "glass": "Fibra de vidre",
+      "kevlar": "Kevlar",
+      "carbon": "Carboni"
+    }
   }
 }

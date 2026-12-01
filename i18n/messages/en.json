@@ -466,5 +466,91 @@
       "racing": "Racing red",
       "green": "British green"
     }
+  },
+  "studio": {
+    "aria": "The process: from the water to the yard and back",
+    "loading": "Getting the yard ready",
+    "loaded": "Ready",
+    "cta": "Request a quote",
+    "prev": "Previous step",
+    "next": "Next step",
+    "timelineAria": "Process steps",
+    "repairCount": "Repair · step {n} of {total}",
+    "groups": {
+      "boat": "The boat",
+      "repair": "Repair",
+      "layers": "Layers",
+      "paint": "Paint",
+      "launch": "Launch"
+    },
+    "steps": {
+      "intro": {
+        "short": "Start",
+        "title": "Yacht composite and paint at Port Tarraco",
+        "lead": "Carbon fibre, kevlar, fibreglass and paint systems for leisure boats, racing yachts and large vessels. Our own yard since 1995."
+      },
+      "dry": {
+        "short": "Hauled out",
+        "title": "First, the hull out of the water",
+        "lead": "We haul the boat out and rest it on the cradle, so the whole hull can be surveyed: damage, laminate moisture and paint condition."
+      },
+      "diagnosis": {
+        "short": "Survey",
+        "title": "We find the damage",
+        "lead": "A bow impact has broken the paint and gelcoat and cracked the laminate. We measure moisture and see which layer it reaches."
+      },
+      "grind": {
+        "short": "Grind-out",
+        "title": "Tapered grind-out",
+        "lead": "We remove the damaged material layer by layer, on a taper, back to sound laminate. The wider the taper, the better the patch bonds."
+      },
+      "laminate": {
+        "short": "Laminate",
+        "title": "Laminating the patch",
+        "lead": "We lay cloth and resin from the smallest ply to the largest, following the taper. That restores the original strength."
+      },
+      "fair": {
+        "short": "Fairing",
+        "title": "Fairing and sanding",
+        "lead": "We fill with fairing compound, let it cure and sand it back to the exact shape of the hull."
+      },
+      "finish": {
+        "short": "Finish",
+        "title": "Gelcoat and paint",
+        "lead": "Primer, gelcoat or paint matched in colour and gloss to the rest of the hull. The repair disappears."
+      },
+      "layers": {
+        "short": "Layers",
+        "title": "A hull is layers",
+        "lead": "Paint, gelcoat and a laminate of fibreglass, kevlar or carbon. We repair and build each one, and we know how it bonds to the next."
+      },
+      "paint": {
+        "short": "Paint",
+        "title": "You choose the finish",
+        "pick": "Hull colour",
+        "lead": "Hull survey, sanding, priming and airless application. We work with Awlgrip, Alexseal, Hempel, International, Jotun, Epifanes, Sikkens and Stoppani."
+      },
+      "launch": {
+        "short": "Launch",
+        "title": "And back in the water",
+        "lead": "Antifouling, polishing and handover in the same port, from Cambrils to Vilanova i la Geltrú, and any port in Spain on request.",
+        "cta2": "See services"
+      }
+    },
+    "paints": {
+      "navy": "Fibramar blue",
+      "white": "White",
+      "graphite": "Graphite",
+      "flag": "Flag blue",
+      "racing": "Racing red",
+      "green": "British green"
+    },
+    "sample": {
+      "paint": "Paint",
+      "gelcoat": "Gelcoat",
+      "glass": "Fibreglass",
+      "kevlar": "Kevlar",
+      "carbon": "Carbon"
+    }
   }
 }

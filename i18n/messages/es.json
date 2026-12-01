@@ -466,5 +466,91 @@
       "racing": "Rojo regata",
       "green": "Verde inglés"
     }
+  },
+  "studio": {
+    "aria": "El proceso: del agua al taller y de vuelta",
+    "loading": "Preparando el taller",
+    "loaded": "Listo",
+    "cta": "Pedir presupuesto",
+    "prev": "Paso anterior",
+    "next": "Paso siguiente",
+    "timelineAria": "Pasos del proceso",
+    "repairCount": "Reparación · paso {n} de {total}",
+    "groups": {
+      "boat": "El barco",
+      "repair": "Reparación",
+      "layers": "Capas",
+      "paint": "Pintura",
+      "launch": "Botadura"
+    },
+    "steps": {
+      "intro": {
+        "short": "Inicio",
+        "title": "Composite y pintura para yates en Port Tarraco",
+        "lead": "Fibra de carbono, kevlar, fibra de vidrio y sistemas de pintura para embarcaciones de recreo, veleros de regata y grandes esloras. Taller propio desde 1995."
+      },
+      "dry": {
+        "short": "En seco",
+        "title": "Primero, el casco en seco",
+        "lead": "Sacamos la embarcación del agua y la apoyamos en la cuna. Así se puede revisar el casco entero: daños, humedad del laminado y estado de la pintura."
+      },
+      "diagnosis": {
+        "short": "Diagnóstico",
+        "title": "Localizamos el daño",
+        "lead": "Un golpe en la proa ha roto pintura y gelcoat y ha fisurado el laminado. Medimos la humedad y vemos hasta qué capa llega."
+      },
+      "grind": {
+        "short": "Saneado",
+        "title": "Saneado en bisel",
+        "lead": "Retiramos el material dañado capa a capa, en bisel, hasta llegar a laminado sano. Cuanto más ancho el bisel, mejor agarra el parche."
+      },
+      "laminate": {
+        "short": "Laminado",
+        "title": "Laminado del parche",
+        "lead": "Colocamos telas de fibra con resina, de la más pequeña a la más grande, siguiendo el bisel. Así se recupera la resistencia original."
+      },
+      "fair": {
+        "short": "Masillado",
+        "title": "Masillado y lijado",
+        "lead": "Rellenamos con masilla, la dejamos curar y lijamos hasta devolver al casco su forma exacta."
+      },
+      "finish": {
+        "short": "Acabado",
+        "title": "Gelcoat y pintura",
+        "lead": "Imprimación, gelcoat o pintura con el mismo color y brillo que el resto del casco. La reparación deja de verse."
+      },
+      "layers": {
+        "short": "Capas",
+        "title": "Un casco son capas",
+        "lead": "Pintura, gelcoat y laminado de fibra de vidrio, kevlar o carbono. Reparamos y fabricamos cada una, y sabemos cómo se une a la siguiente."
+      },
+      "paint": {
+        "short": "Pintura",
+        "title": "El acabado lo eliges tú",
+        "pick": "Color del casco",
+        "lead": "Estudio del casco, lijado, imprimación y aplicación con airless. Trabajamos con Awlgrip, Alexseal, Hempel, International, Jotun, Epifanes, Sikkens y Stoppani."
+      },
+      "launch": {
+        "short": "Botadura",
+        "title": "Y de vuelta al agua",
+        "lead": "Antifouling, pulido y entrega en el mismo puerto, de Cambrils a Vilanova i la Geltrú y en cualquier puerto de España bajo consulta.",
+        "cta2": "Ver servicios"
+      }
+    },
+    "paints": {
+      "navy": "Azul Fibramar",
+      "white": "Blanco",
+      "graphite": "Grafito",
+      "flag": "Azul bandera",
+      "racing": "Rojo regata",
+      "green": "Verde inglés"
+    },
+    "sample": {
+      "paint": "Pintura",
+      "gelcoat": "Gelcoat",
+      "glass": "Fibra de vidrio",
+      "kevlar": "Kevlar",
+      "carbon": "Carbono"
+    }
   }
 }
