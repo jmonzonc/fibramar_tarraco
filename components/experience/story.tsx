@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useProgress } from '@react-three/drei';
-import { CHAPTERS, PAINTS, REPAIR_RANGE, REPAIR_STEPS, chapterOf, clamp, getState, live, setState, useExperience } from './store';
+import { CHAPTERS, LAYERS, LAYER_RANGE, PAINTS, REPAIR_RANGE, REPAIR_STEPS, chapterOf, clamp, getState, live, setState, useExperience, wake } from './store';
 
 const Scene = dynamic(() => import('./scene'), { ssr: false });
 
@@ -80,11 +80,13 @@ export function Story() {
   const t = useTranslations('experience');
   const locale = useLocale();
   const section = useRef<HTMLElement>(null);
+  const picked = useRef(false);
   const hasGL = useWebGL();
   const chapter = useExperience((s) => s.chapter);
   const ready = useExperience((s) => s.ready);
   const repairStep = useExperience((s) => s.repairStep);
   const paint = useExperience((s) => s.paint);
+  const layerStep = useExperience((s) => s.layerStep);
   const [inView, setInView] = useState(true);
   const [reduced, setReduced] = useState(false);
   const mountGL = useDeferredMount(!!hasGL);
@@ -109,10 +111,18 @@ export function Story() {
       live.progress = p;
       const ch = chapterOf(p);
       const rp = clamp((p - REPAIR_RANGE[0]) / (REPAIR_RANGE[1] - REPAIR_RANGE[0]));
-      setState({ chapter: ch, repairStep: Math.min(4, Math.floor(rp * 5)) });
+      const lp = clamp((p - LAYER_RANGE[0]) / (LAYER_RANGE[1] - LAYER_RANGE[0]));
+      setState({
+        chapter: ch,
+        repairStep: Math.min(4, Math.floor(rp * 5)),
+        layerStep: lp < 0.02 ? 0 : Math.min(4, 1 + Math.floor((lp * 4.6) / 1.05)),
+      });
+      wake(0.2);
       if (ch === 4 && prevChapter !== 4) {
         const s = getState();
-        setState({ paintNonce: s.paintNonce + 1, paintFromWhite: true });
+        // first visit shows the process on the delivered white hull: it is sprayed Fibramar blue
+        setState({ paint: picked.current ? s.paint : 0, paintNonce: s.paintNonce + 1, paintFromWhite: !picked.current });
+        wake(0.5);
       }
       prevChapter = ch;
     };
@@ -134,8 +144,10 @@ export function Story() {
   };
 
   const pick = (i: number) => {
+    picked.current = true;
     const s = getState();
     setState({ paint: i, paintNonce: s.paintNonce + 1, paintFromWhite: false });
+    wake(0.5);
   };
 
   const on = (i: number) => chapter === i;
@@ -179,7 +191,15 @@ export function Story() {
 
         <div className={`ch${on(3) ? ' on' : ''}`}>
           <Words text={t('chapters.layers.title')} className="ch-title" />
-          <p className="ch-lead">{t('chapters.layers.lead')}</p>
+          <p className="ch-small">{t('chapters.layers.lead')}</p>
+          <ol className="steps steps--coats">
+            {LAYERS.map((l, i) => (
+              <li key={l.id} data-state={i < layerStep ? 'done' : i === layerStep ? 'now' : 'next'} style={{ ['--sw' as string]: l.swatch }}>
+                <b>{t(`layers.${l.id}.name`)}</b>
+                <span>{t(`layers.${l.id}.desc`)}</span>
+              </li>
+            ))}
+          </ol>
         </div>
 
         <div className={`ch${on(4) ? ' on' : ''}`}>
