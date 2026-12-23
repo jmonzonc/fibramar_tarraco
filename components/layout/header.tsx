@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { getLenis } from '@/lib/scroll';
-import { localeNames, locales, type Locale } from '@/i18n/config';
+import { localeCodes, localeNames, locales, type Locale } from '@/i18n/config';
 
 const LINKS = [
   { id: 'services', path: 'servicios' },
@@ -79,7 +79,7 @@ export function Header() {
     <div className="lang" role="group" aria-label={t('language')}>
       {locales.map((l) => (
         <button key={l} type="button" lang={l} aria-label={localeNames[l]} aria-pressed={l === locale} onClick={() => switchLocale(l)}>
-          {l === 'ar' ? 'ع' : l.toUpperCase()}
+          {localeCodes[l]}
         </button>
       ))}
     </div>
