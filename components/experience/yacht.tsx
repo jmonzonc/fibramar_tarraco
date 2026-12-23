@@ -6,7 +6,7 @@ import { useFrame } from '@react-three/fiber';
 import { useGLTF } from '@react-three/drei';
 import { Mist } from './mist';
 import { NOISE, look } from './look';
-import { LAYER_RANGE, PAINTS, REPAIR_RANGE, clamp, getState, live, smoothstep, wake } from './store';
+import { LAYER_RANGE, PAINTS, PAINT_FROM, REPAIR_RANGE, clamp, getState, live, smoothstep, wake } from './store';
 
 /** Superyacht mesh: deduplicated, re-oriented, with ambient occlusion baked per vertex. */
 export const MODEL_URL = '/models/yacht.glb';
@@ -256,7 +256,7 @@ export function Yacht() {
     };
   }, []);
 
-  const sweep = useRef({ t0: 0, dur: 0, active: false, nonce: 0 });
+  const sweep = useRef({ t0: 0, dur: 0, active: false, nonce: -1 });
 
   useFrame((state) => {
     const p = live.smooth;
@@ -270,22 +270,25 @@ export function Yacht() {
     const s = getState();
     const sw = sweep.current;
     const now = state.clock.elapsedTime;
-    if (s.paintNonce !== sw.nonce) {
+    if (p < PAINT_FROM) {
+      // delivered white in every earlier chapter, on the way down and on the way back up;
+      // crossing into the paint hall again always sprays the chosen colour
+      if (sw.nonce !== -1) {
+        u.uNew.value.copy(WHITE);
+        u.uOld.value.copy(WHITE);
+        sw.active = false;
+        sw.nonce = -1;
+      }
+    } else if (s.paintNonce !== sw.nonce) {
       sw.nonce = s.paintNonce;
       const target = new THREE.Color(PAINTS[s.paint].hex);
-      if (s.paintFromWhite || !target.equals(u.uNew.value)) {
-        u.uOld.value.copy(s.paintFromWhite ? new THREE.Color(HULL_WHITE) : u.uNew.value);
+      if (!target.equals(u.uNew.value)) {
+        u.uOld.value.copy(u.uNew.value);
         u.uNew.value.copy(target);
         sw.t0 = now;
         sw.dur = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 2.2;
         sw.active = true;
       }
-    }
-    // before the paint chapter the hull is always the delivered white
-    if (p < 0.7 && !u.uNew.value.equals(WHITE)) {
-      u.uNew.value.copy(WHITE);
-      u.uOld.value.copy(WHITE);
-      sw.active = false;
     }
     if (sw.active) {
       wake(1.2);

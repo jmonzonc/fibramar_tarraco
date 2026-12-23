@@ -32,6 +32,9 @@ export const CHAPTERS = [
   { id: 'launch', at: 1, from: 0.9 },
 ] as const;
 
+/** Where the hull turns from delivered white to the chosen colour. The lights dip here, so the change is never seen. */
+export const PAINT_FROM = CHAPTERS[4].from;
+
 export const REPAIR_RANGE = [0.29, 0.455] as const;
 export const LAYER_RANGE = [0.53, 0.68] as const;
 export const REPAIR_STEPS = ['diagnosis', 'grind', 'laminate', 'fair', 'finish'] as const;
@@ -39,14 +42,13 @@ export const REPAIR_STEPS = ['diagnosis', 'grind', 'laminate', 'fair', 'finish']
 type State = {
   paint: number;
   paintNonce: number;
-  paintFromWhite: boolean;
   ready: boolean;
   chapter: number;
   repairStep: number;
   layerStep: number;
 };
 
-let state: State = { paint: 0, paintNonce: 0, paintFromWhite: false, ready: false, chapter: 0, repairStep: 0, layerStep: 0 };
+let state: State = { paint: 0, paintNonce: 0, ready: false, chapter: 0, repairStep: 0, layerStep: 0 };
 const listeners = new Set<() => void>();
 
 /** Mutable, per-frame values. Read in useFrame; never trigger renders. */

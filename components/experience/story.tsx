@@ -89,7 +89,6 @@ export function Story() {
   const section = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLElement>(null);
-  const picked = useRef(false);
   const hasGL = useWebGL();
   const chapter = useExperience((s) => s.chapter);
   const ready = useExperience((s) => s.ready);
@@ -114,10 +113,10 @@ export function Story() {
     if (!el) return;
     const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { rootMargin: '100px' });
     io.observe(el);
-    let prevChapter = -1;
     const onScroll = () => {
       const r = el.getBoundingClientRect();
-      const p = clamp(-r.top / Math.max(1, r.height - window.innerHeight));
+      // measured against the stage, not the window: the phone's address bar resizes the window while scrolling
+      const p = clamp(-r.top / Math.max(1, r.height - (stage.current?.offsetHeight ?? window.innerHeight)));
       live.progress = p;
       bar.current?.style.setProperty('--p', p.toFixed(4));
       const ch = chapterOf(p);
@@ -129,13 +128,6 @@ export function Story() {
         layerStep: lp < 0.02 ? 0 : Math.min(4, 1 + Math.floor((lp * 4.6) / 1.05)),
       });
       if (r.bottom > 0) wake(0.2);
-      if (ch === 4 && prevChapter !== 4) {
-        const s = getState();
-        // first visit shows the process on the delivered white hull: it is sprayed Fibramar blue
-        setState({ paint: picked.current ? s.paint : 0, paintNonce: s.paintNonce + 1, paintFromWhite: prevChapter < 4 });
-        wake(0.5);
-      }
-      prevChapter = ch;
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -160,8 +152,19 @@ export function Story() {
     const el = stage.current;
     if (!el) return;
     let sx = 0;
+    let sy = 0;
     let start = 0;
+    let held = false;
     const move = (e: PointerEvent) => {
+      // a thumb scrolling the page drifts sideways: only a clearly horizontal move turns the boat
+      if (held && !live.dragging) {
+        const dx = Math.abs(e.clientX - sx);
+        if (e.pointerType === 'mouse' || (dx > 10 && dx > Math.abs(e.clientY - sy) * 1.5)) {
+          live.dragging = true;
+          sx = e.clientX;
+          el.dataset.drag = 'true';
+        }
+      }
       if (live.dragging) {
         live.orbitTarget = start - flip * ((e.clientX - sx) / window.innerWidth) * 3.4;
         setTurned(true);
@@ -175,12 +178,13 @@ export function Story() {
     };
     const down = (e: PointerEvent) => {
       if (getState().chapter !== 4 || (e.target as HTMLElement).closest('a,button')) return;
-      live.dragging = true;
+      held = true;
       sx = e.clientX;
+      sy = e.clientY;
       start = live.orbitTarget;
-      el.dataset.drag = 'true';
     };
     const up = () => {
+      held = false;
       live.dragging = false;
       delete el.dataset.drag;
       wake(1);
@@ -201,13 +205,12 @@ export function Story() {
     const el = section.current;
     if (!el) return;
     const jump = Math.abs(chapter - i);
-    scrollToY(el.offsetTop + CHAPTERS[i].at * (el.offsetHeight - window.innerHeight) + 1, 1.2 + jump * 0.5);
+    scrollToY(el.offsetTop + CHAPTERS[i].at * (el.offsetHeight - (stage.current?.offsetHeight ?? window.innerHeight)) + 1, 1.2 + jump * 0.5);
   };
 
   const pick = (i: number) => {
-    picked.current = true;
     const s = getState();
-    setState({ paint: i, paintNonce: s.paintNonce + 1, paintFromWhite: false });
+    setState({ paint: i, paintNonce: s.paintNonce + 1 });
     // the colour travels with the visitor: the closing section of the page wears it
     document.documentElement.style.setProperty('--paint', PAINTS[i].hex);
     document.documentElement.style.setProperty('--paint-ink', PAINTS[i].ink);
