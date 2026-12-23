@@ -6,22 +6,22 @@
       "keywords": "composite náutico, pintura náutica Tarragona, fibra de carbono barcos, antifouling, gel-coat, reparación yates Tarragona, yacht repair Spain, refit veleros"
     },
     "services": {
-      "title": "Servicios | Fibramar Tarraco",
+      "title": "Servicios",
       "description": "Servicios especializados de reparación y pintura náutica: fibra de vidrio, gelcoat, pintura de yates, tratamientos osmosis, pulido y encerado profesional.",
       "keywords": "reparación fibra vidrio, pintura yates, gelcoat, osmosis, pulido náutico, composite marino"
     },
     "projects": {
-      "title": "Proyectos | Fibramar Tarraco",
+      "title": "Proyectos",
       "description": "Galería de proyectos completados: restauraciones de yates de lujo, reparaciones estructurales, trabajos de pintura y acabados premium.",
       "keywords": "restauración yates, proyectos náuticos, reparaciones embarcaciones, trabajos pintura marina"
     },
     "about": {
-      "title": "Nosotros | Fibramar Tarraco",
+      "title": "Nosotros",
       "description": "Conoce a Fibramar Tarraco: más de 30 años de experiencia en el sector náutico, equipo de artesanos especializados y compromiso con la excelencia.",
       "keywords": "empresa náutica Tarragona, artesanos náuticos, experiencia marina, equipo especializado"
     },
     "contact": {
-      "title": "Contacto | Fibramar Tarraco",
+      "title": "Contacto",
       "description": "Solicita presupuesto sin compromiso. Contacta con Fibramar Tarraco para tu proyecto de reparación o pintura náutica de lujo.",
       "keywords": "presupuesto náutico, contacto astillero, solicitar presupuesto, reparación yates Tarragona"
     }
@@ -105,7 +105,15 @@
       "sea": "Mediterráneo",
       "mapAria": "Costa entre Cambrils y Vilanova i la Geltrú con el taller en Tarragona",
       "national": "Resto de España",
-      "onRequest": "Bajo consulta"
+      "onRequest": "Bajo consulta",
+      "ports": {
+        "Cambrils": "Cambrils",
+        "Salou": "Salou",
+        "Tarragona": "Tarragona",
+        "Torredembarra": "Torredembarra",
+        "Roda de Berà": "Roda de Berà",
+        "Vilanova i la Geltrú": "Vilanova i la Geltrú"
+      }
     },
     "contact": {
       "title": "Cuéntanos qué necesita tu barco",

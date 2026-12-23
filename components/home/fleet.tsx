@@ -30,7 +30,8 @@ export async function Fleet({ full = false }: { full?: boolean }) {
         <h2 id="fleet-title" className="h-section">{t('title')}</h2>
         <p className="lead">{t('lead')}</p>
       </div>
-      <div className="quay">
+      {/* a drawing with Latin names and a metre scale: it reads left to right in every language */}
+      <div className="quay" dir="ltr">
         <ul className="berths">
           {FLEET.map((b) => (
             <li key={b.name} className="berth" style={{ ['--len' as string]: b.loa / LONGEST }}>
@@ -40,7 +41,7 @@ export async function Fleet({ full = false }: { full?: boolean }) {
                 <Boat boat={b} painted />
               </span>
               <span className="berth-info">
-                <b>{b.loa} {t('m')}</b>
+                <b dir="auto">{b.loa} {t('m')}</b>
                 <span>{b.yard}, {b.year}</span>
               </span>
             </li>

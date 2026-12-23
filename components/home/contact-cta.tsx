@@ -17,7 +17,7 @@ export async function ContactCta() {
         </div>
       </div>
       <dl className="cta-facts">
-        <div><dt>{t('phone')}</dt><dd><a href="tel:+34609874869">609 874 869</a></dd></div>
+        <div><dt>{t('phone')}</dt><dd><a dir="ltr" href="tel:+34609874869">+34 609 874 869</a></dd></div>
         <div><dt>{t('email')}</dt><dd><a href="mailto:info@fibramartarraco.com">info@fibramartarraco.com</a></dd></div>
         <div><dt>{t('workshop')}</dt><dd>Muelle de Lérida B1, local 15, Tarragona</dd></div>
       </dl>

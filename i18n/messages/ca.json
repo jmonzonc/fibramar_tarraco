@@ -6,22 +6,22 @@
       "keywords": "pintura nàutica, fibra de vidre, composite, iots de luxe, reparació embarcacions, Port Tarragona, drassana nàutica"
     },
     "services": {
-      "title": "Serveis | Fibramar Tarraco",
+      "title": "Serveis",
       "description": "Serveis especialitzats de reparació i pintura nàutica: fibra de vidre, gelcoat, pintura d'iots, tractaments osmosi, polit i encerat professional.",
       "keywords": "reparació fibra vidre, pintura iots, gelcoat, osmosi, polit nàutic, composite marí"
     },
     "projects": {
-      "title": "Projectes | Fibramar Tarraco",
+      "title": "Projectes",
       "description": "Galeria de projectes completats: restauracions d'iots de luxe, reparacions estructurals, treballs de pintura i acabats premium.",
       "keywords": "restauració iots, projectes nàutics, reparacions embarcacions, treballs pintura marina"
     },
     "about": {
-      "title": "Nosaltres | Fibramar Tarraco",
+      "title": "Nosaltres",
       "description": "Coneix Fibramar Tarraco: més de 30 anys d'experiència en el sector nàutic, equip d'artesans especialitzats i compromís amb l'excel·lència.",
       "keywords": "empresa nàutica Tarragona, artesans nàutics, experiència marina, equip especialitzat"
     },
     "contact": {
-      "title": "Contacte | Fibramar Tarraco",
+      "title": "Contacte",
       "description": "Sol·licita pressupost sense compromís. Contacta amb Fibramar Tarraco per al teu projecte de reparació o pintura nàutica de luxe.",
       "keywords": "pressupost nàutic, contacte drassana, sol·licitar pressupost, reparació iots Tarragona"
     }
@@ -105,7 +105,15 @@
       "sea": "Mediterrani",
       "mapAria": "Costa entre Cambrils i Vilanova i la Geltrú amb el taller a Tarragona",
       "national": "Resta d'Espanya",
-      "onRequest": "Sota consulta"
+      "onRequest": "Sota consulta",
+      "ports": {
+        "Cambrils": "Cambrils",
+        "Salou": "Salou",
+        "Tarragona": "Tarragona",
+        "Torredembarra": "Torredembarra",
+        "Roda de Berà": "Roda de Berà",
+        "Vilanova i la Geltrú": "Vilanova i la Geltrú"
+      }
     },
     "contact": {
       "title": "Explica’ns què necessita el teu vaixell",

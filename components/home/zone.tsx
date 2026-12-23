@@ -29,7 +29,7 @@ export function Zone() {
           {local.places.map((p, i) => (
             <li key={p.name}>
               <button type="button" aria-pressed={sel === i} {...pick(i)}>
-                <span>{p.name}</span>
+                <span>{t(`ports.${p.name}`)}</span>
                 <small>{i === BASE ? t('base') : t('travel')}</small>
               </button>
             </li>
@@ -55,7 +55,7 @@ export function Zone() {
             <g key={p.name} className="map-port" data-on={sel === i} data-base={i === BASE} onPointerEnter={() => setSel(i)} onClick={() => setSel(i)}>
               <circle className="hit" cx={p.xy[0]} cy={p.xy[1]} r={34} />
               <circle cx={p.xy[0]} cy={p.xy[1]} r={i === BASE ? 10 : 6} />
-              <text x={i === local.places.length - 1 ? p.xy[0] + 90 : p.xy[0]} y={BELOW.has(p.name) ? p.xy[1] + 38 : p.xy[1] - 22} textAnchor={i === local.places.length - 1 ? 'end' : 'middle'}>{p.name}</text>
+              <text x={i === local.places.length - 1 ? p.xy[0] + 90 : p.xy[0]} y={BELOW.has(p.name) ? p.xy[1] + 38 : p.xy[1] - 22} textAnchor={i === local.places.length - 1 ? 'end' : 'middle'}>{t(`ports.${p.name}`)}</text>
             </g>
           ))}
           <text className="map-sea" x={560} y={600}>{t('sea')}</text>

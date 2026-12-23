@@ -23,6 +23,7 @@ export function Compare() {
         </div>
         <input
           type="range"
+          dir="ltr"
           min={0}
           max={100}
           step={0.1}

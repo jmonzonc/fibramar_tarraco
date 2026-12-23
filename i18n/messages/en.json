@@ -6,22 +6,22 @@
       "keywords": "marine painting, fiberglass, composite, luxury yachts, boat repair, Port Tarragona, nautical shipyard"
     },
     "services": {
-      "title": "Services | Fibramar Tarraco",
+      "title": "Services",
       "description": "Specialized marine repair and painting services: fiberglass, gelcoat, yacht painting, osmosis treatment, professional polishing and waxing.",
       "keywords": "fiberglass repair, yacht painting, gelcoat, osmosis, marine polishing, marine composite"
     },
     "projects": {
-      "title": "Projects | Fibramar Tarraco",
+      "title": "Projects",
       "description": "Gallery of completed projects: luxury yacht restorations, structural repairs, painting work and premium finishes.",
       "keywords": "yacht restoration, nautical projects, boat repairs, marine painting work"
     },
     "about": {
-      "title": "About Us | Fibramar Tarraco",
+      "title": "About Us",
       "description": "Meet Fibramar Tarraco: over 30 years of experience in the nautical sector, team of specialized craftsmen and commitment to excellence.",
       "keywords": "nautical company Tarragona, marine craftsmen, marine experience, specialized team"
     },
     "contact": {
-      "title": "Contact | Fibramar Tarraco",
+      "title": "Contact",
       "description": "Request a no-obligation quote. Contact Fibramar Tarraco for your luxury marine repair or painting project.",
       "keywords": "nautical quote, shipyard contact, request quote, yacht repair Tarragona"
     }
@@ -105,7 +105,15 @@
       "sea": "Mediterranean",
       "mapAria": "Coast between Cambrils and Vilanova i la Geltrú with the workshop in Tarragona",
       "national": "Rest of Spain",
-      "onRequest": "On request"
+      "onRequest": "On request",
+      "ports": {
+        "Cambrils": "Cambrils",
+        "Salou": "Salou",
+        "Tarragona": "Tarragona",
+        "Torredembarra": "Torredembarra",
+        "Roda de Berà": "Roda de Berà",
+        "Vilanova i la Geltrú": "Vilanova i la Geltrú"
+      }
     },
     "contact": {
       "title": "Tell us what your boat needs",
