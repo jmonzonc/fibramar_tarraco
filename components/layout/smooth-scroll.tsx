@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import Lenis from 'lenis';
 import { getLenis, setLenis } from '@/lib/scroll';
@@ -8,6 +8,8 @@ import { getLenis, setLenis } from '@/lib/scroll';
 /** Wheel and trackpad smoothing. Phones and tablets keep the browser's own scroll, untouched; reduced motion turns it off. */
 export function SmoothScroll() {
   const pathname = usePathname();
+  // a language change rebuilds <html>: put the frozen viewport units back
+  useLayoutEffect(() => (window as Window & { fitViewport?: () => void }).fitViewport?.(), [pathname]);
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce), (hover: none) and (pointer: coarse)').matches) return;
     const l = new Lenis({ lerp: 0.12, wheelMultiplier: 0.95, anchors: { offset: -72 } });
