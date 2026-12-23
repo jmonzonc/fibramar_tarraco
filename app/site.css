@@ -486,6 +486,7 @@ html[lang='ar'] .xp .cta-title { font-size: clamp(36px, 5.9vw, 104px); }
 [dir='rtl'] :is(.reel i::after, .stage-loader-bar > span, .ports button::before, .svc-index a::before) { transform-origin: right; }
 [dir='rtl'] .svc-index a::before { clip-path: polygon(28% 0, 100% 0, 100% 100%, 28% 100%, 0 50%); }
 html[dir='rtl'] .xp .panel-title { transform-origin: right bottom; }
+[dir='rtl'] :is(.footer-grid a, .direct p)[dir='ltr'] { text-align: right; }
 [dir='rtl'] .bubble { border-radius: 16px 16px 4px 16px; }
 html[dir='rtl']::view-transition-old(.page-out) { animation-name: vt-old-rtl; }
 html[dir='rtl']::view-transition-new(.page-in) { animation-name: vt-new-rtl; }
