@@ -57,16 +57,16 @@
 body:has(.xp) { background: var(--f-night); }
 .stage-gl > div { opacity: 0; transition: opacity 1200ms ease; }
 .stage-gl[data-ready='true'] > div { opacity: 1; }
-.stage-loader { position: absolute; inset-inline-end: max(3vw, 14px); bottom: calc(26px + var(--bar)); z-index: 3; display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--f-mute); transition: opacity 400ms ease 600ms; }
+.stage-loader { position: absolute; inset-inline-end: max(3vw, 14px); bottom: calc(26px + var(--bar, 0px)); z-index: 3; display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--f-mute); transition: opacity 400ms ease 600ms; }
 .stage-loader[data-done='true'] { opacity: 0; pointer-events: none; }
 .stage-loader-bar { width: 96px; height: 1px; background: rgba(255, 255, 255, 0.18); overflow: hidden; }
 .stage-loader-bar > span { display: block; height: 100%; background: var(--f-ink); transform-origin: left; transition: transform 400ms var(--ease-out); }
 
 /* ---------- story ---------- */
-.story { position: relative; height: 1000vh; }
-/* The stage is as tall as the screen with the phone's address bar hidden, so no strip opens under it;
+.story { position: relative; height: calc(var(--vh, 1vh) * 1000); }
+/* --stage and --bar come from lib/viewport.ts. The stage is as tall as the screen with the phone's address bar hidden, so no strip opens under it;
    the copy stays above --bar, the part the address bar can cover. */
-.stage { position: sticky; top: 0; height: 100vh; height: 100lvh; --bar: 0px; overflow: hidden; color: var(--ink); --ink: var(--f-ink); --soft: #d3dee4; --rule: rgba(238, 242, 244, 0.2); --panel: rgba(7, 19, 28, 0.4); transition: color 500ms ease; }
+.stage { position: sticky; top: 0; height: var(--stage, 100vh); overflow: hidden; color: var(--ink); --ink: var(--f-ink); --soft: #d3dee4; --rule: rgba(238, 242, 244, 0.2); --panel: rgba(7, 19, 28, 0.4); transition: color 500ms ease; }
 .stage[data-tone='light'] { --ink: #07202f; --soft: #35505f; --rule: rgba(7, 32, 47, 0.22); --panel: rgba(255, 255, 255, 0.35); }
 .stage[data-chapter='paint'] { cursor: grab; }
 .stage[data-drag='true'] { cursor: grabbing; user-select: none; }
@@ -83,7 +83,7 @@ body:has(.xp) { background: var(--f-night); }
 .stage[data-chapter='intro'] .stage-shade::before, .stage[data-chapter='launch'] .stage-shade::before { opacity: 1; }
 .stage[data-chapter='dry'] .stage-shade::after, .stage[data-chapter='repair'] .stage-shade::after, .stage[data-chapter='layers'] .stage-shade::after { opacity: 1; }
 
-.ch { position: absolute; inset-inline-start: var(--gut); bottom: calc(clamp(104px, 15vh, 150px) + var(--bar)); width: min(430px, 34vw); display: grid; gap: 22px; pointer-events: none; z-index: 3; }
+.ch { position: absolute; inset-inline-start: var(--gut); bottom: calc(clamp(104px, var(--vh, 1vh) * 15, 150px) + var(--bar, 0px)); width: min(430px, 34vw); display: grid; gap: 22px; pointer-events: none; z-index: 3; }
 .ch.on { pointer-events: auto; }
 .ch--intro { inset-inline-end: var(--gut); width: auto; grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr); gap: 32px 64px; align-items: end; }
 .ch-side { display: grid; gap: 24px; }
@@ -134,7 +134,7 @@ body:has(.xp) { background: var(--f-night); }
 .stage-tip span[data-on='false'] { visibility: hidden; }
 
 /* chapter reel: where you are, and a way to jump */
-.reel { position: absolute; left: var(--gut); right: var(--gut); bottom: calc(26px + var(--bar)); z-index: 4; display: flex; gap: 6px; }
+.reel { position: absolute; left: var(--gut); right: var(--gut); bottom: calc(26px + var(--bar, 0px)); z-index: 4; display: flex; gap: 6px; }
 .reel button { all: unset; box-sizing: border-box; flex: 1 1 0; min-width: 0; min-height: 44px; display: flex; flex-direction: column; justify-content: center; gap: 9px; cursor: pointer; font-size: 14px; color: var(--soft); transition: color 250ms ease; }
 .reel i { position: relative; display: block; height: 2px; background: var(--rule); overflow: hidden; transition: transform 250ms var(--ease-out); }
 .reel i::after { content: ''; position: absolute; inset: 0; background: var(--ink); transform-origin: left; transform: scaleX(clamp(0, (var(--p, 0) - var(--a)) / (var(--b) - var(--a)), 1)); }
@@ -147,7 +147,7 @@ body:has(.xp) { background: var(--f-night); }
   .stage-shade::before { background: linear-gradient(0deg, rgba(3, 12, 18, 0.94) 0%, rgba(3, 12, 18, 0.78) 36%, transparent 62%); }
   .stage-shade::after { display: none; }
   .stage[data-chapter='dry'] .stage-shade::before, .stage[data-chapter='repair'] .stage-shade::before, .stage[data-chapter='layers'] .stage-shade::before { opacity: 1; }
-  .ch, .ch--intro { inset-inline-end: var(--gut); width: auto; grid-template-columns: minmax(0, 1fr); gap: 16px; bottom: calc(66px + var(--bar)); }
+  .ch, .ch--intro { inset-inline-end: var(--gut); width: auto; grid-template-columns: minmax(0, 1fr); gap: 16px; bottom: calc(66px + var(--bar, 0px)); }
   .ch-side { gap: 18px; }
   .ch-title--xl { font-size: clamp(36px, 10.4vw, 72px); font-variation-settings: 'wdth' 112 !important; }
   .ch-lead { font-size: 16px; }
@@ -159,15 +159,15 @@ body:has(.xp) { background: var(--f-night); }
   .steps li span { font-size: 14px; }
   /* room for the longest open step, so the title above holds still as steps change in either direction */
   .steps { min-height: 231px; }
-  .reel { bottom: calc(10px + var(--bar)); }
+  .reel { bottom: calc(10px + var(--bar, 0px)); }
   .reel button { min-height: 44px; }
   .reel span { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
   .stage-tip { top: 80px; inset-inline: var(--gut) auto; justify-items: start; }
 }
 
-@supports (height: 100lvh) { .stage { --bar: calc(100lvh - 100svh); } }
 /* short phones: the coat list tells the layers chapter on its own */
-@media (max-width: 760px) and (max-height: 640px) { .stage[data-chapter='layers'] .ch.on .ch-lead { display: none; } }
+@media (max-width: 760px) { [data-short]:not([data-short='']) .stage[data-chapter='layers'] .ch.on .ch-lead { display: none; } }
+@media (max-width: 760px) and (orientation: portrait) { [data-short='s'] .stage[data-chapter='paint'] .ch.on .ch-lead { display: none; } }
 
 /* ---------- reduced motion: keep opacity, drop movement ---------- */
 @media (prefers-reduced-motion: reduce) {

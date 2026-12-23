@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation';
 import { dirOf, locales, type Locale } from '@/i18n/config';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
+import { viewportScript } from '@/lib/viewport';
 import { SmoothScroll } from '@/components/layout/smooth-scroll';
 import { MobileCta } from '@/components/home/mobile-cta';
 
@@ -249,8 +250,9 @@ export default async function LocaleLayout({
   const skip = (await getTranslations('nav'))('skip');
 
   return (
-    <html lang={locale} dir={dirOf(locale)} className={`${archivo.variable} ${cyrillic.variable} ${arabic.variable}`}>
+    <html suppressHydrationWarning lang={locale} dir={dirOf(locale)} className={`${archivo.variable} ${cyrillic.variable} ${arabic.variable}`}>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: viewportScript }} />
         <JsonLd />
       </head>
       <body className="font-sans antialiased">

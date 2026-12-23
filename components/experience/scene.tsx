@@ -236,6 +236,8 @@ function Rig({ reduced, quality }: { reduced: boolean; quality: { current: numbe
   const v = useRef({ cam: new THREE.Vector3(), tgt: new THREE.Vector3(), px: 0, py: 0, slow: 0, fast: 0, last: 0, env: -1 });
   const wide = size.width / size.height > 0.95;
   const still = useMemo(isStill, []);
+  // what the phone's address bar can cover: the boat is framed in the rest
+  const bar = useMemo(() => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bar')) || 0, [size]);
 
   useEffect(() => {
     live.invalidate = invalidate;
@@ -269,7 +271,9 @@ function Rig({ reduced, quality }: { reduced: boolean; quality: { current: numbe
     const c = camera as THREE.PerspectiveCamera;
     // hold the framing on narrow and ultra-wide windows
     const aspect = size.width / size.height;
-    const fit = wide ? Math.max(1, 1.6 / aspect) : Math.max(1, 0.5 / aspect);
+    // short phones: in the paint hall the copy reaches higher, so the boat steps back and up
+    const short = wide ? 0 : clamp((760 - (size.height - bar)) / 100) * smoothstep(0.7, 0.8, p) * (1 - smoothstep(0.87, 0.95, p));
+    const fit = wide ? Math.max(1, 1.6 / aspect) : Math.max(1, 0.5 / aspect) * (1 + 0.14 * short);
     c.position.copy(s.cam).multiplyScalar(fit).add(s.tgt);
     c.position.y = Math.max(c.position.y, 0.14);
     c.lookAt(s.tgt);
@@ -278,7 +282,7 @@ function Rig({ reduced, quality }: { reduced: boolean; quality: { current: numbe
     const intro = 1 - smoothstep(0.05, 0.14, p);
     const outro = smoothstep(0.9, 0.98, p);
     if (wide) c.setViewOffset(size.width, size.height, -size.width * (0.15 * (1 - intro) * (1 - outro) + 0.045 * smoothstep(0.7, 0.8, p) * (1 - outro) + 0.02 * intro), size.height * (0.12 * intro + 0.1 * outro), size.width, size.height);
-    else c.setViewOffset(size.width, size.height, 0, size.height * 0.2, size.width, size.height);
+    else c.setViewOffset(size.width, size.height, 0, size.height * (0.2 + 0.035 * short) + bar * 0.5, size.width, size.height);
     c.updateProjectionMatrix();
 
     // light
