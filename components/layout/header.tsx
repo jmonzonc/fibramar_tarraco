@@ -79,7 +79,7 @@ export function Header() {
     <div className="lang" role="group" aria-label={t('language')}>
       {locales.map((l) => (
         <button key={l} type="button" lang={l} aria-label={localeNames[l]} aria-pressed={l === locale} onClick={() => switchLocale(l)}>
-          {l.toUpperCase()}
+          {l === 'ar' ? 'ع' : l.toUpperCase()}
         </button>
       ))}
     </div>

@@ -34,6 +34,8 @@ main:focus { outline: none; }
 .lang { display: flex; }
 .lang button { all: unset; box-sizing: border-box; position: relative; min-width: 38px; min-height: 44px; display: grid; place-items: center; font-size: 14px; font-weight: 500; cursor: pointer; opacity: 0.72; transition: opacity 200ms ease; -webkit-tap-highlight-color: transparent; }
 .lang button[aria-pressed='true'] { opacity: 1; font-weight: 700; }
+/* ain hangs below the baseline: lift it level with the Latin codes, clear of the underline */
+.lang button[lang='ar'] { font-size: 17px; line-height: 1; padding-bottom: 7px; }
 .lang button[aria-pressed='true']::after { content: ''; position: absolute; left: 9px; right: 9px; bottom: 9px; height: 2px; background: currentColor; }
 .menu-btn { all: unset; box-sizing: border-box; display: none; width: 48px; height: 48px; margin-inline-end: -10px; place-items: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .menu-btn i, .menu-btn i::after { display: block; width: 26px; height: 2px; background: currentColor; transition: transform 420ms var(--ease-out); }
