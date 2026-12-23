@@ -1,11 +1,13 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import { NextIntlClientProvider } from 'next-intl';
-import { getMessages, setRequestLocale } from 'next-intl/server';
+import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { locales, type Locale } from '@/i18n/config';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
+import { SmoothScroll } from '@/components/layout/smooth-scroll';
+import { MobileCta } from '@/components/home/mobile-cta';
 
 const archivo = localFont({
   src: '../fonts/archivo-var.woff2',
@@ -203,6 +205,7 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
 
   const messages = await getMessages();
+  const skip = (await getTranslations('nav'))('skip');
 
   return (
     <html lang={locale} className={archivo.variable}>
@@ -211,9 +214,12 @@ export default async function LocaleLayout({
       </head>
       <body className="font-sans antialiased">
         <NextIntlClientProvider messages={messages}>
+          <a className="skip" href="#contenido">{skip}</a>
+          <SmoothScroll />
           <Header />
-          <main>{children}</main>
+          <main id="contenido" tabIndex={-1}>{children}</main>
           <Footer />
+          <MobileCta />
         </NextIntlClientProvider>
       </body>
     </html>
