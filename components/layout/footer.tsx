@@ -29,16 +29,16 @@ export function Footer() {
           <li><a dir="ltr" href="tel:+34609874869">+34 609 874 869</a></li>
           <li><a href="mailto:info@fibramartarraco.com">info@fibramartarraco.com</a></li>
           <li><a href="https://www.instagram.com/fibramar_tarraco_sl/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-          <li><a href="https://www.google.com/maps/search/?api=1&query=Fibramar+Tarraco+Muelle+de+L%C3%A9rida+Tarragona" target="_blank" rel="noopener noreferrer">Muelle de Lérida B1, local 15<br />43004 Tarragona</a></li>
+          <li><a dir="ltr" href="https://www.google.com/maps/search/?api=1&query=Fibramar+Tarraco+Muelle+de+L%C3%A9rida+Tarragona" target="_blank" rel="noopener noreferrer">Muelle de Lérida B1, local 15<br />43004 Tarragona</a></li>
         </ul>
       </div>
-      <button type="button" className="footer-mark" onClick={() => scrollToY(0, 2)} aria-label={t('footer.top')}>
+      <button type="button" className="footer-mark" dir="ltr" onClick={() => scrollToY(0, 2)} aria-label={t('footer.top')}>
         {'FIBRAMAR'.split('').map((c, i) => (
           <span key={i} aria-hidden="true" style={{ ['--i' as string]: i }} data-c={c}>{c}</span>
         ))}
       </button>
       <div className="footer-legal">
-        <span>© Fibramar Tarraco</span>
+        <span dir="ltr">© Fibramar Tarraco</span>
         <span>Yacht services since 1995</span>
       </div>
     </footer>
