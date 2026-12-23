@@ -12,8 +12,12 @@ const Scene = dynamic(() => import('./scene'), { ssr: false });
 
 const WHATSAPP = 'https://wa.me/34609874869';
 
+/** Arabic keeps consecutive Latin words in one box, or the reading order would swap them. */
+const split = (text: string, rtl: boolean) => (rtl ? (text.match(/[A-Za-z]\S*(?: [A-Za-z]\S*)*|\S+/g) ?? [text]) : text.split(' '));
+
 function Words({ text, as: Tag = 'h2', className }: { text: string; as?: 'h1' | 'h2'; className?: string }) {
-  const words = text.split(' ');
+  const rtl = useLocale() === 'ar';
+  const words = split(text, rtl);
   return (
     <Tag className={className} aria-label={text}>
       {words.map((w, i) => (
@@ -80,6 +84,8 @@ function useDeferredMount(enabled: boolean) {
 export function Story() {
   const t = useTranslations('experience');
   const locale = useLocale();
+  // right-to-left pages see the scene mirrored, so the copy keeps the empty side
+  const flip = locale === 'ar' ? -1 : 1;
   const section = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLElement>(null);
@@ -157,12 +163,12 @@ export function Story() {
     let start = 0;
     const move = (e: PointerEvent) => {
       if (live.dragging) {
-        live.orbitTarget = start - ((e.clientX - sx) / window.innerWidth) * 3.4;
+        live.orbitTarget = start - flip * ((e.clientX - sx) / window.innerWidth) * 3.4;
         setTurned(true);
       }
       if (e.pointerType === 'mouse') {
         live.pointer = true;
-        live.px = (e.clientX / window.innerWidth) * 2 - 1;
+        live.px = flip * ((e.clientX / window.innerWidth) * 2 - 1);
         live.py = (e.clientY / window.innerHeight) * 2 - 1;
       }
       wake(0.4);
@@ -189,7 +195,7 @@ export function Story() {
       window.removeEventListener('pointerup', up);
       window.removeEventListener('pointercancel', up);
     };
-  }, []);
+  }, [flip]);
 
   const goTo = (i: number) => {
     const el = section.current;

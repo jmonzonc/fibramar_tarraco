@@ -3,7 +3,7 @@ import localFont from 'next/font/local';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
-import { locales, type Locale } from '@/i18n/config';
+import { dirOf, locales, type Locale } from '@/i18n/config';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { SmoothScroll } from '@/components/layout/smooth-scroll';
@@ -14,6 +14,29 @@ const archivo = localFont({
   variable: '--font-archivo',
   weight: '100 900',
   display: 'swap',
+});
+
+// Archivo has no Cyrillic or Arabic; these two only load on pages that contain those scripts
+const cyrillic = localFont({
+  src: '../fonts/roboto-flex-cyrillic.woff2',
+  variable: '--font-cyrillic',
+  weight: '100 900',
+  display: 'swap',
+  preload: false,
+  adjustFontFallback: false,
+  declarations: [
+    { prop: 'unicode-range', value: 'U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116' },
+    { prop: 'font-stretch', value: '25% 151%' },
+  ],
+});
+const arabic = localFont({
+  src: '../fonts/alexandria-arabic.woff2',
+  variable: '--font-arabic',
+  weight: '100 900',
+  display: 'swap',
+  preload: false,
+  adjustFontFallback: false,
+  declarations: [{ prop: 'unicode-range', value: 'U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFC' }],
 });
 
 export function generateStaticParams() {
@@ -61,6 +84,22 @@ const metadataByLocale = {
     ogDescription: '30 years of experience in advanced composite and marine painting for luxury yachts. Port of Tarragona.',
     locale: 'en_US',
   },
+  ru: {
+    title: { default: 'Fibramar Tarraco | Композит и покраска яхт в Таррагоне', template: '%s | Fibramar Tarraco' },
+    description: 'Карбон, кевлар, стеклопластик и покраска яхт в порту Таррагоны с 1995 года.',
+    keywords: ['ремонт яхт Таррагона', 'покраска яхт Испания', 'карбон для яхт', 'осмос', 'гелькоут', 'рефит яхт'],
+    ogTitle: 'Композит и покраска яхт | Fibramar Tarraco',
+    ogDescription: 'Мастерская композита, покраски и ремонта яхт в порту Таррагоны с 1995 года.',
+    locale: 'ru_RU',
+  },
+  ar: {
+    title: { default: 'Fibramar Tarraco | المواد المركّبة وطلاء اليخوت في تاراغونا', template: '%s | Fibramar Tarraco' },
+    description: 'ألياف الكربون والكيفلار والألياف الزجاجية وطلاء اليخوت في ميناء تاراغونا منذ 1995.',
+    keywords: ['إصلاح اليخوت تاراغونا', 'طلاء اليخوت إسبانيا', 'ألياف الكربون لليخوت', 'الجل كوت', 'تجديد اليخوت'],
+    ogTitle: 'المواد المركّبة وطلاء اليخوت | Fibramar Tarraco',
+    ogDescription: 'ورشة للمواد المركّبة والطلاء وإصلاح اليخوت في ميناء تاراغونا منذ 1995.',
+    locale: 'ar_AE',
+  },
 };
 
 export async function generateMetadata({
@@ -92,6 +131,8 @@ export async function generateMetadata({
         es: `${baseUrl}/es/`,
         ca: `${baseUrl}/ca/`,
         en: `${baseUrl}/en/`,
+        ru: `${baseUrl}/ru/`,
+        ar: `${baseUrl}/ar/`,
       },
     },
     openGraph: {
@@ -208,7 +249,7 @@ export default async function LocaleLayout({
   const skip = (await getTranslations('nav'))('skip');
 
   return (
-    <html lang={locale} className={archivo.variable}>
+    <html lang={locale} dir={dirOf(locale)} className={`${archivo.variable} ${cyrillic.variable} ${arabic.variable}`}>
       <head>
         <JsonLd />
       </head>

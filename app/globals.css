@@ -14,7 +14,7 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --font-sans: var(--font-cyrillic), var(--font-arabic), var(--font-archivo), system-ui, sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-border: var(--border);

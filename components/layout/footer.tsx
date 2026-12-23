@@ -26,7 +26,7 @@ export function Footer() {
           </ul>
         </nav>
         <ul>
-          <li><a href="tel:+34609874869">609 874 869</a></li>
+          <li><a dir="ltr" href="tel:+34609874869">+34 609 874 869</a></li>
           <li><a href="mailto:info@fibramartarraco.com">info@fibramartarraco.com</a></li>
           <li><a href="https://www.instagram.com/fibramar_tarraco_sl/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
           <li><a href="https://www.google.com/maps/search/?api=1&query=Fibramar+Tarraco+Muelle+de+L%C3%A9rida+Tarragona" target="_blank" rel="noopener noreferrer">Muelle de Lérida B1, local 15<br />43004 Tarragona</a></li>

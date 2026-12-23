@@ -114,13 +114,13 @@ export function ContactForm() {
         <div className="field length">
           <label htmlFor="f-length">{f('length')}</label>
           <output htmlFor="f-length" data-set={v.length !== null}>{v.length !== null ? `${v.length} m` : ''}</output>
-          <div className="length-draw" data-set={v.length !== null} style={{ ['--s' as string]: len / MAX }} aria-hidden="true">
+          <div className="length-draw" dir="ltr" data-set={v.length !== null} style={{ ['--s' as string]: len / MAX }} aria-hidden="true">
             <svg viewBox={`0 0 ${MAX} 17`}>
               <path d={plan.hull} />
               <path className="boat-line" d={plan.house} />
             </svg>
           </div>
-          <input id="f-length" type="range" min={5} max={MAX} value={len} onChange={(e) => set('length', +e.target.value)} />
+          <input id="f-length" dir="ltr" type="range" min={5} max={MAX} value={len} onChange={(e) => set('length', +e.target.value)} />
         </div>
 
         <div className="pair">
@@ -144,9 +144,9 @@ export function ContactForm() {
 
         <div className="pair">
           {field('name', { autoComplete: 'name' })}
-          {field('phone', { type: 'tel', autoComplete: 'tel', inputMode: 'tel' })}
+          {field('phone', { type: 'tel', dir: 'ltr', autoComplete: 'tel', inputMode: 'tel' })}
         </div>
-        {field('email', { type: 'email', autoComplete: 'email', optional: true })}
+        {field('email', { type: 'email', dir: 'ltr', autoComplete: 'email', optional: true })}
 
         <div className="actions">
           <button type="submit" className="btn btn--ink">{f('submit')}</button>
@@ -168,9 +168,9 @@ export function ContactForm() {
         </div>
         <div className="direct">
           <h2>{t('direct')}</h2>
-          <a className="direct-tel" href="tel:+34609874869">609 874 869</a>
+          <a className="direct-tel" dir="ltr" href="tel:+34609874869">+34 609 874 869</a>
           <a href="mailto:info@fibramartarraco.com">info@fibramartarraco.com</a>
-          <p>{t('address')}</p>
+          <p dir="ltr">{t('address')}</p>
           <p>{t('hours')}</p>
           <a className="tlink" href="https://www.google.com/maps/search/?api=1&query=Fibramar+Tarraco+Muelle+de+L%C3%A9rida+Tarragona" target="_blank" rel="noopener noreferrer">{t('map')}</a>
         </div>

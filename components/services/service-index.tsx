@@ -18,7 +18,11 @@ export function ServiceIndex({ label, items }: { label: string; items: { id: str
   useEffect(() => {
     const n = nav.current;
     const a = n?.querySelector<HTMLElement>('[aria-current]');
-    if (n && a && n.scrollWidth > n.clientWidth) n.scrollTo({ left: a.offsetLeft - 20, behavior: 'smooth' });
+    if (n && a && n.scrollWidth > n.clientWidth) {
+      const [r, b] = [a.getBoundingClientRect(), n.getBoundingClientRect()];
+      const rtl = getComputedStyle(n).direction === 'rtl';
+      n.scrollBy({ left: rtl ? r.right - b.right + 20 : r.left - b.left - 20, behavior: 'smooth' });
+    }
   }, [on]);
   return (
     <nav ref={nav} className="svc-index" aria-label={label}>

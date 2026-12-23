@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { getLenis } from '@/lib/scroll';
-import { locales, type Locale } from '@/i18n/config';
+import { localeNames, locales, type Locale } from '@/i18n/config';
 
 const LINKS = [
   { id: 'services', path: 'servicios' },
@@ -78,7 +78,7 @@ export function Header() {
   const lang = (
     <div className="lang" role="group" aria-label={t('language')}>
       {locales.map((l) => (
-        <button key={l} type="button" lang={l} aria-pressed={l === locale} onClick={() => switchLocale(l)}>
+        <button key={l} type="button" lang={l} aria-label={localeNames[l]} aria-pressed={l === locale} onClick={() => switchLocale(l)}>
           {l.toUpperCase()}
         </button>
       ))}
@@ -123,7 +123,7 @@ export function Header() {
                 ))}
               </nav>
               <div className="menu-foot">
-                <a href="tel:+34609874869">609 874 869</a>
+                <a dir="ltr" href="tel:+34609874869">+34 609 874 869</a>
                 <a href="mailto:info@fibramartarraco.com">info@fibramartarraco.com</a>
                 {lang}
               </div>
