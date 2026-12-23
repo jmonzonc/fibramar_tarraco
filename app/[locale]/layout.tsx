@@ -16,7 +16,7 @@ const archivo = localFont({
   display: 'swap',
 });
 
-// Archivo has no Cyrillic or Arabic; each file loads only where its script appears (the language switch shows «ع» on every page)
+// Archivo has no Cyrillic or Arabic; the language switch shows «РУ» and «ع», so both load on every page
 const cyrillic = localFont({
   src: '../fonts/roboto-flex-cyrillic.woff2',
   variable: '--font-cyrillic',

@@ -11,4 +11,6 @@ export const localeNames: Record<Locale, string> = {
   ar: 'العربية',
 };
 
+export const localeCodes: Record<Locale, string> = { es: 'ES', ca: 'CA', en: 'EN', ru: 'РУ', ar: 'ع' };
+
 export const dirOf = (locale: string) => (locale === 'ar' ? 'rtl' : 'ltr');
