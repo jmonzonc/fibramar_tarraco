@@ -1,8 +1,10 @@
 import { setRequestLocale } from 'next-intl/server';
 import { Story } from '@/components/experience/story';
-import { ServicesList } from '@/components/home/services-list';
-import { BrandsMarquee, Works, Testimonials, Zone, ContactCta, Trust } from '@/components/home/sections';
-import { MobileCta } from '@/components/home/mobile-cta';
+import { Fleet } from '@/components/home/fleet';
+import { ServicesPanels } from '@/components/home/services-panels';
+import { Compare } from '@/components/home/compare';
+import { Zone } from '@/components/home/zone';
+import { ContactCta } from '@/components/home/contact-cta';
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -12,15 +14,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     <div className="xp">
       <Story />
       <div className="after">
-        <ServicesList />
-        <Trust />
-        <BrandsMarquee />
-        <Works />
-        <Testimonials />
+        <Fleet />
+        <ServicesPanels />
+        <Compare />
         <Zone />
         <ContactCta />
       </div>
-      <MobileCta />
     </div>
   );
 }
