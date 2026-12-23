@@ -283,7 +283,7 @@
   },
   "contact": {
     "title": "Request a quote",
-    "lead": "Fill in what you know. The message writes itself on the right and you send it by WhatsApp or email.",
+    "lead": "Fill in what you know. The message writes itself and you send it by WhatsApp or email.",
     "preview": "Your message",
     "empty": "Your message will appear here as you fill in the form.",
     "direct": "Or directly",

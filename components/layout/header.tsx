@@ -31,11 +31,15 @@ export function Header() {
     if (!h) return;
     let last = window.scrollY;
     const sync = () => {
-      const y = window.scrollY;
+      // the bounce past either end of the page is not a change of direction
+      const y = Math.min(Math.max(0, window.scrollY), document.documentElement.scrollHeight - window.innerHeight);
       const story = document.getElementById('experiencia');
-      const over = !!story && story.getBoundingClientRect().bottom > 72;
+      const end = story ? story.getBoundingClientRect().bottom : 0;
+      // once the stage lets go its copy slides under the header, which then needs a ground of its own
+      const over = end >= (story?.firstElementChild?.clientHeight ?? 0) - 24 && !!story;
       let ground = 'story';
-      if (!over) {
+      if (!over && end > 40) ground = 'dark';
+      else if (!over) {
         ground = 'dark';
         for (const s of document.querySelectorAll<HTMLElement>('[data-head]')) {
           const r = s.getBoundingClientRect();
@@ -45,7 +49,7 @@ export function Header() {
       h.dataset.ground = ground;
       h.dataset.solid = String(!over && y > 24);
       if (Math.abs(y - last) > 6) {
-        h.dataset.hidden = String(!over && y > last && y > 240 && !h.contains(document.activeElement));
+        h.dataset.hidden = String(!over && y > last && y > 240 && !h.querySelector(':focus-visible'));
         last = y;
       }
     };

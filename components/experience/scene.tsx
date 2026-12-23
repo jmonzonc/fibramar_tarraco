@@ -239,6 +239,8 @@ function Rig({ reduced, quality }: { reduced: boolean; quality: { current: numbe
 
   useEffect(() => {
     live.invalidate = invalidate;
+    // opened halfway down (reload, back button): start there instead of flying through every chapter
+    live.smooth = live.progress;
     wake(0.6);
     return () => void (live.invalidate = () => {});
   }, [invalidate]);
@@ -350,10 +352,15 @@ function Ready() {
 
 export default function Scene({ reduced, active }: { reduced: boolean; active: boolean }) {
   const quality = useRef(0.6);
+  // coming back up to the story after it was parked off screen
+  useEffect(() => {
+    if (active) wake(0.6);
+  }, [active]);
   const small = typeof window !== 'undefined' && window.innerWidth < 760;
   const dpr = typeof window !== 'undefined' ? Math.min(small ? 1.75 : 2, Math.max(1, window.devicePixelRatio || 1)) : 1;
   return (
     <Canvas
+      resize={{ scroll: false }}
       frameloop={active ? 'demand' : 'never'}
       dpr={dpr}
       gl={{ antialias: true, powerPreference: 'high-performance', alpha: false, stencil: false }}

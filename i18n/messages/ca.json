@@ -283,7 +283,7 @@
   },
   "contact": {
     "title": "Demana pressupost",
-    "lead": "Omple el que sàpigues. El missatge s’escriu sol a la dreta i l’envies per WhatsApp o per email.",
+    "lead": "Omple el que sàpigues. El missatge s’escriu sol i l’envies per WhatsApp o per email.",
     "preview": "El teu missatge",
     "empty": "Aquí apareixerà el teu missatge a mesura que omplis el formulari.",
     "direct": "O directament",

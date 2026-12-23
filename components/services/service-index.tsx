@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { getLenis } from '@/lib/scroll';
 
 /** Sticky list of the services on the page; marks the one being read. */
 export function ServiceIndex({ label, items }: { label: string; items: { id: string; name: string }[] }) {
@@ -24,12 +25,20 @@ export function ServiceIndex({ label, items }: { label: string; items: { id: str
       n.scrollBy({ left: rtl ? r.right - b.right + 20 : r.left - b.left - 20, behavior: 'smooth' });
     }
   }, [on]);
+  // the smooth scroller handles these links on desktop; phones use the browser's own
+  const go = (e: React.MouseEvent, id: string) => {
+    const el = document.getElementById(id);
+    if (getLenis() || !el) return;
+    e.preventDefault();
+    history.replaceState(history.state, '', `#${id}`);
+    el.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
   return (
     <nav ref={nav} className="svc-index" aria-label={label}>
       <ul>
         {items.map((i) => (
           <li key={i.id}>
-            <a href={`#${i.id}`} aria-current={on === i.id ? 'true' : undefined}>{i.name}</a>
+            <a href={`#${i.id}`} onClick={(e) => go(e, i.id)} aria-current={on === i.id ? 'true' : undefined}>{i.name}</a>
           </li>
         ))}
       </ul>

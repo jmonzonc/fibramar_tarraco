@@ -283,7 +283,7 @@
   },
   "contact": {
     "title": "Pide presupuesto",
-    "lead": "Rellena lo que sepas. El mensaje se escribe solo a la derecha y lo envías por WhatsApp o por email.",
+    "lead": "Rellena lo que sepas. El mensaje se escribe solo y lo envías por WhatsApp o por email.",
     "preview": "Tu mensaje",
     "empty": "Aquí aparecerá tu mensaje a medida que rellenes el formulario.",
     "direct": "O directamente",
