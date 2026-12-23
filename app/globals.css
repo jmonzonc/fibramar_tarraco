@@ -2,6 +2,7 @@
 @import 'tw-animate-css';
 @import './experience.css';
 @import './site.css';
+@source not '../.claude';
 
 @custom-variant dark (&:is(.dark *));
 
