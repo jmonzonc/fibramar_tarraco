@@ -20,7 +20,7 @@ function Boat({ boat, painted }: { boat: (typeof FLEET)[number]; painted?: boole
   );
 }
 
-/** Real megayacht clients in plan view, moored stern-to, lengths on one scale. The hull takes the paint chosen in the 3D. */
+/** Real megayacht clients in plan view, moored stern-to, lengths on one scale. On hover each hull takes a coat of the brand blue. */
 export async function Fleet({ full = false }: { full?: boolean }) {
   const t = await getTranslations('home.fleet');
   const locale = await getLocale();

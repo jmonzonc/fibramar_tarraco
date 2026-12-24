@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { getLocale, getTranslations } from 'next-intl/server';
 
-/** Closing call, wearing the hull colour the visitor picked in the 3D scene. */
+/** Closing call, in the brand blue. */
 export async function ContactCta() {
   const t = await getTranslations('home.contact');
   const locale = await getLocale();

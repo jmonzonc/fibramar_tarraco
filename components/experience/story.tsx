@@ -211,10 +211,6 @@ export function Story() {
   const pick = (i: number) => {
     const s = getState();
     setState({ paint: i, paintNonce: s.paintNonce + 1 });
-    // the colour travels with the visitor: the closing section of the page wears it
-    document.documentElement.style.setProperty('--paint', PAINTS[i].hex);
-    document.documentElement.style.setProperty('--paint-ink', PAINTS[i].ink);
-    document.documentElement.dataset.paintInk = PAINTS[i].ink === '#07131c' ? 'dark' : 'light';
     wake(0.5);
   };
 

@@ -1,5 +1,5 @@
 /* Fibramar: header, menu, home sections, inner pages, footer.
-   Grounds: gelcoat (light), night (dark) and --paint, the hull colour picked in the 3D scene. */
+   Grounds: gelcoat (light), night (dark) and --paint, the brand's deep blue. */
 
 .skip { position: fixed; z-index: 100; inset-inline-start: 12px; top: -80px; padding: 14px 20px; border-radius: 999px; background: #fff; color: var(--sea-ink); font-weight: 600; text-decoration: none; transition: top 200ms ease; }
 .skip:focus { top: 12px; }
@@ -15,8 +15,6 @@ main:focus { outline: none; }
 .site-header[data-solid='true']::before { opacity: 1; }
 .site-header[data-hidden='true'] { transform: translateY(-101%); }
 .site-header[data-ground='light'], [data-tone='light'] .site-header[data-ground='story'] { --h-ink: var(--sea-ink); --h-bg: var(--gel); --logo: brightness(0) saturate(1) opacity(0.92); }
-[data-paint-ink='dark'] .site-header[data-ground='paint'] { --logo: brightness(0) opacity(0.92); }
-[data-paint-ink='dark'] .menu-top img { filter: brightness(0); }
 .site-header[data-ground='paint'] { --h-ink: var(--paint-ink); --h-bg: var(--paint); }
 .brand { display: flex; align-items: center; gap: 12px; min-height: 44px; margin-inline-end: auto; }
 .brand img { filter: var(--logo); transition: filter 300ms ease, transform 500ms var(--ease-out); }
@@ -58,7 +56,7 @@ main:focus { outline: none; }
 }
 @media (max-width: 420px) { .site-header .lang { display: none; } }
 
-/* ---------- full-screen menu: a coat of the chosen paint ---------- */
+/* ---------- full-screen menu: a coat of paint ---------- */
 .menu { position: fixed; inset: 0; z-index: 90; display: flex; flex-direction: column; padding: 0 var(--gut) max(24px, env(safe-area-inset-bottom)); background: var(--paint); color: var(--paint-ink); overflow: auto; overscroll-behavior: contain; outline: none; }
 .menu[data-state='open'] { animation: coat-in 620ms var(--ease-in-out) both; }
 .menu[data-state='closed'] { animation: coat-out 380ms var(--ease-in-out) both; }
@@ -281,7 +279,7 @@ rect.map-land { stroke: none; }
   .map-port:not([data-on='true'], [data-base='true']) text { display: none; }
 }
 
-/* ---------- closing call, in the chosen hull colour ---------- */
+/* ---------- closing call, in the brand blue ---------- */
 .cta { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr); gap: clamp(48px, 7vw, 120px) 64px; align-items: end; padding: clamp(96px, 12vw, 200px) var(--gut) clamp(40px, 4vw, 64px); background: var(--paint); color: var(--paint-ink); transition: background-color 600ms ease; isolation: isolate; }
 /* workshop tubes reflected in fresh topcoat */
 .cta-gloss { position: absolute; inset: -20% -10%; z-index: -1; pointer-events: none; background:
