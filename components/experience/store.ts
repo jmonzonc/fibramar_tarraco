@@ -2,15 +2,15 @@
 
 import { useSyncExternalStore } from 'react';
 
-/** Topcoat colours offered in the paint chapter. `ink` is the text colour that reads on top of each one. */
+/** Topcoat colours offered in the paint chapter. They only change the boat. The first one is the white it is delivered in. */
 export const PAINTS = [
-  { id: 'navy', hex: '#06405f', ink: '#eef2f4' },
-  { id: 'white', hex: '#f1f3f2', ink: '#07131c' },
-  { id: 'silver', hex: '#a9b1b6', ink: '#07131c' },
-  { id: 'graphite', hex: '#2b3238', ink: '#eef2f4' },
-  { id: 'green', hex: '#123d33', ink: '#eef2f4' },
-  { id: 'burgundy', hex: '#5a1420', ink: '#eef2f4' },
-  { id: 'champagne', hex: '#c2ae8a', ink: '#07131c' },
+  { id: 'white', hex: '#f1f3f2' },
+  { id: 'navy', hex: '#06405f' },
+  { id: 'silver', hex: '#a9b1b6' },
+  { id: 'graphite', hex: '#2b3238' },
+  { id: 'green', hex: '#123d33' },
+  { id: 'burgundy', hex: '#5a1420' },
+  { id: 'champagne', hex: '#c2ae8a' },
 ] as const;
 
 /** Paint system on a steel hull, outside in. */
