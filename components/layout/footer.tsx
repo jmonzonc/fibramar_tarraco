@@ -40,6 +40,10 @@ export function Footer() {
       <div className="footer-legal">
         <span dir="ltr">© Fibramar Tarraco</span>
         <span>Yacht services since 1995</span>
+        <a className="footer-credit" href="https://www.undalab.es" target="_blank" rel="noopener">
+          {t('footer.credit')}
+          <img src="/img/undalab.svg" alt="undalab" width={88} height={20} loading="lazy" />
+        </a>
       </div>
     </footer>
   );
