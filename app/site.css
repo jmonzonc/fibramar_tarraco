@@ -446,7 +446,10 @@ rect.map-land { stroke: none; }
 .footer-mark span::after { content: attr(data-c); position: absolute; inset: 0; color: #fff; clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); transition: clip-path 620ms var(--ease-out); transition-delay: calc(var(--i) * 45ms); }
 @media (hover: hover) and (pointer: fine) { .footer-mark:hover span::after { clip-path: polygon(0 -10%, 120% -10%, 100% 110%, 0 110%); } }
 @supports (animation-timeline: view()) { @media (hover: none) and (prefers-reduced-motion: no-preference) { .footer-mark span::after { animation: mark linear both; animation-timeline: view(); animation-range: entry 0% entry 95%; } @keyframes mark { from { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); } to { clip-path: polygon(0 -10%, 120% -10%, 100% 110%, 0 110%); } } } }
-.footer-legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; margin-top: clamp(36px, 4vw, 64px); font-size: 15px; color: #9fb2be; }
+.footer-legal { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; margin-top: clamp(36px, 4vw, 64px); font-size: 15px; color: #9fb2be; }
+.site-footer .footer-credit { gap: 8px; font-size: inherit; color: inherit; }
+.footer-credit img { width: 88px; height: auto; transition: transform 300ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .site-footer .footer-credit:hover { text-decoration: none; } .footer-credit:hover img { transform: translateY(-2px); } }
 @media (max-width: 760px) { .footer-grid { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- mobile contact bar ---------- */
